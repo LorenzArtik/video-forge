@@ -1,38 +1,39 @@
 {
-  "hash": "6df59aa2c2774c1f869ab7147882c7a7689110e1",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 37936,
+  "hash": "a989b8956c2594a2f2e2cb7802391069143ab875",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 39620,
   "sentences": [
     {
       "text": "Fase tre: controllo neuromuscolare e propriocezione, che si sovrappone alla fase due.",
       "startMs": 0,
-      "endMs": 5015
+      "endMs": 5840
     },
     {
       "text": "Appoggio monopodalico: trenta secondi a occhi aperti, poi a occhi chiusi, poi su una superficie instabile.",
-      "startMs": 5435,
-      "endMs": 11286
+      "startMs": 6260,
+      "endMs": 13110
     },
     {
       "text": "Aggiungi perturbazioni: lanci di una palla, spinte, movimenti delle braccia o della gamba libera.",
-      "startMs": 11706,
-      "endMs": 17377
+      "startMs": 13530,
+      "endMs": 19580
     },
     {
       "text": "Poi raggiungimenti in più direzioni, come nello Y balance, e piccoli piegamenti su una gamba.",
-      "startMs": 17797,
-      "endMs": 23157
+      "startMs": 20000,
+      "endMs": 25770
     },
     {
       "text": "Questo tipo di allenamento riduce in modo significativo le recidive di distorsione.",
-      "startMs": 23577,
-      "endMs": 28462
+      "startMs": 26190,
+      "endMs": 30800
     },
     {
       "text": "Inserisci anche lavoro in condizioni di fatica: equilibrio dopo un blocco di esercizi, per insegnare al sistema a proteggere la caviglia quando è stanca.",
-      "startMs": 28882,
-      "endMs": 37936
+      "startMs": 31220,
+      "endMs": 39620
     }
   ]
 }

@@ -326,6 +326,9 @@ async function generateGeminiTTS(project, scenes, { force = false } = {}) {
       cur.push(i);
     }
     if (cur.length) chunks.push(cur);
+    // A one- or two-word opening line ("Riassumiamo.") can be taken by Gemini as
+    // a directive and silently skipped: synthesize it on its own.
+    if (chunks[0].length > 1 && spoken[0].trim().split(/\s+/).length <= 2) chunks.splice(0, 1, [0], chunks[0].slice(1));
 
     const segs = [];
     for (let c = 0; c < chunks.length; c++) {

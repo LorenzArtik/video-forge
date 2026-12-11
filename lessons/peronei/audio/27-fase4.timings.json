@@ -1,33 +1,34 @@
 {
-  "hash": "e46dcaae046da1158f8b85170fa6fff2347068f6",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 36115,
+  "hash": "a1bcb94284cfb96a8e62b52a9fcbc66bd102c316",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 38830,
   "sentences": [
     {
       "text": "Fase quattro: accumulo e restituzione di energia, in genere dalla sesta alla dodicesima settimana.",
       "startMs": 0,
-      "endMs": 5996
+      "endMs": 6450
     },
     {
       "text": "Si inizia con i saltelli a piedi uniti sul posto, rigidi e reattivi, poi su una gamba sola.",
-      "startMs": 6416,
-      "endMs": 11569
+      "startMs": 6870,
+      "endMs": 12590
     },
     {
       "text": "Poi i salti laterali sopra una linea, che caricano proprio i peronei, e i salti dello skater, con un atterraggio stabile.",
-      "startMs": 11989,
-      "endMs": 18895
+      "startMs": 13010,
+      "endMs": 20270
     },
     {
       "text": "In parallelo, la progressione della corsa: alternanza di cammino e corsa, poi corsa continua, poi cambi di direzione e percorsi a otto.",
-      "startMs": 19315,
-      "endMs": 27493
+      "startMs": 20690,
+      "endMs": 29610
     },
     {
       "text": "Due, al massimo tre sedute pliometriche a settimana, mai in giorni consecutivi, e sempre con il controllo della risposta a ventiquattro ore.",
-      "startMs": 27913,
-      "endMs": 36115
+      "startMs": 30030,
+      "endMs": 38830
     }
   ]
 }

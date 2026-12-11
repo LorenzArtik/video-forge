@@ -1,38 +1,39 @@
 {
-  "hash": "0182e25566d6b519b25ff4bb4277406b9b02674b",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 41593,
+  "hash": "1aede6c184bbd96e405d42a4ab292f8f32a6b772",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 43140,
   "sentences": [
     {
       "text": "Fase due: la forza, con carichi isotonici, in genere dalla seconda alla sesta settimana, quando le isometrie sono ben tollerate.",
       "startMs": 0,
-      "endMs": 7896
+      "endMs": 8140
     },
     {
       "text": "Eversione con elastico: il piede parte in leggera inversione e ruota verso l'esterno, tre secondi in salita e tre in discesa.",
-      "startMs": 8316,
-      "endMs": 15772
+      "startMs": 8560,
+      "endMs": 16770
     },
     {
       "text": "Lavora anche in flessione plantare, per enfatizzare il peroneo lungo.",
-      "startMs": 16192,
-      "endMs": 19980
+      "startMs": 17190,
+      "endMs": 20930
     },
     {
       "text": "Poi i sollevamenti sul tallone, con il carico spostato sull'avampiede interno, sotto l'alluce: è il peroneo lungo che abbassa il primo raggio.",
-      "startMs": 20400,
-      "endMs": 28479
+      "startMs": 21350,
+      "endMs": 29320
     },
     {
       "text": "Si parte da tre serie da quindici e si progredisce verso carichi pesanti e lenti, tre o quattro serie da otto a dodici ripetizioni, a giorni alterni.",
-      "startMs": 28899,
-      "endMs": 37785
+      "startMs": 29740,
+      "endMs": 38870
     },
     {
       "text": "Non dimenticare polpaccio, soleo e abduttori dell'anca.",
-      "startMs": 38205,
-      "endMs": 41593
+      "startMs": 39290,
+      "endMs": 43140
     }
   ]
 }

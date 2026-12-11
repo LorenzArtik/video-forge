@@ -1,48 +1,49 @@
 {
-  "hash": "fee34f6b90f82522f47739b395cdd742d984b177",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 42635,
+  "hash": "2d274a033b7d80c769f422bfb05c3bfdb6b87f38",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 43900,
   "sentences": [
     {
       "text": "Ecco i tempi indicativi, da usare come orientamento e non come regola.",
       "startMs": 0,
-      "endMs": 3974
+      "endMs": 4180
     },
     {
       "text": "Un affaticamento, o un dolore muscolare ritardato: da due a sette giorni.",
-      "startMs": 4394,
-      "endMs": 8726
+      "startMs": 4600,
+      "endMs": 9110
     },
     {
       "text": "Uno stiramento del ventre muscolare: da una a tre settimane se lieve, da tre a sei se moderato.",
-      "startMs": 9146,
-      "endMs": 14566
+      "startMs": 9530,
+      "endMs": 15500
     },
     {
       "text": "Una tenosinovite o una tendinopatia reattiva: in genere da sei a dodici settimane.",
-      "startMs": 14986,
-      "endMs": 20098
+      "startMs": 15920,
+      "endMs": 21540
     },
     {
       "text": "Una tendinopatia cronica: da tre a sei mesi di carico progressivo.",
-      "startMs": 20518,
-      "endMs": 24596
+      "startMs": 21960,
+      "endMs": 26310
     },
     {
       "text": "Una lesione longitudinale parziale trattata in modo conservativo: circa tre mesi.",
-      "startMs": 25016,
-      "endMs": 30138
+      "startMs": 26730,
+      "endMs": 31350
     },
     {
       "text": "Dopo una riparazione chirurgica del tendine o del retinacolo: tutore per circa sei settimane, e ritorno allo sport tra tre e sei mesi.",
-      "startMs": 30558,
-      "endMs": 38551
+      "startMs": 31770,
+      "endMs": 39720
     },
     {
       "text": "In ogni caso decidono i criteri funzionali, non il calendario.",
-      "startMs": 38971,
-      "endMs": 42635
+      "startMs": 40140,
+      "endMs": 43900
     }
   ]
 }

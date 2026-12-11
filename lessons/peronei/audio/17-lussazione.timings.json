@@ -1,33 +1,34 @@
 {
-  "hash": "f83469d275a93d138f434596392ecb405566849d",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 35756,
+  "hash": "001094aab71b2b64b9914088819a2124e5e04e0e",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 36880,
   "sentences": [
     {
       "text": "La lussazione avviene tipicamente con una flessione dorsale brusca mentre i peronei si contraggono con forza, come in una caduta sugli sci o in un cambio di direzione.",
       "startMs": 0,
-      "endMs": 9585
+      "endMs": 9740
     },
     {
       "text": "Il retinacolo si stacca dal perone e i tendini scivolano in avanti, sopra il malleolo.",
-      "startMs": 10005,
-      "endMs": 14801
+      "startMs": 10160,
+      "endMs": 15540
     },
     {
       "text": "Spesso viene scambiata per una semplice distorsione.",
-      "startMs": 15221,
-      "endMs": 18396
+      "startMs": 15960,
+      "endMs": 18760
     },
     {
       "text": "Per le lesioni del breve si usa la classificazione di Sobel: dal grado uno, tendine appiattito, fino al grado quattro, fissurazione a tutto spessore più lunga di due centimetri.",
-      "startMs": 18816,
-      "endMs": 28671
+      "startMs": 19180,
+      "endMs": 29610
     },
     {
       "text": "Per le lesioni di entrambi i tendini si usa la classificazione di Redfern e Myerson, che guida la scelta chirurgica.",
-      "startMs": 29091,
-      "endMs": 35756
+      "startMs": 30030,
+      "endMs": 36880
     }
   ]
 }

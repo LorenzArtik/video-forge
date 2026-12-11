@@ -1,43 +1,44 @@
 {
-  "hash": "685525833eeda7e9ec9939c7f331de78b125eef6",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 48148,
+  "hash": "668ab836a88b633769606a4e89cd0eb034fa06c6",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 49360,
   "sentences": [
     {
       "text": "Gli esami strumentali completano il quadro.",
       "startMs": 0,
-      "endMs": 2574
+      "endMs": 2420
     },
     {
       "text": "L'ecografia, anche dinamica, è ottima per vedere tenosinovite, fissurazioni e sublussazioni in tempo reale.",
-      "startMs": 2994,
-      "endMs": 9354
+      "startMs": 2840,
+      "endMs": 10380
     },
     {
       "text": "La risonanza magnetica mostra bene le lesioni, ma attenzione all'artefatto dell'angolo magico, che può simulare una lesione dove il tendine curva attorno al malleolo.",
-      "startMs": 9774,
-      "endMs": 19625
+      "startMs": 10800,
+      "endMs": 20300
     },
     {
       "text": "La radiografia serve per l'os peroneum, per le sue fratture e per la piccola avulsione ossea del retinacolo.",
-      "startMs": 20045,
-      "endMs": 26166
+      "startMs": 20720,
+      "endMs": 27000
     },
     {
       "text": "E misura sempre: la forza in eversione con un dinamometro manuale, i sollevamenti sul tallone su una gamba, l'equilibrio dinamico.",
-      "startMs": 26586,
-      "endMs": 33869
+      "startMs": 27420,
+      "endMs": 35200
     },
     {
       "text": "Saranno i tuoi riferimenti per decidere i passaggi di fase.",
-      "startMs": 34289,
-      "endMs": 37821
+      "startMs": 35620,
+      "endMs": 38720
     },
     {
       "text": "Un segnale d'allarme: una perdita improvvisa di eversione, o uno spostamento dell'os peroneum in radiografia, fanno pensare a una rottura del lungo, da inviare allo specialista.",
-      "startMs": 38241,
-      "endMs": 48148
+      "startMs": 39140,
+      "endMs": 49360
     }
   ]
 }

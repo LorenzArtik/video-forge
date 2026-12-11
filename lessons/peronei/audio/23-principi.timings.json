@@ -1,53 +1,54 @@
 {
-  "hash": "8580b9a80b943c8d30d4084220552d87fd2151d8",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 50047,
+  "hash": "55170cdcd391d4a2980dc4900e6ab3840e1cefa5",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 59160,
   "sentences": [
     {
       "text": "Prima degli esercizi, i principi.",
       "startMs": 0,
-      "endMs": 2253
+      "endMs": 2370
     },
     {
       "text": "Primo: il riposo assoluto indebolisce il tendine.",
-      "startMs": 2673,
-      "endMs": 5560
+      "startMs": 2790,
+      "endMs": 6660
     },
     {
       "text": "Serve carico, ma dosato.",
-      "startMs": 5980,
-      "endMs": 7821
+      "startMs": 7080,
+      "endMs": 9030
     },
     {
       "text": "Secondo: usa il modello di monitoraggio del dolore, proposto da Silbernagel.",
-      "startMs": 8241,
-      "endMs": 12671
+      "startMs": 9450,
+      "endMs": 14870
     },
     {
       "text": "Durante l'esercizio il modello accetta un dolore fino a cinque su dieci; molti clinici, nelle fasi iniziali, preferiscono restare sotto tre, quattro.",
-      "startMs": 13091,
-      "endMs": 21765
+      "startMs": 15290,
+      "endMs": 25120
     },
     {
       "text": "Il dolore deve tornare al livello di partenza entro la mattina seguente, e non deve peggiorare di settimana in settimana.",
-      "startMs": 22185,
-      "endMs": 29268
+      "startMs": 25540,
+      "endMs": 33580
     },
     {
       "text": "Terzo: progressione per fasi, dall'isometria all'isotonia, poi all'accumulo e restituzione di energia, e infine al gesto sportivo.",
-      "startMs": 29688,
-      "endMs": 37344
+      "startMs": 34000,
+      "endMs": 43100
     },
     {
       "text": "Quarto: all'inizio evita le posizioni di compressione, cioè flessione dorsale e inversione estreme.",
-      "startMs": 37764,
-      "endMs": 43157
+      "startMs": 43520,
+      "endMs": 50400
     },
     {
       "text": "Quinto: tratta tutta la catena, dal piede all'anca, e correggi i fattori di rischio, come l'instabilità e il piede cavo.",
-      "startMs": 43577,
-      "endMs": 50047
+      "startMs": 50820,
+      "endMs": 59160
     }
   ]
 }

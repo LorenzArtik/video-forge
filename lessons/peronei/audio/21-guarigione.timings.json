@@ -1,43 +1,44 @@
 {
-  "hash": "70c2263f9e4fb047b8981a67103a1beff55a0f7c",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 39730,
+  "hash": "577a612cf9259d7a55bc94678a4bbdd2cab9123a",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 41820,
   "sentences": [
     {
       "text": "Ora i tempi.",
       "startMs": 0,
-      "endMs": 1146
+      "endMs": 840
     },
     {
       "text": "Il tendine guarisce in tre fasi che si sovrappongono.",
-      "startMs": 1566,
-      "endMs": 4704
+      "startMs": 1260,
+      "endMs": 4260
     },
     {
       "text": "La fase infiammatoria, nella prima settimana: coagulo, cellule infiammatorie, segnali di riparazione.",
-      "startMs": 5124,
-      "endMs": 11075
+      "startMs": 4680,
+      "endMs": 11020
     },
     {
       "text": "La fase proliferativa, da pochi giorni fino a circa sei settimane: i fibroblasti producono molto collagene, ma di tipo tre, sottile e disorganizzato.",
-      "startMs": 11495,
-      "endMs": 20475
+      "startMs": 11440,
+      "endMs": 21530
     },
     {
       "text": "La fase di rimodellamento, dalle sei settimane fino a un anno e oltre: il collagene diventa di tipo uno e si allinea lungo le linee di carico.",
-      "startMs": 20895,
-      "endMs": 29162
+      "startMs": 21950,
+      "endMs": 30970
     },
     {
       "text": "Ed è proprio il carico progressivo a guidare questo allineamento.",
-      "startMs": 29582,
-      "endMs": 33199
+      "startMs": 31390,
+      "endMs": 34980
     },
     {
       "text": "Un tendine che a sei settimane non fa più male non è ancora guarito: è solo all'inizio del rimodellamento.",
-      "startMs": 33619,
-      "endMs": 39730
+      "startMs": 35400,
+      "endMs": 41820
     }
   ]
 }
