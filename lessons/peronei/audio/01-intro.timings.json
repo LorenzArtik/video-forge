@@ -1,23 +1,24 @@
 {
-  "hash": "7c78f40abd36eecd5f23edbe72904492ad4b65b8",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 24232,
+  "hash": "286f2279058f59f9fed37be929bebaee416f8f5e",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 26350,
   "sentences": [
     {
       "text": "Benvenuto in questa lezione dedicata ai muscoli peronei e ai loro tendini.",
       "startMs": 0,
-      "endMs": 4279
+      "endMs": 4570
     },
     {
       "text": "L'obiettivo è ragionare come un fisioterapista: capire come si affaticano un muscolo e un tendine, perché i tendini che scorrono dietro e sotto il malleolo laterale si lesionano, quanto tempo serve davvero per guarire e quali esercizi scegliere, fase dopo fase.",
-      "startMs": 4699,
-      "endMs": 19655
+      "startMs": 4990,
+      "endMs": 21200
     },
     {
       "text": "Partiamo dall'anatomia, perché ogni decisione riabilitativa nasce da lì.",
-      "startMs": 20075,
-      "endMs": 24232
+      "startMs": 21620,
+      "endMs": 26350
     }
   ]
 }

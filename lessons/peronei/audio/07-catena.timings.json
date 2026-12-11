@@ -1,38 +1,39 @@
 {
-  "hash": "ace804e20dbaebaa237bd0563d4a15f010dd7033",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 35570,
+  "hash": "3ae76e515d4493fd90152358815d8a83e0783f8c",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 36390,
   "sentences": [
     {
       "text": "Che cos'è la fatica muscolare?",
       "startMs": 0,
-      "endMs": 2023
+      "endMs": 1680
     },
     {
       "text": "È una riduzione, indotta dall'esercizio, della capacità di produrre forza o potenza, reversibile con il riposo.",
-      "startMs": 2443,
-      "endMs": 9346
+      "startMs": 2100,
+      "endMs": 8850
     },
     {
       "text": "Attenzione: compare molto prima del momento in cui sei costretto a fermarti.",
-      "startMs": 9766,
-      "endMs": 14083
+      "startMs": 9270,
+      "endMs": 13510
     },
     {
       "text": "Per capirla, segui la catena del comando motorio: corteccia, midollo spinale, motoneurone, giunzione neuromuscolare, membrana della fibra, rilascio del calcio e, infine, i ponti trasversali tra actina e miosina.",
-      "startMs": 14503,
-      "endMs": 26696
+      "startMs": 13930,
+      "endMs": 28010
     },
     {
       "text": "Ogni anello può cedere.",
-      "startMs": 27116,
-      "endMs": 28850
+      "startMs": 28430,
+      "endMs": 29730
     },
     {
       "text": "Se cedono gli anelli a monte parliamo di fatica centrale; se cede il muscolo stesso, di fatica periferica.",
-      "startMs": 29270,
-      "endMs": 35570
+      "startMs": 30150,
+      "endMs": 36390
     }
   ]
 }
