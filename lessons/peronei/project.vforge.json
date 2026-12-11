@@ -27,29 +27,10 @@
   },
   "audio": {
     "tts": {
-      "provider": "kokoro",
-      "voice": "if_sara",
+      "provider": "gemini",
+      "voice": "Puck",
       "language": "it-IT",
-      "speed": 0.97,
-      "sentenceGapMs": 420,
-      "pronunciations": {
-        "peroneo": "peronèo",
-        "peronei": "peronèi",
-        "sarcomero": "sarcòmero",
-        "tenociti": "tenòciti",
-        "tropocollagene": "tropocollàgene",
-        "isteresi": "istèresi",
-        "isotonia": "isotonìa",
-        "Cook": "Cuk",
-        "Silbernagel": "Sìlbernaghel",
-        "Coleman": "Còlman",
-        "Myerson": "Màierson",
-        "skater": "skèiter",
-        "side hop": "sàid hop",
-        "Y balance": "uài bàlans",
-        "os peroneum": "os peronèum",
-        "crimp": "crìmp"
-      }
+      "sentenceGapMs": 420
     },
     "backgroundMusic": {
       "src": "../../assets/music/ambient.mp3",

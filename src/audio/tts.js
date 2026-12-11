@@ -6,8 +6,11 @@ const path = require('path');
 const crypto = require('crypto');
 const { spawn } = require('child_process');
 const { splitSentences } = require('./subtitle-sync');
+const { splitBySentences } = require('./sentence-align');
 
-const TTS_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
+const TTS_MODEL = 'gemini-2.5-flash-preview-tts';
+const ttsUrl = model => `https://generativelanguage.googleapis.com/v1beta/models/${model || TTS_MODEL}:generateContent`;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CHUNK_MAX_CHARS = 1500;
 
 // Wrap raw PCM data in a WAV header
@@ -43,8 +46,8 @@ function getWavDuration(wavBuffer) {
   return dataSize / (sampleRate * numChannels * bytesPerSample);
 }
 
-async function callGeminiTTS(text, speechConfig, apiKey) {
-  const res = await fetch(TTS_API_URL, {
+async function callGeminiTTS(text, speechConfig, apiKey, model) {
+  const res = await fetch(ttsUrl(model), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
@@ -56,7 +59,7 @@ async function callGeminiTTS(text, speechConfig, apiKey) {
 
   if (!res.ok) {
     const err = await res.text();
-    throw new Error(`Gemini TTS API ${res.status}: ${err.substring(0, 200)}`);
+    throw new Error(`Gemini TTS API ${res.status}: ${err.substring(0, 600)}`);
   }
 
   const data = await res.json();
@@ -64,6 +67,24 @@ async function callGeminiTTS(text, speechConfig, apiKey) {
   if (!audioData?.data) throw new Error('No audio data returned from Gemini TTS');
 
   return Buffer.from(audioData.data, 'base64');
+}
+
+/** callGeminiTTS with retries on rate limits (429), server errors and empty answers. */
+async function callGeminiWithRetry(text, speechConfig, apiKey, model, tries = 7) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await callGeminiTTS(text, speechConfig, apiKey, model);
+    } catch (e) {
+      const m = /Gemini TTS API (\d+)/.exec(e.message);
+      const code = m ? Number(m[1]) : 0;
+      const retriable = !m || code === 429 || code >= 500;
+      if (!retriable || attempt >= tries) throw e;
+      const hinted = /"retryDelay":\s*"(\d+)(?:\.\d+)?s"/.exec(e.message);
+      const wait = hinted ? (Number(hinted[1]) + 2) * 1000 : Math.min(90000, 5000 * 2 ** (attempt - 1));
+      console.log(`[vforge:tts] ${e.message.slice(0, 140).replace(/\s+/g, ' ')} -> retry ${attempt}/${tries - 1} in ${Math.round(wait / 1000)}s`);
+      await sleep(wait);
+    }
+  }
 }
 
 function splitIntoChunks(text) {
@@ -100,7 +121,8 @@ async function generateTTS(text, options = {}) {
     voice = 'Kore',
     outputDir = process.cwd(),
     filename,
-    apiKey = process.env.GEMINI_API_KEY
+    apiKey = process.env.GEMINI_API_KEY,
+    model
   } = options;
 
   if (!apiKey) throw new Error('Gemini API key required (set GEMINI_API_KEY or pass options.apiKey)');
@@ -118,7 +140,7 @@ async function generateTTS(text, options = {}) {
   const pcmBuffers = [];
   for (let i = 0; i < chunks.length; i++) {
     console.log(`[vforge:tts] Chunk ${i + 1}/${chunks.length} (${chunks[i].length} chars)...`);
-    const buf = await callGeminiTTS(chunks[i], speechConfig, apiKey);
+    const buf = await callGeminiWithRetry(chunks[i], speechConfig, apiKey, model);
     pcmBuffers.push(buf);
 
     // Rate limiting pause between chunks
@@ -263,11 +285,112 @@ async function generateKokoroTTS(project, scenes, { force = false } = {}) {
 }
 
 /**
+ * Gemini TTS with exact per-sentence timings, so scenes can be cued to the
+ * narration as with Kokoro. Each scene is synthesized in as few requests as
+ * possible (whole sentences, at most CHUNK_MAX_CHARS each) to keep the voice's
+ * natural prosody; the clip is then cut at the pauses between sentences
+ * (see sentence-align.js) and reassembled with a fixed gap (sentenceGapMs).
+ * Writes audio/<id>.wav and audio/<id>.timings.json like the Kokoro provider.
+ */
+async function generateGeminiTTS(project, scenes, { force = false } = {}) {
+  const tts = project.audio?.tts || {};
+  const apiKey = process.env.GEMINI_API_KEY || tts.apiKey;
+  if (!apiKey) throw new Error('Gemini API key required (set GEMINI_API_KEY)');
+  const voice = tts.voice || 'Kore';
+  const model = tts.model || TTS_MODEL;
+  const SR = 24000;
+  const speechConfig = { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } };
+  const gap = new Int16Array(Math.round(SR * (tts.sentenceGapMs ?? 380) / 1000));
+  const outputDir = path.join(project._dir, 'audio');
+  if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
+
+  for (const scene of scenes) {
+    if (!scene.narration) continue;
+    const sentences = splitSentences(scene.narration);
+    const spoken = sentences.map(s => applyPronunciations(s, tts.pronunciations));
+    const hash = ttsHash(project, scene, spoken);
+    const wav = path.join(outputDir, `${scene.id}.wav`);
+    const timingsPath = path.join(outputDir, `${scene.id}.timings.json`);
+    if (!force && fs.existsSync(wav) && fs.existsSync(timingsPath)) {
+      try {
+        const prev = JSON.parse(fs.readFileSync(timingsPath, 'utf-8'));
+        if (prev.hash === hash) { console.log(`[vforge:tts] Scene "${scene.id}": up to date`); continue; }
+      } catch { /* regenerate */ }
+    }
+
+    // group whole sentences into request-sized chunks
+    const chunks = [];
+    let cur = [];
+    for (let i = 0; i < spoken.length; i++) {
+      const len = cur.reduce((a, j) => a + spoken[j].length + 1, 0);
+      if (cur.length && len + spoken[i].length > CHUNK_MAX_CHARS) { chunks.push(cur); cur = []; }
+      cur.push(i);
+    }
+    if (cur.length) chunks.push(cur);
+
+    const segs = [];
+    for (const chunk of chunks) {
+      const texts = chunk.map(i => spoken[i]);
+      let best = null;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        const buf = await callGeminiWithRetry(texts.join(' '), speechConfig, apiKey, model);
+        const pcm = new Int16Array(buf.length >> 1);
+        for (let i = 0; i < pcm.length; i++) pcm[i] = buf.readInt16LE(i * 2);
+        const ranges = splitBySentences(pcm, SR, texts);
+        // sanity check: speaking rate per sentence should be consistent
+        const rates = ranges.map((r, k) => texts[k].length / Math.max(0.2, (r.end - r.start) / SR));
+        const med = rates.slice().sort((a, b) => a - b)[Math.floor(rates.length / 2)];
+        const bad = rates.filter((r, k) => texts[k].length > 25 && (r > med * 2.2 || r < med / 2.2)).length;
+        if (!best || bad < best.bad) best = { pcm, ranges, bad };
+        if (!bad) break;
+        console.log(`[vforge:tts] Scene "${scene.id}": ${bad} sentence(s) with an odd pace, regenerating (${attempt}/3)`);
+        await sleep(1500);
+      }
+      for (const r of best.ranges) segs.push(best.pcm.subarray(r.start, r.end));
+      await sleep(800);
+    }
+
+    // reassemble with fixed gaps, record exact sentence timings
+    const parts = [];
+    const timings = [];
+    let cursor = 0;
+    segs.forEach((seg, i) => {
+      if (i > 0) { parts.push(gap); cursor += gap.length; }
+      timings.push({ text: sentences[i], startMs: Math.round(cursor * 1000 / SR), endMs: Math.round((cursor + seg.length) * 1000 / SR) });
+      parts.push(seg);
+      cursor += seg.length;
+    });
+    const out = new Int16Array(cursor);
+    let o = 0;
+    let peak = 1;
+    for (const p of parts) { out.set(p, o); o += p.length; }
+    for (let i = 0; i < out.length; i++) peak = Math.max(peak, Math.abs(out[i]));
+    const g = (0.89 * 32767) / peak;
+    for (let i = 0; i < out.length; i++) out[i] = Math.max(-32768, Math.min(32767, Math.round(out[i] * g)));
+    fs.writeFileSync(wav, pcmToWav(Buffer.from(out.buffer), SR, 1, 16));
+
+    const data = { hash, provider: 'gemini', voice, model, durationMs: Math.round(cursor * 1000 / SR), sentences: timings };
+    fs.writeFileSync(timingsPath, JSON.stringify(data, null, 2));
+    scene._audioPath = wav;
+    scene._audioDuration = cursor / SR;
+    scene._timings = data;
+    console.log(`[vforge:tts] Scene "${scene.id}": ${(cursor / SR).toFixed(1)}s, ${timings.length} sentences (${voice})`);
+  }
+  return project;
+}
+
+/**
  * Generate TTS for all scenes in a project.
+ * Providers with per-sentence timings: 'kokoro' (local) and 'gemini' (default).
+ * 'gemini-legacy' keeps the old one-clip-per-scene behaviour (estimated cues).
  */
 async function generateProjectTTS(project, options = {}) {
-  if (project.audio?.tts?.provider === 'kokoro') {
+  const provider = project.audio?.tts?.provider || 'gemini';
+  if (provider === 'kokoro') {
     return generateKokoroTTS(project, project.scenes, options);
+  }
+  if (provider === 'gemini') {
+    return generateGeminiTTS(project, project.scenes, options);
   }
 
   const outputDir = path.join(project._dir, 'audio');
@@ -281,6 +404,7 @@ async function generateProjectTTS(project, options = {}) {
 
     console.log(`[vforge:tts] Scene "${scene.id}" (${i + 1}/${project.scenes.length})...`);
     const result = await generateTTS(applyPronunciations(scene.narration, project.audio?.tts?.pronunciations), {
+      model: project.audio?.tts?.model,
       voice: project.audio?.tts?.voice || 'Kore',
       outputDir,
       filename: `${scene.id}.wav`,
@@ -300,4 +424,4 @@ async function generateProjectTTS(project, options = {}) {
   return project;
 }
 
-module.exports = { generateTTS, generateProjectTTS, generateKokoroTTS, applyPronunciations, pcmToWav, getWavDuration };
+module.exports = { generateTTS, generateProjectTTS, generateKokoroTTS, generateGeminiTTS, applyPronunciations, pcmToWav, getWavDuration };

@@ -7,6 +7,20 @@ CH = {
  'les': 'Le lesioni', 'val': 'Valutazione', 'tempi': 'Tempi di recupero', 'riab': 'Riabilitazione', 'rts': 'Ritorno allo sport'
 }
 
+# Voice: Gemini "Puck" by default (needs GEMINI_API_KEY, e.g. as a network secret
+# for generativelanguage.googleapis.com). VFORGE_VOICE=kokoro selects the offline
+# Kokoro voice, whose Italian needs the stress/respelling hints below.
+GEMINI_TTS = {"provider": "gemini", "voice": "Puck", "language": "it-IT", "sentenceGapMs": 420}
+KOKORO_TTS = {"provider": "kokoro", "voice": "if_sara", "language": "it-IT", "speed": 0.97, "sentenceGapMs": 420,
+              "pronunciations": {
+                "peroneo": "peronèo", "peronei": "peronèi", "sarcomero": "sarcòmero", "tenociti": "tenòciti",
+                "tropocollagene": "tropocollàgene", "isteresi": "istèresi", "isotonia": "isotonìa",
+                "Cook": "Cuk", "Silbernagel": "Sìlbernaghel", "Coleman": "Còlman", "Myerson": "Màierson",
+                "skater": "skèiter", "side hop": "sàid hop", "Y balance": "uài bàlans", "os peroneum": "os peronèum",
+                "crimp": "crìmp"
+              }}
+TTS = KOKORO_TTS if os.environ.get("VFORGE_VOICE") == "kokoro" else GEMINI_TTS
+
 S = []
 def scene(id, ch, lines, **kw):
     S.append(dict(id=id, chapter=CH[ch], html=f'./scenes/{id}.html', narration=' '.join(lines), duration='auto', **kw))
@@ -265,14 +279,7 @@ project = {
     "sceneLeadIn": 700, "sceneTail": 1100, "frameFormat": "jpeg", "jpegQuality": 93
   },
   "audio": {
-    "tts": {"provider": "kokoro", "voice": "if_sara", "language": "it-IT", "speed": 0.97, "sentenceGapMs": 420,
-            "pronunciations": {
-              "peroneo": "peronèo", "peronei": "peronèi", "sarcomero": "sarcòmero", "tenociti": "tenòciti",
-              "tropocollagene": "tropocollàgene", "isteresi": "istèresi", "isotonia": "isotonìa",
-              "Cook": "Cuk", "Silbernagel": "Sìlbernaghel", "Coleman": "Còlman", "Myerson": "Màierson",
-              "skater": "skèiter", "side hop": "sàid hop", "Y balance": "uài bàlans", "os peroneum": "os peronèum",
-              "crimp": "crìmp"
-            }},
+    "tts": TTS,
     "backgroundMusic": {"src": "../../assets/music/ambient.mp3", "volume": 0.045, "fadeIn": 3000, "fadeOut": 4000},
     "loudnorm": -16
   },

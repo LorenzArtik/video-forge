@@ -164,6 +164,13 @@ When using the Claude Code skill, Claude will ask which option you prefer.
 | Charon | M | Deep, authoritative |
 | Fenrir | M | Energetic, dynamic |
 
+Gemini narration is generated with exact per-sentence timings: each scene is
+synthesized in as few requests as possible, cut at the pauses between sentences
+and reassembled with `audio.tts.sentenceGapMs` of silence, so scenes can cue
+their animations to each sentence (`audio/<scene>.timings.json`). Rate limits
+(HTTP 429) are retried automatically. Set `audio.tts.provider` to `"kokoro"` for
+an offline voice, or `"gemini-legacy"` for the old one-clip-per-scene behaviour.
+
 ## Scene Design Rules
 
 - All styling must be **inline** (`style="..."`) — no external CSS
