@@ -54,7 +54,7 @@ async function callGeminiTTS(text, speechConfig, apiKey, model) {
       contents: [{ parts: [{ text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig }
     }),
-    signal: AbortSignal.timeout(120000)
+    signal: AbortSignal.timeout(240000)
   });
 
   if (!res.ok) {
@@ -304,8 +304,7 @@ async function generateGeminiTTS(project, scenes, { force = false } = {}) {
   const outputDir = path.join(project._dir, 'audio');
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
 
-  for (const scene of scenes) {
-    if (!scene.narration) continue;
+  const one = async scene => {
     const sentences = splitSentences(scene.narration);
     const spoken = sentences.map(s => applyPronunciations(s, tts.pronunciations));
     const hash = ttsHash(project, scene, spoken);
@@ -314,7 +313,7 @@ async function generateGeminiTTS(project, scenes, { force = false } = {}) {
     if (!force && fs.existsSync(wav) && fs.existsSync(timingsPath)) {
       try {
         const prev = JSON.parse(fs.readFileSync(timingsPath, 'utf-8'));
-        if (prev.hash === hash) { console.log(`[vforge:tts] Scene "${scene.id}": up to date`); continue; }
+        if (prev.hash === hash) { console.log(`[vforge:tts] Scene "${scene.id}": up to date`); return; }
       } catch { /* regenerate */ }
     }
 
@@ -375,7 +374,14 @@ async function generateGeminiTTS(project, scenes, { force = false } = {}) {
     scene._audioDuration = cursor / SR;
     scene._timings = data;
     console.log(`[vforge:tts] Scene "${scene.id}": ${(cursor / SR).toFixed(1)}s, ${timings.length} sentences (${voice})`);
-  }
+  };
+
+  // a few scenes in flight at once (requests are slow); 429s are retried
+  const queue = scenes.filter(s => s.narration);
+  const workers = Math.max(1, Number(process.env.VFORGE_TTS_CONCURRENCY || tts.concurrency || 3));
+  await Promise.all(Array.from({ length: Math.min(workers, queue.length) }, async () => {
+    while (queue.length) await one(queue.shift());
+  }));
   return project;
 }
 
