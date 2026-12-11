@@ -7,8 +7,10 @@
  * sentence and trim each segment to its speech.
  *
  * Pauses are found from the frame energy. Among all pauses, the n-1 sentence
- * boundaries are chosen by dynamic programming: long pauses close to where the
- * text predicts a boundary (by character count) win over short comma pauses.
+ * boundaries are chosen by dynamic programming: long pauses near where the text
+ * predicts a boundary win, and each sentence's duration must fit its length in
+ * characters (a steady speaking pace), so a long comma pause inside a sentence
+ * does not steal the boundary.
  */
 
 const FRAME_MS = 10;
@@ -75,33 +77,43 @@ function splitBySentences(samples, sampleRate, sentences, opts = {}) {
     }
   }
 
-  // expected boundary positions from character counts
+  // expected sentence durations / boundary positions from character counts
   const lens = sentences.map(s => s.length + 6);
   const total = lens.reduce((a, b) => a + b, 0);
-  const span = Math.max(1, last - first);
+  const span = Math.max(1, last + 1 - first);
+  const expDur = lens.map(l => span * l / total);
   const expected = [];
   let cum = 0;
   for (let k = 0; k < n - 1; k++) { cum += lens[k]; expected.push(first + span * cum / total); }
 
-  const score = (p, k) => Math.log(1 + p.ms / 50) - 7 * Math.abs(p.mid - expected[k]) / span;
+  // a boundary is good if its pause is long, it lies near where the text puts
+  // it, and the sentences it delimits have a plausible length (pace).
+  const pauseScore = (p, k) => Math.log(1 + p.ms / 50) - 2 * Math.abs(p.mid - expected[k]) / span;
+  const paceCost = (from, to, k) => 2.6 * Math.abs(Math.log(Math.max(1, to - from) / expDur[k]));
 
   let bounds;
   const m = pauses.length;
   if (m >= n - 1) {
-    // DP: best[k][j] = best score choosing boundary k at pause j
     const NEG = -1e18;
     const best = Array.from({ length: n - 1 }, () => new Float64Array(m).fill(NEG));
     const from = Array.from({ length: n - 1 }, () => new Int32Array(m).fill(-1));
-    for (let j = 0; j < m; j++) best[0][j] = score(pauses[j], 0);
+    for (let j = 0; j < m; j++) best[0][j] = pauseScore(pauses[j], 0) - paceCost(first, pauses[j].a, 0);
     for (let k = 1; k < n - 1; k++) {
-      let runBest = NEG, runIdx = -1;
-      for (let j = 0; j < m; j++) {
-        if (j - 1 >= 0 && best[k - 1][j - 1] > runBest) { runBest = best[k - 1][j - 1]; runIdx = j - 1; }
-        if (runIdx >= 0) { best[k][j] = runBest + score(pauses[j], k); from[k][j] = runIdx; }
+      for (let j = k; j < m; j++) {
+        const ps = pauseScore(pauses[j], k);
+        for (let i = k - 1; i < j; i++) {
+          if (best[k - 1][i] === NEG) continue;
+          const v = best[k - 1][i] + ps - paceCost(pauses[i].b, pauses[j].a, k);
+          if (v > best[k][j]) { best[k][j] = v; from[k][j] = i; }
+        }
       }
     }
     let j = -1, top = NEG;
-    for (let x = 0; x < m; x++) if (best[n - 2][x] > top) { top = best[n - 2][x]; j = x; }
+    for (let x = 0; x < m; x++) {
+      if (best[n - 2][x] === NEG) continue;
+      const v = best[n - 2][x] - paceCost(pauses[x].b, last + 1, n - 1);
+      if (v > top) { top = v; j = x; }
+    }
     bounds = new Array(n - 1);
     for (let k = n - 2; k >= 0; k--) { bounds[k] = pauses[j]; j = from[k][j]; }
   } else {

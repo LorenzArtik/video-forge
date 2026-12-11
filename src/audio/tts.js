@@ -328,23 +328,32 @@ async function generateGeminiTTS(project, scenes, { force = false } = {}) {
     if (cur.length) chunks.push(cur);
 
     const segs = [];
-    for (const chunk of chunks) {
-      const texts = chunk.map(i => spoken[i]);
+    for (let c = 0; c < chunks.length; c++) {
+      const texts = chunks[c].map(i => spoken[i]);
+      const text = texts.join(' ');
+      // raw clips are kept (audio/.raw, not versioned) so sentence alignment can
+      // be redone without new requests
+      const rawDir = path.join(outputDir, '.raw');
+      const rawPath = path.join(rawDir, `${scene.id}-${c}-${crypto.createHash('sha1').update(JSON.stringify([voice, model, text])).digest('hex').slice(0, 12)}.pcm`);
       let best = null;
       for (let attempt = 1; attempt <= 3; attempt++) {
-        const buf = await callGeminiWithRetry(texts.join(' '), speechConfig, apiKey, model);
+        const cached = attempt === 1 && !force && fs.existsSync(rawPath);
+        const buf = cached ? fs.readFileSync(rawPath) : await callGeminiWithRetry(text, speechConfig, apiKey, model);
         const pcm = new Int16Array(buf.length >> 1);
         for (let i = 0; i < pcm.length; i++) pcm[i] = buf.readInt16LE(i * 2);
         const ranges = splitBySentences(pcm, SR, texts);
-        // sanity check: speaking rate per sentence should be consistent
+        // sanity check: the speaking pace should be steady across sentences
         const rates = ranges.map((r, k) => texts[k].length / Math.max(0.2, (r.end - r.start) / SR));
         const med = rates.slice().sort((a, b) => a - b)[Math.floor(rates.length / 2)];
-        const bad = rates.filter((r, k) => texts[k].length > 25 && (r > med * 2.2 || r < med / 2.2)).length;
-        if (!best || bad < best.bad) best = { pcm, ranges, bad };
+        const bad = rates.filter((r, k) => texts[k].length > 25 && (r > med * 1.4 || r < med / 1.4)).length;
+        if (!best || bad < best.bad) best = { buf, pcm, ranges, bad };
         if (!bad) break;
-        console.log(`[vforge:tts] Scene "${scene.id}": ${bad} sentence(s) with an odd pace, regenerating (${attempt}/3)`);
+        console.log(`[vforge:tts] Scene "${scene.id}": ${bad} sentence(s) with an uneven pace${cached ? ' (cached clip)' : ''}, regenerating (${attempt}/3)`);
         await sleep(1500);
       }
+      fs.mkdirSync(rawDir, { recursive: true });
+      fs.writeFileSync(rawPath, best.buf);
+      if (best.bad) console.log(`[vforge:tts] Scene "${scene.id}": keeping the most even take (${best.bad} uneven sentence(s))`);
       for (const r of best.ranges) segs.push(best.pcm.subarray(r.start, r.end));
       await sleep(800);
     }

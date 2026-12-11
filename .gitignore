@@ -3,3 +3,4 @@ output/
 *.wav
 .env
 .DS_Store
+*.pcm

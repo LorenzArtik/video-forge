@@ -1,38 +1,39 @@
 {
-  "hash": "6d08b31b76712caf77ebeea55d68862e12b87f4a",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 41794,
+  "hash": "883fa5746e1aecdf77ee052f8fbb2a689c6af361",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 42630,
   "sentences": [
     {
       "text": "Il tendine è un tessuto completamente diverso.",
       "startMs": 0,
-      "endMs": 2870
+      "endMs": 2620
     },
     {
       "text": "È fatto per lo più di acqua e di collagene di tipo uno, organizzato in una gerarchia: molecole di tropocollagene, fibrille, fibre, fascicoli e, infine, il tendine intero.",
-      "startMs": 3290,
-      "endMs": 12979
+      "startMs": 3040,
+      "endMs": 14310
     },
     {
       "text": "Ogni livello è avvolto da tessuto connettivo, e nel tratto retromalleolare i peronei hanno una vera guaina sinoviale.",
-      "startMs": 13399,
-      "endMs": 20203
+      "startMs": 14730,
+      "endMs": 21500
     },
     {
       "text": "Tra le fibre vivono i tenociti, le cellule che sentono il carico e regolano la sintesi della matrice, immersi in proteoglicani che trattengono acqua.",
-      "startMs": 20623,
-      "endMs": 29558
+      "startMs": 21920,
+      "endMs": 30390
     },
     {
       "text": "A riposo le fibre hanno un andamento ondulato, il crimp, che si distende appena il tendine viene messo in tensione.",
-      "startMs": 29978,
-      "endMs": 36491
+      "startMs": 30810,
+      "endMs": 37320
     },
     {
       "text": "Il tendine è povero di vasi e di cellule: per questo si adatta e guarisce lentamente.",
-      "startMs": 36911,
-      "endMs": 41794
+      "startMs": 37740,
+      "endMs": 42630
     }
   ]
 }

@@ -1,38 +1,39 @@
 {
-  "hash": "b98d8cea4f0ae70f7f9e00d5a979525a75fadd5b",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 43815,
+  "hash": "f94d8192af7f278fc16c46b8e37cc46e3200816d",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 46140,
   "sentences": [
     {
       "text": "Quanto dura la fatica muscolare?",
       "startMs": 0,
-      "endMs": 2096
+      "endMs": 2070
     },
     {
       "text": "Dipende dal meccanismo.",
-      "startMs": 2516,
-      "endMs": 4246
+      "startMs": 2490,
+      "endMs": 4040
     },
     {
       "text": "La componente metabolica si recupera in pochi minuti: la fosfocreatina si ricostituisce per metà in circa trenta secondi e quasi del tutto in tre, cinque minuti.",
-      "startMs": 4666,
-      "endMs": 14133
+      "startMs": 4460,
+      "endMs": 14650
     },
     {
       "text": "La fatica a bassa frequenza, legata al rilascio del calcio, può durare ore o giorni, soprattutto dopo lavoro eccentrico: il muscolo sembra recuperato, ma la forza ai bassi livelli di attivazione, quelli della stabilizzazione, resta ridotta.",
-      "startMs": 14553,
-      "endMs": 28075
+      "startMs": 15070,
+      "endMs": 29770
     },
     {
       "text": "Il danno muscolare da esercizio, infine, con il dolore muscolare a insorgenza ritardata, ha un picco tra ventiquattro e settantadue ore e si risolve in circa una settimana.",
-      "startMs": 28495,
-      "endMs": 38814
+      "startMs": 30190,
+      "endMs": 40780
     },
     {
       "text": "Tienilo a mente quando programmi: il peroneo può sembrarti fresco e non esserlo.",
-      "startMs": 39234,
-      "endMs": 43815
+      "startMs": 41200,
+      "endMs": 46140
     }
   ]
 }

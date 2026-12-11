@@ -1,43 +1,44 @@
 {
-  "hash": "0d943ced19dc413b5e8462e2a0769dd49fc7066c",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 38601,
+  "hash": "ed7fc35162f01bc99b18ab895bedf00bfdf14c1c",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 37430,
   "sentences": [
     {
       "text": "E qui arriviamo alla fatica tendinea.",
       "startMs": 0,
-      "endMs": 2353
+      "endMs": 2220
     },
     {
       "text": "Un tendine può rompersi anche con carichi molto inferiori a quello di rottura, se vengono ripetuti abbastanza volte.",
-      "startMs": 2773,
-      "endMs": 9594
+      "startMs": 2640,
+      "endMs": 8850
     },
     {
       "text": "Ogni ciclo aggiunge un piccolo danno: fibrille che si piegano, matrice che si disorganizza, cellule che si deformano.",
-      "startMs": 10014,
-      "endMs": 17117
+      "startMs": 9270,
+      "endMs": 16390
     },
     {
       "text": "Più alto è il carico, meno cicli servono per accumulare un danno critico.",
-      "startMs": 17537,
-      "endMs": 21740
+      "startMs": 16810,
+      "endMs": 20640
     },
     {
       "text": "La differenza decisiva rispetto al muscolo è che questa fatica non la senti mentre lavori: non c'è un segnale immediato di cedimento.",
-      "startMs": 22160,
-      "endMs": 29816
+      "startMs": 21060,
+      "endMs": 28320
     },
     {
       "text": "Il dolore compare dopo, tipicamente la sera o la mattina seguente.",
-      "startMs": 30236,
-      "endMs": 34131
+      "startMs": 28740,
+      "endMs": 32700
     },
     {
       "text": "Ecco perché, nel tendine, si valuta sempre la risposta a ventiquattro ore.",
-      "startMs": 34551,
-      "endMs": 38601
+      "startMs": 33120,
+      "endMs": 37430
     }
   ]
 }

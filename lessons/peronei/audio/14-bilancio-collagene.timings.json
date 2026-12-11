@@ -1,38 +1,39 @@
 {
-  "hash": "0a271a7f8814d8de4352c73d8798a262bc26079e",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 33077,
+  "hash": "bdd99f604bd90b8a37d052845612e62bb4cd5c3d",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 33860,
   "sentences": [
     {
       "text": "Cosa succede dopo un allenamento?",
       "startMs": 0,
-      "endMs": 2264
+      "endMs": 2090
     },
     {
       "text": "La sintesi di collagene aumenta e resta elevata per circa tre giorni, ma anche la degradazione aumenta, e lo fa prima.",
-      "startMs": 2684,
-      "endMs": 9641
+      "startMs": 2510,
+      "endMs": 9950
     },
     {
       "text": "Nelle prime ventiquattro, trentasei ore il bilancio è negativo: il tendine è temporaneamente più vulnerabile.",
-      "startMs": 10061,
-      "endMs": 16512
+      "startMs": 10370,
+      "endMs": 16530
     },
     {
       "text": "Solo dopo il bilancio diventa positivo, e si costruisce adattamento.",
-      "startMs": 16932,
-      "endMs": 21132
+      "startMs": 16950,
+      "endMs": 21200
     },
     {
       "text": "Regola pratica: tra due sedute di carico tendineo intenso servono circa quarantotto, settantadue ore.",
-      "startMs": 21552,
-      "endMs": 27756
+      "startMs": 21620,
+      "endMs": 27930
     },
     {
       "text": "E ricordalo: le vere modifiche strutturali del tendine richiedono mesi, non settimane.",
-      "startMs": 28176,
-      "endMs": 33077
+      "startMs": 28350,
+      "endMs": 33860
     }
   ]
 }

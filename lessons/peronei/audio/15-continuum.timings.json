@@ -1,38 +1,39 @@
 {
-  "hash": "8388b5f32d948fd8f8238a12abf05af951b19a76",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 39105,
+  "hash": "4266d0bd9a899fdf041fff6b62cdc36ce0e0638c",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 43100,
   "sentences": [
     {
       "text": "Quando il carico supera la capacità di adattamento, si entra nel continuum della tendinopatia, descritto da Cook e Purdam.",
       "startMs": 0,
-      "endMs": 6823
+      "endMs": 7820
     },
     {
       "text": "Prima la fase reattiva: il tendine si ispessisce per un aumento di proteoglicani e di acqua; è irritabile, ma reversibile.",
-      "startMs": 7243,
-      "endMs": 14297
+      "startMs": 8240,
+      "endMs": 16290
     },
     {
       "text": "Poi la fase di disorganizzazione, con la matrice in disordine e le prime neoformazioni vascolari.",
-      "startMs": 14717,
-      "endMs": 20419
+      "startMs": 16710,
+      "endMs": 22790
     },
     {
       "text": "Infine la fase degenerativa, con aree di collagene disordinato e cellule morte, molto meno reversibile.",
-      "startMs": 20839,
-      "endMs": 27187
+      "startMs": 23210,
+      "endMs": 30210
     },
     {
       "text": "Per i peronei c'è un fattore in più: la compressione contro il malleolo.",
-      "startMs": 27607,
-      "endMs": 31364
+      "startMs": 30630,
+      "endMs": 35060
     },
     {
       "text": "Trazione e compressione insieme, specie in flessione dorsale con inversione, sono il carico più provocativo per questi tendini.",
-      "startMs": 31784,
-      "endMs": 39105
+      "startMs": 35480,
+      "endMs": 43100
     }
   ]
 }
