@@ -1,38 +1,39 @@
 {
-  "hash": "30abd6c818c9115b9bb6e111bf9de889d44add7b",
-  "provider": "kokoro",
-  "voice": "if_sara",
-  "durationMs": 40475,
+  "hash": "bb23bda119d5756105b6ba736d0f9641d556d8a3",
+  "provider": "gemini",
+  "voice": "Puck",
+  "model": "gemini-2.5-flash-preview-tts",
+  "durationMs": 43750,
   "sentences": [
     {
       "text": "Quali sono i fattori di rischio?",
       "startMs": 0,
-      "endMs": 1970
+      "endMs": 1610
     },
     {
       "text": "Il piede cavo varo, che sposta il carico all'esterno e mette i peronei costantemente in tensione.",
-      "startMs": 2390,
-      "endMs": 7809
+      "startMs": 2030,
+      "endMs": 7860
     },
     {
       "text": "L'instabilità laterale cronica di caviglia, spesso associata.",
-      "startMs": 8229,
-      "endMs": 11795
+      "startMs": 8280,
+      "endMs": 11820
     },
     {
       "text": "Le varianti anatomiche che affollano il solco: un ventre muscolare del breve che scende troppo in basso, un muscolo accessorio come il peroneo quarto, un solco piatto o convesso, un tubercolo peroneale ipertrofico.",
-      "startMs": 12215,
-      "endMs": 24504
+      "startMs": 12240,
+      "endMs": 25310
     },
     {
       "text": "Poi il carico: aumenti bruschi di volume, terreni irregolari o inclinati, e la fatica, che riduce la protezione dinamica.",
-      "startMs": 24924,
-      "endMs": 31927
+      "startMs": 25730,
+      "endMs": 34190
     },
     {
       "text": "Infine i fattori sistemici: infiltrazioni di cortisone, alcuni antibiotici fluorochinolonici, il diabete e le malattie infiammatorie.",
-      "startMs": 32347,
-      "endMs": 40475
+      "startMs": 34610,
+      "endMs": 43750
     }
   ]
 }
