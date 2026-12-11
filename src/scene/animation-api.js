@@ -13,6 +13,8 @@ class AnimationAPI {
     this._width = options.width || 1920;
     this._height = options.height || 1080;
     this._narrationDuration = options.narrationDuration || 0; // ms
+    this._narrationOffset = options.narrationOffset || 0;     // ms of lead-in before the narration starts
+    this._sentences = options.sentences || [];                // [{ startMs, endMs }] in scene time
     this._clock = 0;             // current time in ms
     this._targetClock = 0;       // where clock should be after current action
     this._cursorX = -100;
@@ -44,8 +46,18 @@ class AnimationAPI {
 
   async waitNarr(fraction) {
     if (this._narrationDuration <= 0) return;
-    const targetMs = this._narrationDuration * fraction;
+    const targetMs = this._narrationOffset + this._narrationDuration * fraction;
     if (targetMs <= this._clock) return; // already past this point
+    this._targetClock = targetMs;
+    return this._advanceTo(targetMs);
+  }
+
+  /** Wait until sentence `index` of the narration starts (exact when TTS timings exist). */
+  async waitCue(index, offsetMs = 0) {
+    const s = this._sentences[index];
+    if (!s) return;
+    const targetMs = Math.max(0, s.startMs + offsetMs);
+    if (targetMs <= this._clock) return;
     this._targetClock = targetMs;
     return this._advanceTo(targetMs);
   }
@@ -246,7 +258,9 @@ class AnimationAPI {
 
     // DOM animation updates to apply via page.evaluate
     for (const anim of this._pendingDomAnimations) {
-      if (timeMs < anim.startTime || timeMs > anim.startTime + (anim.duration || anim.totalMs || 0)) continue;
+      if (timeMs < anim.startTime) continue;
+      // Completed animations keep reporting their final state so the DOM always
+      // lands exactly on it (a frame rarely falls on the last millisecond).
       const t = Math.min(1, (timeMs - anim.startTime) / (anim.duration || anim.totalMs || 1));
       const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
@@ -257,12 +271,13 @@ class AnimationAPI {
         case 'fadeOut':
           state.domUpdates.push({ selector: anim.selector, styles: { opacity: String(1 - ease) } });
           break;
-        case 'slideIn':
-          state.domUpdates.push({
-            selector: anim.selector,
-            styles: { opacity: String(ease), transform: `translateY(${anim.distance * (1 - ease)}px)` }
-          });
+        case 'slideIn': {
+          const d = anim.distance * (1 - ease);
+          const tf = anim.from === 'left' ? `translateX(${-d}px)` : anim.from === 'right' ? `translateX(${d}px)`
+            : anim.from === 'top' ? `translateY(${-d}px)` : `translateY(${d}px)`;
+          state.domUpdates.push({ selector: anim.selector, styles: { opacity: String(ease), transform: tf } });
           break;
+        }
         case 'zoomIn':
           state.domUpdates.push({
             selector: anim.selector,

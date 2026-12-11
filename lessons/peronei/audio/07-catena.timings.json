@@ -1,0 +1,38 @@
+{
+  "hash": "ace804e20dbaebaa237bd0563d4a15f010dd7033",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 35570,
+  "sentences": [
+    {
+      "text": "Che cos'è la fatica muscolare?",
+      "startMs": 0,
+      "endMs": 2023
+    },
+    {
+      "text": "È una riduzione, indotta dall'esercizio, della capacità di produrre forza o potenza, reversibile con il riposo.",
+      "startMs": 2443,
+      "endMs": 9346
+    },
+    {
+      "text": "Attenzione: compare molto prima del momento in cui sei costretto a fermarti.",
+      "startMs": 9766,
+      "endMs": 14083
+    },
+    {
+      "text": "Per capirla, segui la catena del comando motorio: corteccia, midollo spinale, motoneurone, giunzione neuromuscolare, membrana della fibra, rilascio del calcio e, infine, i ponti trasversali tra actina e miosina.",
+      "startMs": 14503,
+      "endMs": 26696
+    },
+    {
+      "text": "Ogni anello può cedere.",
+      "startMs": 27116,
+      "endMs": 28850
+    },
+    {
+      "text": "Se cedono gli anelli a monte parliamo di fatica centrale; se cede il muscolo stesso, di fatica periferica.",
+      "startMs": 29270,
+      "endMs": 35570
+    }
+  ]
+}

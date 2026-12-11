@@ -1,0 +1,90 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:800px;left:980px;top:140px;background:#0f766e;opacity:.2"></div>
+</div>
+<div class="k-scrim-left" style="width:980px"></div>
+<div class="k-panel" style="top:140px;width:780px">
+  <div class="k-eyebrow" data-at="200"><i></i>Tempi di recupero</div>
+  <div class="k-title" data-at="400">Come <em>guarisce</em> il tendine</div>
+  <div class="k-list" style="margin-top:24px;gap:9px">
+    <div class="k-item" style="--c:#ff5d5d;font-size:22px;padding:10px 18px 10px 14px" data-at="c1+400" data-hl="c2,c3"><span class="n">1</span><span><b>Infiammatoria</b> · prima settimana</span></div>
+    <div class="k-item" style="--c:#f6b33d;font-size:22px;padding:10px 18px 10px 14px" data-at="c1+800" data-hl="c3,c4"><span class="n">2</span><span><b>Proliferativa</b> · fino a ~6 settimane</span></div>
+    <div class="k-item" style="--c:#3ddc97;font-size:22px;padding:10px 18px 10px 14px" data-at="c1+1200" data-hl="c4,c6"><span class="n">3</span><span><b>Rimodellamento</b> · 6 settimane → 1 anno e oltre</span></div>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:470px;width:780px;height:262px;padding:14px 20px;box-sizing:border-box" data-at="c1+600">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Fasi sovrapposte &middot; scala logaritmica</div>
+  <svg id="tl" viewBox="0 0 740 210" width="740" height="210" style="display:block;margin-top:4px"></svg>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:756px;width:780px;padding:16px 22px;box-sizing:border-box;border-left:4px solid #f6b33d;font-size:23px;line-height:1.38" data-at="c6">
+  A <b>6 settimane</b> niente dolore <b style="color:#f6b33d">≠ guarito</b>: il rimodellamento è appena iniziato.
+  <div style="height:10px;border-radius:5px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden"><i id="rem" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#3ddc97,#f6b33d)"></i></div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.75, focusY: 0.5, fov: 30 });
+    const cf = new K.CollagenField(st, { n: 460, size: [12, 4.2, 4.2] });
+    const aL = K.arrow('#3ddc97', 3.2, 0.22); st.scene.add(aL);
+    const aR = K.arrow('#3ddc97', 3.2, 0.22); st.scene.add(aR);
+    // timeline
+    const svg = K.$('#tl');
+    const ch = new K.Chart(svg, { x: [0.5, 600], y: [0, 3], box: [20, 18, 690, 150], logX: true });
+    const ticks = [[1, '1 g'], [3, '3 g'], [7, '1 sett'], [14, '2 sett'], [42, '6 sett'], [90, '3 mesi'], [180, '6 mesi'], [365, '1 anno']];
+    ticks.forEach(([d, l]) => {
+      const x = ch.sx(d);
+      K.svg('line', { x1: x, y1: 18, x2: x, y2: 172, stroke: 'rgba(255,255,255,.07)' }, svg);
+      K.svg('text', { x, y: 192, 'text-anchor': 'middle', 'font-size': 14, fill: '#8a96ad', 'font-family': 'JetBrains Mono', text: l }, svg);
+    });
+    const band = (a, b, row, col, label, sub) => {
+      const x0 = ch.sx(a), x1 = ch.sx(b), y = 24 + row * 50;
+      const g = K.svg('g', {}, svg);
+      K.svg('rect', { x: x0, y, width: x1 - x0, height: 38, rx: 19, fill: col, opacity: 0.22 }, g);
+      K.svg('rect', { x: x0, y, width: x1 - x0, height: 38, rx: 19, fill: 'none', stroke: col, 'stroke-width': 2 }, g);
+      K.svg('text', { x: x0 + 16, y: y + 25, 'font-size': 17, 'font-weight': 800, fill: col, 'font-family': 'Inter', text: label }, g);
+      if (sub) K.svg('text', { x: x1 - 14, y: y + 25, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 600, fill: '#c9d2e2', 'font-family': 'Inter', text: sub }, g);
+      return g;
+    };
+    const b1 = band(0.5, 9, 0, '#ff5d5d', 'infiammatoria', '');
+    const b2 = band(3, 50, 1, '#f6b33d', 'proliferativa', 'collagene III');
+    const b3 = band(38, 600, 2, '#3ddc97', 'rimodellamento · collagene I →', '');
+    const cur = K.svg('line', { x1: 0, y1: 14, x2: 0, y2: 176, stroke: '#eef2f8', 'stroke-width': 2.5 }, svg);
+    const curDot = K.svg('circle', { cx: 0, cy: 14, r: 6, fill: '#eef2f8' }, svg);
+    return { st, cf, aL, aR, ch, b1, b2, b3, cur, curDot };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, w = K.w;
+    s.st.shots(t, [
+      [0, [0, 0, 0, 30, 30, 18]],
+      [300, [0, 0, 0, 26, 24, 14], 3000],
+      [c(2) - 200, [1.5, 0, 0, 17, 34, 16], 2600],
+      [c(3) - 200, [0, 0, 0, 20, 26, 14], 2600],
+      [c(4) - 200, [0, 0, 0, 22, 18, 10], 2600],
+      [c(5) - 200, [0.6, 0, 0, 33, 38, 10], 2600],
+      [D - 3000, [0.6, 0, 0, 33, 44, 12], 2800]
+    ]);
+    // biology of healing
+    const inflam = K.win(t, c(2) - 200, c(3) + 3500, 1200, 2500);
+    const density = K.keys(t, [[c(2), 0.12], [c(3) + 500, 0.25], [c(3) + 6000, 1]]);
+    const thick = K.keys(t, [[c(4) + 300, 0], [c(4) + 6500, 1]]);
+    const align = K.keys(t, [[c(4) + 300, 0.05], [c(4) + 6500, 0.55], [c(5) + 300, 0.55], [c(5) + 3000, 1]]);
+    s.cf.set({ inflam, density: t < c(2) ? 1 : density, align: t < c(2) ? 1 : align, thick: t < c(2) ? 1 : thick, t });
+    // intact tendon at the very start dissolves into the wound
+    if (t < c(2)) {
+      const k = K.p(t, c(1) + 1500, 1800);
+      s.cf.set({ inflam: 0, density: 1 - 0.88 * k, align: 1 - k, thick: 1 - k, t });
+    }
+    s.cf.group.rotation.x = t / 11000;
+    // load guides alignment: tension arrows
+    const ar = K.win(t, c(5) - 200, Infinity, 600) * (0.55 + 0.45 * K.osc(t, 1400));
+    s.aL.point([-7.4, 0, 0], [-1, 0, 0]); s.aR.point([7.4, 0, 0], [1, 0, 0]);
+    K.setOpacity(s.aL, ar); K.setOpacity(s.aR, ar);
+    // timeline cursor (days, log)
+    const day = Math.exp(K.keys(t, [[c(1) + 600, Math.log(0.5)], [c(2) + 600, Math.log(0.7)], [c(3) - 300, Math.log(7)], [c(3) + 600, Math.log(7)], [c(4) - 300, Math.log(42)], [c(4) + 600, Math.log(42)], [c(5) - 600, Math.log(365)], [c(6) - 400, Math.log(365)], [c(6) + 1200, Math.log(42)]]));
+    const x = s.ch.sx(day);
+    s.cur.setAttribute('x1', x.toFixed(1)); s.cur.setAttribute('x2', x.toFixed(1)); s.curDot.setAttribute('cx', x.toFixed(1));
+    [s.b1, s.b2, s.b3].forEach((b, i) => { b.style.opacity = (0.25 + 0.75 * K.win(t, c(2 + i) - 200, i === 2 ? Infinity : c(3 + i), 500, 500) + (i === 2 ? 0 : 0)).toFixed(3); });
+    if (t < c(2)) [s.b1, s.b2, s.b3].forEach(b => { b.style.opacity = '1'; });
+    const rem = K.$('#rem'); if (rem) rem.style.width = (12 * K.p(t, c(6) + 800, 1200)).toFixed(1) + '%';
+  }
+});
+</script>

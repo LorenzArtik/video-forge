@@ -1,0 +1,43 @@
+{
+  "hash": "5cd8ee00b3d1b05865f7b13a02bd254391305d66",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 46013,
+  "sentences": [
+    {
+      "text": "Passiamo alla funzione.",
+      "startMs": 0,
+      "endMs": 1659
+    },
+    {
+      "text": "Entrambi sono i principali evertori del piede e contribuiscono alla flessione plantare.",
+      "startMs": 2079,
+      "endMs": 7093
+    },
+    {
+      "text": "Il peroneo lungo, in più, abbassa il primo raggio: stabilizza la colonna mediale nella spinta e, insieme al tibiale anteriore, forma una sorta di staffa sotto l'arco del piede.",
+      "startMs": 7513,
+      "endMs": 17281
+    },
+    {
+      "text": "Ma il ruolo più importante, per noi, è un altro: sono gli stabilizzatori dinamici contro la distorsione in inversione.",
+      "startMs": 17701,
+      "endMs": 24593
+    },
+    {
+      "text": "Quando il piede ruota bruscamente verso l'interno, il riflesso dei peronei parte dopo circa cinquanta, sessanta millisecondi, ma la forza utile arriva solo oltre i cento.",
+      "startMs": 25013,
+      "endMs": 35156
+    },
+    {
+      "text": "Spesso, cioè, arriva tardi.",
+      "startMs": 35576,
+      "endMs": 37488
+    },
+    {
+      "text": "Per questo contano la pre attivazione e la rigidità del muscolo prima dell'appoggio, e per questo la fatica, come vedremo, è così pericolosa.",
+      "startMs": 37908,
+      "endMs": 46013
+    }
+  ]
+}

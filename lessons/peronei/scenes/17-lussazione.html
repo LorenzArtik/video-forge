@@ -1,0 +1,128 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:820px;left:950px;top:140px;background:#b45309;opacity:.18"></div>
+</div>
+<div class="k-scrim-left" style="width:1000px"></div>
+<div class="k-panel" style="top:140px;width:720px">
+  <div class="k-eyebrow" data-at="200"><i></i>Le lesioni</div>
+  <div style="position:relative;height:70px">
+    <div class="k-title" style="position:absolute;left:0;top:0;white-space:nowrap" data-at="400" data-out="c3-400">La <em>lussazione</em></div>
+    <div class="k-title" style="position:absolute;left:0;top:0;white-space:nowrap" data-at="c3-200">Come si <em>classificano</em></div>
+  </div>
+</div>
+<div style="position:absolute;left:96px;top:330px;width:660px" data-at="c0+600" data-out="c3-300">
+  <div class="k-mono" style="font-size:15px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase;margin-bottom:12px">Il meccanismo</div>
+  <div class="k-list" style="margin-top:0;gap:10px">
+    <div class="k-item" style="--c:#4cc9f0;font-size:22px;padding:11px 18px 11px 14px" data-at="w0:dorsale" data-hl="w0:dorsale,c1"><span class="n">1</span><span><b>Flessione dorsale</b> brusca</span></div>
+    <div class="k-item" style="--c:#ff7a6b;font-size:22px;padding:11px 18px 11px 14px" data-at="w0:contraggono" data-hl="w0:contraggono,c1"><span class="n">2</span><span>+ <b>contrazione violenta</b> dei peronei</span></div>
+    <div class="k-item" style="--c:#f6b33d;font-size:22px;padding:11px 18px 11px 14px" data-at="c1" data-hl="c1,c2"><span class="n">3</span><span><b>Retinacolo superiore</b> strappato dal perone</span></div>
+    <div class="k-item" style="--c:#ffb347;font-size:22px;padding:11px 18px 11px 14px" data-at="w1:scivolano" data-hl="w1:scivolano,c2"><span class="n">4</span><span>Tendini <b>davanti al malleolo</b></span></div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:16px">
+    <span class="k-tag" style="white-space:nowrap" data-at="w0:sci"><span class="d" style="--c:#4cc9f0"></span>caduta sugli sci</span>
+    <span class="k-tag" style="white-space:nowrap" data-at="w0:cambio"><span class="d" style="--c:#4cc9f0"></span>cambio di direzione</span>
+  </div>
+  <div class="k-card" style="margin-top:18px;padding:14px 20px;border-left:4px solid #ff5d5d;font-size:22px;line-height:1.35" data-at="c2">
+    <b style="color:#ff7a6b">Attenzione:</b> spesso scambiata per una <b>distorsione</b>. Chiedi sempre dello <b>scatto</b>.
+  </div>
+</div>
+<!-- Sobel -->
+<div class="k-card" style="position:absolute;left:96px;top:330px;width:760px;padding:16px 20px;box-sizing:border-box" data-at="c3" data-out="c4-200">
+  <div class="k-mono" style="font-size:15px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Classificazione di Sobel &middot; peroneo breve</div>
+  <svg viewBox="0 0 720 300" width="720" height="300" style="display:block;margin-top:6px" id="sob"></svg>
+</div>
+<!-- Redfern & Myerson -->
+<div style="position:absolute;left:96px;top:330px;width:760px" data-at="c4" >
+  <div class="k-mono" style="font-size:15px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase;margin-bottom:12px">Redfern e Myerson &middot; entrambi i tendini</div>
+  <div class="k-list" style="margin-top:0;gap:10px">
+    <div class="k-item" style="--c:#3ddc97;font-size:21px;padding:11px 18px 11px 14px" data-at="c4+500"><span class="n">I</span><span><b>Entrambi riparabili</b> → riparazione e tubularizzazione</span></div>
+    <div class="k-item" style="--c:#f6b33d;font-size:21px;padding:11px 18px 11px 14px" data-at="c4+1300"><span class="n">II</span><span><b>Uno irreparabile</b> → tenodesi al tendine sano</span></div>
+    <div class="k-item" style="--c:#ff5d5d;font-size:21px;padding:11px 18px 11px 14px" data-at="c4+2100"><span class="n">III</span><span><b>Entrambi irreparabili</b> → trasferimento tendineo o innesto</span></div>
+  </div>
+  <div class="k-sub" style="font-size:21px;margin-top:16px;color:#8a96ad" data-at="w4:guida">Utile al fisioterapista per capire cosa è stato fatto e quanto proteggere.</div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.74, focusY: 0.5, fov: 30 });
+    const leg = new K.Leg(st);
+    leg.vis(['calf'], 0);
+    const flash = K.glowSprite('#fff1c4', 2.8); st.scene.add(flash);
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.world('L', [4.6, 7.0, -4.1]), text: 'Retinacolo superiore', sub: 'si stacca dal perone', color: '#f6b33d', at: 'w1:retinacolo', out: 'c3-300', dx: 170, dy: 70 });
+    L({ anchor: () => leg.world('L', [3.4, 7.2, -1.0]), text: 'Tendini lussati', sub: 'davanti al malleolo', color: '#ff7a6b', at: 'w1:avanti', out: 'c3-300', dx: -230, dy: -90 });
+    L({ anchor: () => leg.tendonPoint('pb', 0.42), text: 'Breve: fissurazione', color: '#ffb347', at: 'c3+1200', out: 'c4', dx: -150, dy: 110 });
+    // Sobel drawings: four tendons, from flattened to a long full-thickness split
+    const svg = K.$('#sob');
+    const G = [];
+    const lab = [['I', 'appiattito'], ['II', 'fissurazione parziale', '< 1 cm'], ['III', 'a tutto spessore', '1–2 cm'], ['IV', 'a tutto spessore', '> 2 cm']];
+    for (let i = 0; i < 4; i++) {
+      const g = K.svg('g', { transform: `translate(${20 + i * 176},0)` }, svg);
+      K.svg('rect', { x: 0, y: 0, width: 160, height: 290, rx: 14, fill: 'rgba(255,255,255,.035)', stroke: 'rgba(255,255,255,.1)' }, g);
+      K.svg('text', { x: 80, y: 36, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#ffb347', 'font-family': 'Inter', text: 'Grado ' + lab[i][0] }, g);
+      // tendon (vertical ribbon)
+      const w0 = i === 0 ? 46 : 30;
+      K.svg('rect', { x: 80 - w0 / 2, y: 58, width: w0, height: 150, rx: 12, fill: '#f3ead6', opacity: .92 }, g);
+      if (i >= 1) {
+        const len = [0, 34, 76, 120][i];
+        const y0 = 133 - len / 2;
+        const gap = i === 1 ? 3 : 7;
+        const d = `M80,${y0} C${80 - gap},${y0 + len * 0.3} ${80 - gap},${y0 + len * 0.7} 80,${y0 + len} C${80 + gap},${y0 + len * 0.7} ${80 + gap},${y0 + len * 0.3} 80,${y0} Z`;
+        K.svg('path', { d, fill: i === 1 ? '#ff9a7a' : '#0b1121', stroke: '#ff5d5d', 'stroke-width': 2 }, g);
+        K.svg('line', { x1: 124, y1: y0, x2: 124, y2: y0 + len, stroke: '#a7b2c7', 'stroke-width': 1.5 }, g);
+        K.svg('line', { x1: 119, y1: y0, x2: 129, y2: y0, stroke: '#a7b2c7', 'stroke-width': 1.5 }, g);
+        K.svg('line', { x1: 119, y1: y0 + len, x2: 129, y2: y0 + len, stroke: '#a7b2c7', 'stroke-width': 1.5 }, g);
+      } else {
+        K.svg('text', { x: 80, y: 140, 'text-anchor': 'middle', 'font-size': 16, fill: '#5a4a30', 'font-family': 'Inter', 'font-weight': 700, text: '⟷' }, g);
+      }
+      K.svg('text', { x: 80, y: 238, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#eef2f8', 'font-family': 'Inter', text: lab[i][1] }, g);
+      if (lab[i][2]) K.svg('text', { x: 80, y: 264, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 700, fill: '#ff7a6b', 'font-family': 'JetBrains Mono', text: lab[i][2] }, g);
+      G.push(g);
+    }
+    return { st, leg, flash, G };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, leg = s.leg, w = K.w;
+    s.st.shots(t, [
+      [0, [2.6, 8.8, -1.0, 56, 128, 6]],
+      [300, [2.8, 8.4, -1.2, 44, 132, 6], 2800],
+      [c(1) - 300, [3.0, 7.8, -1.6, 32, 136, 6], 2400],
+      [c(2) + 400, [2.8, 7.8, -1.4, 37, 128, 4], 2600],
+      [c(3) - 300, [3.2, 7.3, -2.3, 17, 158, 4], 2600],
+      [c(4) - 200, [2.6, 6.0, 0.4, 48, 112, 6], 2800],
+      [D - 2600, [2.6, 6.0, 0.4, 48, 120, 8], 2400]
+    ]);
+    leg.vis(['skin'], 0.45 * (1 - K.p(t, 300, 1600)));
+    // mechanism: brisk dorsiflexion + strong contraction
+    const mech = K.win(t, w(0, 'dorsale') - 300, c(3) - 400, 500, 900);
+    const dfi = K.p(t, w(0, 'dorsale') - 200, 450, K.easeOut);
+    const con = K.win(t, w(0, 'contraggono') - 200, c(3) - 400, 250, 900);
+    leg.setPose({
+      pf: -22 * dfi * mech,
+      ev: 6 * con,
+      contract: con * (0.75 + 0.25 * K.osc(t, 500)),
+      sprTear: K.p(t, w(1, 'stacca') - 300, 600, K.easeOut) * (1 - K.p(t, c(3) - 600, 600)),
+      sublux: K.p(t, w(1, 'scivolano') - 200, 500, K.easeOut) * (1 - K.p(t, c(3) - 600, 600)),
+      split: K.p(t, c(3) + 300, 1200) * 0.2 + 0.45 * K.p(t, c(3) + 3500, 3500)
+    });
+    leg.glow(['pl_m', 'pb_m'], '#ff7a6b', 0.75 * con);
+    leg.vis(['ret'], K.win(t, c(0) + 600, c(3), 700, 600));
+    leg.glow(['spr', 'spr_b'], '#ff5d5d', 0.7 * K.win(t, w(1, 'stacca') - 300, c(3), 300, 600));
+    s.flash.position.copy(leg.world('L', [3.9, 7.8, -2.6]));
+    s.flash.material.opacity = 0.9 * K.win(t, w(1, 'stacca') - 300, w(1, 'stacca') + 300, 80, 500);
+    const pbOn = K.win(t, c(3), Infinity, 600);
+    leg.glow(['pb_t', 'pb_prox', 'pb_dist', 'pb_split_a', 'pb_split_b'], '#ffb347', 0.7 * Math.max(pbOn, K.win(t, w(1, 'scivolano'), c(3), 300, 500)));
+    leg.glow(['pl_t'], '#5ec8ff', 0.7 * Math.max(K.win(t, c(4), Infinity, 600), K.win(t, w(1, 'scivolano'), c(3), 300, 500)));
+    leg.vis(['sheaths'], 0);
+    const xr = K.win(t, c(3) - 300, c(4) - 200, 900, 700);
+    leg.vis(['fibula', 'malleolusMed', 'tibia'], 1 - 0.72 * xr);
+    leg.vis(['pl_t'], 1 - 0.55 * xr);
+    // Sobel grades appear in sequence
+    const dur = c(4) - c(3);
+    s.G.forEach((g, i) => {
+      const a = K.p(t, c(3) + 600 + i * dur * 0.2, 500);
+      const hl = K.win(t, c(3) + 600 + i * dur * 0.2, c(3) + 600 + (i + 1) * dur * 0.2, 300, 300);
+      g.style.opacity = (a * (0.55 + 0.45 * Math.max(hl, i === 3 ? K.p(t, c(3) + 600 + 3 * dur * 0.2) : 0))).toFixed(3);
+    });
+  }
+});
+</script>

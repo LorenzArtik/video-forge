@@ -1,0 +1,116 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:800px;left:1000px;top:140px;background:#0e7490;opacity:.25"></div>
+</div>
+<div class="k-panel" style="top:140px;width:820px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica tendinea</div>
+  <div class="k-title" data-at="400">Come risponde <em>al carico</em></div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:286px;width:840px;height:600px;padding:12px 16px" data-at="c1-300" data-out="c5">
+  <svg id="ss" viewBox="0 0 808 576" width="808" height="576" style="display:block"></svg>
+</div>
+<div id="ve" style="position:absolute;left:96px;top:286px;width:840px">
+  <div class="k-card ve" data-at="w5:scorrimento" style="display:flex;align-items:center;gap:18px;padding:12px 18px;height:176px;box-sizing:border-box">
+    <div style="flex:1"><div style="font-size:27px;font-weight:760">Scorrimento viscoso</div><div style="font-size:20px;color:#a7b2c7;margin-top:6px">carico costante → si allunga lentamente</div></div>
+    <svg id="ve1" viewBox="0 0 330 150" width="330" height="150"></svg>
+  </div>
+  <div class="k-card ve" data-at="w5:rilassamento" style="display:flex;align-items:center;gap:18px;padding:12px 18px;height:176px;box-sizing:border-box;margin-top:16px">
+    <div style="flex:1"><div style="font-size:27px;font-weight:760">Rilassamento</div><div style="font-size:20px;color:#a7b2c7;margin-top:6px">allungamento costante → la tensione cala</div></div>
+    <svg id="ve2" viewBox="0 0 330 150" width="330" height="150"></svg>
+  </div>
+  <div class="k-card ve" data-at="w5:isteresi" style="display:flex;align-items:center;gap:18px;padding:12px 18px;height:176px;box-sizing:border-box;margin-top:16px">
+    <div style="flex:1"><div style="font-size:27px;font-weight:760">Isteresi</div><div style="font-size:20px;color:#a7b2c7;margin-top:6px">a ogni ciclo un po' di energia diventa calore</div></div>
+    <svg id="ve3" viewBox="0 0 330 150" width="330" height="150"></svg>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:1380px;top:150px;width:420px;padding:14px 20px" data-at="c1">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Allungamento del tendine</div>
+  <div style="display:flex;align-items:baseline;gap:14px"><div class="k-kpi" id="eps" style="font-size:56px">0,0%</div><div id="reg" style="font-size:22px;font-weight:700"></div></div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.76, focusY: 0.56, fov: 30 });
+    const fb = new K.FibrilBundle(st, { n: 30, len: 10, radius: 1.1, amp: 0.18, wl: 1.3, r: 0.065 });
+    fb.group.rotation.set(0, 0, 0);
+    const clampL = [0, 1].map(i => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 3.2, 3.2), new THREE.MeshPhysicalMaterial({ color: 0x3a4660, roughness: 0.5, clearcoat: 0.4, metalness: 0.3 })); st.scene.add(m); return m; });
+    const arrows = [0, 1].map(() => { const a = K.arrow('#f6b33d', 2.6, 0.2); st.scene.add(a); return a; });
+    // stress-strain chart
+    const svg = K.$('#ss');
+    const ch = new K.Chart(svg, { x: [0, 10.4], y: [0, 1.08], box: [80, 40, 690, 430] });
+    const raw = x => {
+      if (x < 2) return 0.15 * (x / 2) * (x / 2);
+      if (x < 4) return 0.15 + 0.3 * (x - 2);
+      if (x < 8) { const u = x - 4; return 0.75 + 0.3 * u - 0.0375 * u * u; }
+      return 1.35 - 0.27 * (x - 8) * (x - 8);
+    };
+    const f = x => Math.max(0, raw(x) / 1.35);
+    const regions = [[0, 2, '#4cc9f0', 'piede', 'crimp'], [2, 4, '#3ddc97', 'lineare', 'elastica'], [4, 8, '#f6b33d', 'microrotture', ''], [8, 10.4, '#ff5d5d', 'rottura', '']];
+    const regEls = regions.map(([a, b, col, l1, l2]) => {
+      const g = K.svg('g', {}, svg);
+      K.svg('rect', { x: ch.sx(a), y: 40, width: ch.sx(b) - ch.sx(a), height: 430, fill: col, opacity: 0.09 }, g);
+      K.svg('text', { x: (ch.sx(a) + ch.sx(b)) / 2, y: 70, 'text-anchor': 'middle', 'font-size': 21, fill: col, 'font-family': 'Inter', 'font-weight': 750, text: l1 }, g);
+      if (l2) K.svg('text', { x: (ch.sx(a) + ch.sx(b)) / 2, y: 94, 'text-anchor': 'middle', 'font-size': 17, fill: col, 'font-family': 'Inter', text: l2 }, g);
+      return g;
+    });
+    ch.axes({ xt: [[0, '0'], [2, '2%'], [4, '4%'], [6, '6%'], [8, '8%'], [10, '10%']], fs: 20, xl: 'deformazione (allungamento)', yl: 'sforzo (carico)' });
+    const curve = K.svg('path', { d: ch.fn(f, 0, 10.2, 300), fill: 'none', stroke: '#eef2f8', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    const dot = K.svg('circle', { r: 11, fill: '#f6b33d', stroke: '#fff', 'stroke-width': 3 }, svg);
+    // viscoelastic mini charts
+    const mini = (id, fn, col, area) => {
+      const s2 = K.$(id), c2 = new K.Chart(s2, { x: [0, 1], y: [0, 1.1], box: [20, 10, 300, 120] });
+      K.svg('path', { d: 'M20,10 L20,130 L320,130', stroke: 'rgba(255,255,255,.3)', 'stroke-width': 2, fill: 'none' }, s2);
+      if (area) K.svg('path', { d: area(c2), fill: col, opacity: 0.25 }, s2);
+      return fn(c2, s2);
+    };
+    const creep = mini('#ve1', (c2, s2) => K.svg('path', { d: c2.fn(x => x < 0.05 ? x / 0.05 * 0.55 : 0.55 + 0.4 * (1 - Math.exp(-(x - 0.05) / 0.3)), 0, 1), stroke: '#4cc9f0', 'stroke-width': 4, fill: 'none' }, s2));
+    const relax = mini('#ve2', (c2, s2) => K.svg('path', { d: c2.fn(x => x < 0.05 ? x / 0.05 : 0.45 + 0.55 * Math.exp(-(x - 0.05) / 0.22), 0, 1), stroke: '#a78bfa', 'stroke-width': 4, fill: 'none' }, s2));
+    const load = x => 0.9 * Math.pow(x, 1.6), unload = x => 0.9 * Math.pow(x, 2.6);
+    const hyst = mini('#ve3', (c2, s2) => {
+      const g = K.svg('g', {}, s2);
+      K.svg('path', { d: c2.fn(load, 0, 1), stroke: '#ff7a6b', 'stroke-width': 4, fill: 'none' }, g);
+      K.svg('path', { d: c2.fn(unload, 0, 1), stroke: '#3ddc97', 'stroke-width': 4, fill: 'none' }, g);
+      return g;
+    }, '#f6b33d', c2 => c2.area(load, 0, 1, unload));
+    return { st, fb, clampL, arrows, ch, f, curve, dot, regEls, creep, relax, hyst };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs;
+    s.st.shots(t, [
+      [0, [0, 0, 0, 34, 34, 16]],
+      [300, [0, 0, 0, 30, 28, 14], 3000],
+      [c(1) - 200, [0, 0, 0, 27, 22, 12], 3000],
+      [c(2) - 200, [0, 0, 0, 28, 30, 14], 2600],
+      [c(3) - 200, [0, 0, 0, 27, 18, 10], 2600],
+      [c(4) - 200, [0, 0, 0, 30, 36, 16], 2600],
+      [D - 3000, [0, 0, 0, 29, 28, 14], 2800]
+    ]);
+    // strain program (percent)
+    let eps = K.keys(t, [[c(1) + 400, 0], [c(1) + 6500, 2], [c(2) + 600, 2], [c(2) + 6000, 4], [c(3) + 300, 4], [K.w(3, 'otto') - 300, 8], [K.w(3, 'rottura') - 600, 8], [K.w(3, 'rottura') + 600, 10.2]], K.easeInOut);
+    // viscoelastic section: cyclic loading 0..3%
+    const cyc = K.win(t, c(4) + 300, Infinity, 1000);
+    const fresh = K.win(t, c(4) - 400, Infinity, 600);
+    if (fresh > 0) eps = eps * (1 - fresh) + cyc * 3 * K.osc(t - c(4), 2600);
+    const dmg = (1 - fresh) * (K.clamp((eps - 4) / 4) * 0.55 + K.clamp((eps - 8) / 2.2) * 0.45);
+    s.fb.set({ strain: eps / 100, damage: dmg, open: K.clamp((eps - 8) / 2) });
+    const half = 5 * (1 + Math.max(0, eps / 100 - 0.02) * 2.2);
+    s.clampL[0].position.set(-half - 0.6, 0, 0); s.clampL[1].position.set(half + 0.6, 0, 0);
+    s.arrows[0].point([-half - 1.3, 0, 0], [-1, 0, 0]); s.arrows[1].point([half + 1.3, 0, 0], [1, 0, 0]);
+    const pull = K.clamp(eps / 3);
+    s.arrows.forEach(a => K.setOpacity(a, 0.25 + 0.75 * pull));
+    // chart
+    const e2 = Math.min(eps, 10.2);
+    s.dot.setAttribute('cx', s.ch.sx(e2).toFixed(1)); s.dot.setAttribute('cy', s.ch.sy(s.f(e2)).toFixed(1));
+    s.dot.style.opacity = K.win(t, c(1), c(4), 400, 400);
+    K.draw(s.curve, K.p(t, c(1) - 300, 1800));
+    s.regEls.forEach((g, i) => { g.style.opacity = K.win(t, [c(1), c(2), c(3), K.w(3, 'rottura') - 600][i], Infinity, 500).toFixed(3); });
+    const regName = eps < 2 ? ['regione a piede', '#4cc9f0'] : eps < 4.05 ? ['lineare', '#3ddc97'] : eps < 8 ? ['microrotture', '#f6b33d'] : ['rottura', '#ff5d5d'];
+    const rg = K.$('#reg');
+    if (fresh > 0.5) { K.setText(rg, 'carico ciclico'); rg.style.color = '#a7b2c7'; }
+    else { K.setText(rg, t > c(1) ? regName[0] : ''); rg.style.color = regName[1]; }
+    K.setText(K.$('#eps'), eps.toFixed(1).replace('.', ',') + '%');
+    // mini charts draw in
+    K.$$('#ve1 path, #ve2 path').forEach(p => { if (p.getAttribute('stroke') !== 'rgba(255,255,255,.3)') K.draw(p, K.p(t, K.w(5, p.closest('svg').id === 've1' ? 'scorrimento' : 'rilassamento'), 1600)); });
+    s.hyst.style.opacity = K.win(t, K.w(5, 'isteresi'), Infinity, 600);
+  }
+});
+</script>

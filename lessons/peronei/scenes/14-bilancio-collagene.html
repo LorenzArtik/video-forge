@@ -1,0 +1,71 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:1100px;height:700px;left:500px;top:240px;background:#0e7490;opacity:.2"></div>
+</div>
+<style>
+  .day{flex:1;height:84px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:19px;color:#a7b2c7;position:relative}
+  .day.on{background:rgba(61,220,151,.14);border-color:rgba(61,220,151,.6);color:#eef2f8}
+  .day b{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.1em}
+</style>
+<div class="k-panel" style="top:140px;width:1600px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica tendinea</div>
+  <div class="k-title" data-at="400">Il bilancio del <em>collagene</em> dopo il carico</div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:270px;width:1728px;height:480px;padding:10px 20px" data-at="c1-300">
+  <svg id="cb" viewBox="0 0 1688 460" width="1688" height="460" style="display:block"></svg>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:768px;width:1180px;height:170px;padding:12px 20px;box-sizing:border-box" data-at="c4">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Carico tendineo intenso: 48 – 72 h tra due sedute</div>
+  <div style="display:flex;gap:10px;margin-top:12px">
+    <div class="day on" data-at="c4+300"><b>LUN</b>carico</div><div class="day"><b>MAR</b>recupero</div><div class="day on" data-at="c4+1100"><b>MER</b>carico</div>
+    <div class="day"><b>GIO</b>recupero</div><div class="day"><b>VEN</b>recupero</div><div class="day on" data-at="c4+1900"><b>SAB</b>carico</div><div class="day"><b>DOM</b>recupero</div>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:1300px;top:768px;width:524px;height:170px;padding:18px 24px;box-sizing:border-box;border-left:4px solid #a78bfa;display:flex;flex-direction:column;justify-content:center" data-at="c5">
+  <div style="font-size:24px;line-height:1.35">Modifiche strutturali del tendine:</div>
+  <div style="font-size:34px;font-weight:800;color:#a78bfa;margin-top:4px">mesi, non settimane</div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const svg = K.$('#cb');
+    const ch = new K.Chart(svg, { x: [0, 72], y: [0.6, 2.7], box: [90, 40, 1540, 330] });
+    ch.axes({ xt: [[0, '0'], [12, '12 h'], [24, '24 h'], [36, '36 h'], [48, '48 h'], [60, '60 h'], [72, '72 h']], grid: true, fs: 20, xl: 'ore dopo la seduta' });
+    K.svg('text', { x: 90, y: 24, 'font-size': 19, fill: '#a7b2c7', 'font-family': 'Inter', 'font-weight': 600, text: 'attività rispetto al riposo' }, svg);
+    const S = h => 1 + (1 - Math.exp(-h / 10)) * Math.exp(-h / 120);
+    const Dg = h => 1 + 1.4 * (h / 12) * Math.exp(1 - h / 12);
+    K.svg('path', { d: ch.pts([[0, 1], [72, 1]]), stroke: 'rgba(255,255,255,.25)', 'stroke-width': 2, 'stroke-dasharray': '6 6', fill: 'none' }, svg);
+    // crossing point
+    let hx = 0; for (let h = 1; h < 72; h += 0.05) { if (S(h) >= Dg(h)) { hx = h; break; } }
+    const neg = K.svg('path', { d: ch.area(Dg, 0, hx, S, 120), fill: 'rgba(255,93,93,.28)' }, svg);
+    const pos = K.svg('path', { d: ch.area(S, hx, 72, Dg, 120), fill: 'rgba(61,220,151,.24)' }, svg);
+    const pD = K.svg('path', { d: ch.fn(Dg, 0, 72, 240), fill: 'none', stroke: '#ff7a6b', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    const pS = K.svg('path', { d: ch.fn(S, 0, 72, 240), fill: 'none', stroke: '#3ddc97', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    const lS = K.svg('text', { x: ch.sx(58), y: ch.sy(S(58)) - 16, 'font-size': 22, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 800, text: 'sintesi' }, svg);
+    const lD = K.svg('text', { x: ch.sx(14), y: ch.sy(Dg(14)) - 16, 'font-size': 22, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 800, text: 'degradazione' }, svg);
+    const tNeg = K.svg('text', { x: ch.sx(hx / 2), y: ch.sy(0.75), 'text-anchor': 'middle', 'font-size': 23, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 800, text: 'bilancio negativo · più vulnerabile' }, svg);
+    const tPos = K.svg('text', { x: ch.sx((hx + 72) / 2), y: ch.sy(0.75), 'text-anchor': 'middle', 'font-size': 23, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 800, text: 'bilancio positivo · adattamento' }, svg);
+    const cur = K.svg('line', { x1: 0, x2: 0, y1: 40, y2: 370, stroke: '#f6b33d', 'stroke-width': 2.5 }, svg);
+    const cross = K.svg('line', { x1: ch.sx(hx), x2: ch.sx(hx), y1: 40, y2: 370, stroke: 'rgba(255,255,255,.5)', 'stroke-width': 2, 'stroke-dasharray': '4 6' }, svg);
+    return { S, Dg, ch, pD, pS, lS, lD, neg, pos, tNeg, tPos, cur, cross, hx };
+  },
+  update(t, ctx, s) {
+    const c = K.cue;
+    const h = K.keys(t, [[c(1) + 300, 0], [c(2) - 200, 20], [c(3), s.hx], [c(3) + 3200, 72]], K.easeInOut);
+    const f = h / 72;
+    const hh = Math.max(0.2, h);
+    if (s._h !== hh) { s._h = hh; s.pS.setAttribute('d', s.ch.fn(s.S, 0, hh, 160)); s.pD.setAttribute('d', s.ch.fn(s.Dg, 0, hh, 160)); }
+    s.pS.style.opacity = K.win(t, c(1) + 200, Infinity, 300);
+    s.pD.style.opacity = K.win(t, c(1) + 200, Infinity, 300);
+    s.lS.style.opacity = K.clamp((h - 50) / 6);
+    s.lD.style.opacity = K.win(t, K.w(1, 'degradazione'), Infinity, 400);
+    const x = s.ch.sx(h);
+    s.cur.setAttribute('x1', x); s.cur.setAttribute('x2', x);
+    s.cur.style.opacity = K.win(t, c(1) + 300, c(4), 300, 600);
+    s.neg.style.opacity = K.win(t, c(2), Infinity, 600) * (0.7 + 0.3 * K.win(t, c(2), c(3), 300, 300) * K.osc(t, 1000));
+    s.tNeg.style.opacity = K.win(t, c(2) + 600, Infinity, 500);
+    s.pos.style.opacity = K.win(t, c(3), Infinity, 600);
+    s.tPos.style.opacity = K.win(t, c(3) + 800, Infinity, 500);
+    s.cross.style.opacity = K.win(t, c(3), Infinity, 400);
+  }
+});
+</script>

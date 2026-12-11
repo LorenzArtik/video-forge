@@ -13,13 +13,22 @@
     "install-skill": "./install-skill.sh",
     "postinstall": "echo '[video-forge] Run ./install-skill.sh to install the Claude Code skill'"
   },
-  "keywords": ["video", "marketing", "claude-code", "puppeteer", "tts", "gemini", "animation"],
+  "keywords": [
+    "video",
+    "marketing",
+    "claude-code",
+    "puppeteer",
+    "tts",
+    "gemini",
+    "animation"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/LorenzArtik/video-forge"
   },
   "dependencies": {
     "puppeteer": "^23.0.0",
+    "three": "^0.170.0",
     "uuid": "^10.0.0"
   },
   "engines": {

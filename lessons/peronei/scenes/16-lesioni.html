@@ -1,0 +1,109 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:820px;left:950px;top:140px;background:#b91c1c;opacity:.16"></div>
+</div>
+<div class="k-scrim-left" style="width:1000px"></div>
+<div class="k-panel" style="top:140px;width:720px">
+  <div class="k-eyebrow" data-at="200"><i></i>Le lesioni</div>
+  <div class="k-title" data-at="400">Le quattro <em>lesioni</em> tipiche</div>
+  <div class="k-list" style="margin-top:26px;gap:10px">
+    <div class="k-item" style="--c:#ff7a6b;font-size:22px;padding:11px 18px 11px 14px" data-at="c1" data-hl="c1,c2"><span class="n">1</span><span><b>Tenosinovite / tendinopatia</b>: guaina dolente e gonfia</span></div>
+    <div class="k-item" style="--c:#ffb347;font-size:22px;padding:11px 18px 11px 14px" data-at="c2" data-hl="c2,c3"><span class="n">2</span><span><b>Lesione longitudinale del breve</b>: la più frequente</span></div>
+    <div class="k-item" style="--c:#5ec8ff;font-size:22px;padding:11px 18px 11px 14px" data-at="c3" data-hl="c3,c4"><span class="n">3</span><span><b>Lesione del lungo</b>: cuboide e os peroneum</span></div>
+    <div class="k-item" style="--c:#f6b33d;font-size:22px;padding:11px 18px 11px 14px" data-at="c4" data-hl="c4,end"><span class="n">4</span><span><b>Instabilità</b>: sublussazione e lussazione</span></div>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:600px;width:600px;height:300px;padding:14px 18px;box-sizing:border-box" data-at="w2:martello-300" data-out="c3+400">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Martello e incudine &middot; sezione dietro al malleolo</div>
+  <svg viewBox="0 0 560 240" width="560" height="240" style="display:block;margin-top:2px">
+    <defs><marker id="am" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff5d5d"/></marker></defs>
+    <path d="M40,120 C40,60 130,36 186,60 C204,68 212,84 209,100 Q194,120 209,140 C212,156 204,172 186,180 C130,204 40,184 40,120 Z" fill="#d9c6a2" stroke="#efe3cc" stroke-width="1.5"/>
+    <text x="78" y="118" font-size="18" fill="#3b2f1c" font-family="Inter" font-weight="800">Perone</text>
+    <text x="78" y="140" font-size="15" fill="#5a4a30" font-family="Inter" font-weight="600">incudine</text>
+    <g id="pbA"><path d="M214,82 C228,82 236,100 236,120 L214,120 Z" fill="#ffb347"/></g>
+    <g id="pbB"><path d="M214,120 L236,120 C236,140 228,158 214,158 Z" fill="#ffb347"/></g>
+    <g id="plC"><circle cx="268" cy="120" r="26" fill="#5ec8ff"/></g>
+    <g id="hit"><path d="M340,120 L304,120" stroke="#ff5d5d" stroke-width="5" marker-end="url(#am)"/>
+      <path d="M332,84 L304,100" stroke="#ff5d5d" stroke-width="4" marker-end="url(#am)"/>
+      <path d="M332,156 L304,140" stroke="#ff5d5d" stroke-width="4" marker-end="url(#am)"/></g>
+    <text x="356" y="112" font-size="17" fill="#5ec8ff" font-family="Inter" font-weight="800">Lungo = martello</text>
+    <text x="356" y="134" font-size="15" fill="#a7b2c7" font-family="Inter">spinge il breve contro l'osso</text>
+    <text id="pbt" x="190" y="222" font-size="17" fill="#ffb347" font-family="Inter" font-weight="800">Breve: si appiattisce e si fende</text>
+  </svg>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.7, focusY: 0.5, fov: 30 });
+    const leg = new K.Leg(st);
+    leg.vis(['calf'], 0);
+    const hot = K.glowSprite('#ff3b2f', 3.6); st.scene.add(hot);
+    const hot2 = K.glowSprite('#ff3b2f', 3.2); st.scene.add(hot2);
+    const flash = K.glowSprite('#fff1c4', 2.6); st.scene.add(flash);
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.tendonPoint('pl', 0.47), text: 'Guaina infiammata', sub: 'dolore e gonfiore', color: '#ff7a6b', at: 'w1:gonfiore', out: 'c2', dx: 170, dy: -70 });
+    L({ anchor: () => leg.tendonPoint('pb', 0.42), text: 'Breve fissurato', sub: 'lesione longitudinale', color: '#ffb347', at: 'w2:incudine+600', out: 'c3', dx: -150, dy: 110 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.47), text: 'Lungo', sub: 'il martello', color: '#5ec8ff', at: 'w2:martello', out: 'c3', dx: 170, dy: -80 });
+    L({ anchor: () => leg.tendonPoint('pl', leg.ospU), text: 'Lungo al cuboide', sub: 'os peroneum', color: '#5ec8ff', at: 'w3:cuboide', out: 'c4', dx: 170, dy: -80 });
+    L({ anchor: () => leg.world('L', [4.6, 7.0, -4.1]), text: 'Retinacolo che cede', color: '#f6b33d', at: 'w4:cede', out: 'c5+800', dx: 170, dy: 60 });
+    L({ anchor: () => leg.world('L', [3.4, 7.2, -1.0]), text: 'Tendini sul malleolo', sub: 'scatto', color: '#ff7a6b', at: 'w4:scatto', dx: -220, dy: -80 });
+    return { st, leg, hot, hot2, flash };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, leg = s.leg, w = K.w;
+    s.st.shots(t, [
+      [0, [2.6, 9.0, -1.2, 58, 112, 8]],
+      [300, [2.8, 8.6, -1.4, 50, 118, 8], 2600],
+      [c(1) - 300, [3.0, 7.8, -1.6, 32, 126, 8], 2400],
+      [c(2) - 200, [3.1, 8.2, -2.2, 25, 152, 8], 2400],
+      [K.w(2, 'incudine') - 300, [3.2, 7.3, -2.3, 17, 158, 4], 1800],
+      [c(3) + 100, [1.6, 2.2, 3.6, 30, 118, -36], 2400],
+      [c(4) - 300, [2.9, 7.6, -1.6, 30, 112, 4], 2600],
+      [D - 2600, [2.9, 7.6, -1.6, 32, 120, 6], 2400]
+    ]);
+    leg.vis(['skin'], 0.45 * (1 - K.p(t, 300, 1600)));
+    // 1 — tenosynovitis: inflamed sheaths
+    const ten = K.win(t, c(1), c(2) + 600, 700, 900);
+    leg.vis(['sheaths'], Math.min(1, 0.15 + 2.6 * ten));
+    leg.glow(['sh_pl', 'sh_pb'], '#ff3b2f', ten * (0.7 + 0.3 * K.osc(t, 900)));
+    const xr = K.win(t, w(2, 'incudine') - 300, c(3) + 200, 900, 700);
+    leg.vis(['fibula', 'malleolusMed', 'tibia'], 1 - 0.72 * xr);
+    leg.vis(['pl_t'], 1 - 0.55 * xr);
+    leg.mats.sheath.opacity = 0.033 + 0.42 * ten * (0.8 + 0.2 * K.osc(t, 900));
+    s.hot.position.copy(leg.world('L', [3.45, 7.4, -2.8]));
+    s.hot.material.opacity = ten * (0.45 + 0.35 * K.osc(t, 900));
+    // 2 — longitudinal split of the brevis (hammer = longus, anvil = fibula)
+    const sp = 0.6 * K.p(t, w(2, 'incudine') + 300, Math.max(800, w(2, 'fende') - w(2, 'incudine')), K.easeInOut) * (1 - K.p(t, c(4) - 600, 900));
+    const cmp = K.win(t, w(2, 'schiacciato'), c(3), 500, 600);
+    leg.glow(['pl_t'], '#5ec8ff', 0.85 * Math.max(cmp * (0.6 + 0.4 * K.osc(t, 700)), K.win(t, c(3), c(4), 600, 600)));
+    // 3 — long peroneal at the cuboid
+    const plL = K.win(t, c(3), c(4), 600, 700);
+    const osp = K.win(t, c(3) - 200, c(4) + 400, 600, 600);
+    leg.parts.osp.visible = osp > 0.01;
+    leg.parts.osp.scale.set(1.35 * osp, 1.0 * osp, 1.6 * osp);
+    leg.glow(['osp'], '#ff5d5d', 0.6 * plL * K.osc(t, 900));
+    s.hot2.position.copy(leg.tendonPoint('pl', leg.ospU));
+    s.hot2.material.opacity = plL * (0.5 + 0.4 * K.osc(t, 900));
+    // 4 — instability: retinaculum gives way, tendons snap over the malleolus
+    const tear = K.p(t, w(4, 'cede') - 200, 1200);
+    const snap = (t0) => K.p(t, t0, 260, K.easeOut) * (1 - K.p(t, t0 + 1300, 700));
+    let sub = Math.max(snap(w(4, 'scatto') - 150), 0.55 * K.p(t, c(5), 600) );
+    sub = Math.max(sub, K.p(t, w(5, 'lussazione') - 100, 500));
+    leg.vis(['ret'], K.win(t, c(4) - 400, Infinity, 700));
+    leg.glow(['spr', 'spr_b'], '#ff5d5d', 0.7 * K.win(t, w(4, 'cede'), Infinity, 400) * (0.6 + 0.4 * K.osc(t, 800)));
+    leg.setPose({ split: sp, sprTear: tear, sublux: sub, pf: -6 * K.win(t, c(4), Infinity, 800), ev: 4 * K.win(t, c(4), Infinity, 800) });
+    const pbRed = K.win(t, w(4, 'scatto'), Infinity, 400);
+    if (pbRed > 0.01) leg.glow(['pb_t', 'pb_prox', 'pb_dist', 'pb_split_a', 'pb_split_b'], '#ff7a6b', 0.6 * pbRed);
+    else leg.glow(['pb_t', 'pb_prox', 'pb_dist', 'pb_split_a', 'pb_split_b'], '#ffb347', 0.75 * K.win(t, c(2), c(3), 600, 600));
+    s.flash.position.copy(leg.world('L', [3.6, 7.4, -1.4]));
+    s.flash.material.opacity = 0.9 * Math.max(K.win(t, w(4, 'scatto') - 150, w(4, 'scatto') + 250, 80, 450), K.win(t, w(5, 'lussazione') - 100, w(5, 'lussazione') + 300, 80, 500));
+    // hammer & anvil inset
+    const g = K.p(t, w(2, 'incudine') + 300, Math.max(800, w(2, 'fende') - w(2, 'incudine')));
+    const pa = K.$('#pbA'), pb = K.$('#pbB'), pc = K.$('#plC'), hit = K.$('#hit');
+    const push = 10 * K.osc(t, 900) * K.win(t, w(2, 'martello') - 300, c(3), 300, 300);
+    if (pa) pa.setAttribute('transform', `translate(${(-4 * g).toFixed(1)},${(-14 * g).toFixed(1)}) rotate(${(-12 * g).toFixed(1)} 214 120)`);
+    if (pb) pb.setAttribute('transform', `translate(${(-4 * g).toFixed(1)},${(14 * g).toFixed(1)}) rotate(${(12 * g).toFixed(1)} 214 120)`);
+    if (pc) pc.setAttribute('transform', `translate(${(-push - 18 * g).toFixed(1)},0)`);
+    if (hit) hit.style.opacity = (0.4 + 0.6 * K.osc(t, 900)).toFixed(3);
+  }
+});
+</script>

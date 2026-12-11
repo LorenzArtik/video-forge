@@ -1,0 +1,38 @@
+{
+  "hash": "dd4c9f35bca78316e8dde7d56ff8c5620cb5c8e4",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 32921,
+  "sentences": [
+    {
+      "text": "Vediamo ora le lesioni principali.",
+      "startMs": 0,
+      "endMs": 2240
+    },
+    {
+      "text": "La tenosinovite e la tendinopatia: dolore e gonfiore lungo la guaina, dietro e sotto il malleolo.",
+      "startMs": 2660,
+      "endMs": 8312
+    },
+    {
+      "text": "La lesione longitudinale del peroneo breve, la più frequente: il breve viene schiacciato tra il lungo e il perone, come tra un martello e un'incudine, e si fende per il lungo.",
+      "startMs": 8732,
+      "endMs": 18356
+    },
+    {
+      "text": "La lesione del peroneo lungo, più rara, tipica attorno al cuboide e all'os peroneum.",
+      "startMs": 18776,
+      "endMs": 23193
+    },
+    {
+      "text": "E l'instabilità dei tendini: se il retinacolo superiore cede, i tendini scavalcano il malleolo con uno scatto.",
+      "startMs": 23613,
+      "endMs": 30177
+    },
+    {
+      "text": "È la sublussazione, o la lussazione.",
+      "startMs": 30597,
+      "endMs": 32921
+    }
+  ]
+}

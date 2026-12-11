@@ -1,0 +1,84 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:1100px;height:700px;left:600px;top:260px;background:#1d4ed8;opacity:.2"></div>
+</div>
+<div class="k-panel" style="top:140px;width:1500px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica muscolare</div>
+  <div class="k-title" data-at="400">Quanto dura <em>la fatica muscolare?</em></div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:300px;width:1728px;height:620px;padding:10px 20px" data-at="c1">
+  <svg id="rc" viewBox="0 0 1688 600" width="1688" height="600" style="display:block"></svg>
+</div>
+<script>
+K.scene({
+  setup() {
+    const svg = K.$('#rc');
+    const X0 = 10, X1 = 10 * 86400;
+    const lanes = [
+      { name: 'Metabolica', sub: 'fosfocreatina', c: '#3ddc97', top: 40 },
+      { name: 'Bassa frequenza', sub: 'rilascio del calcio', c: '#4cc9f0', top: 210 },
+      { name: 'Danno muscolare', sub: 'dolore ritardato (DOMS)', c: '#ff7a6b', top: 380 }
+    ];
+    const H = 130, box = [330, 0, 1320, 0];
+    const ticks = [[30, '30 s'], [60, '1 min'], [300, '5 min'], [3600, '1 h'], [6 * 3600, '6 h'], [86400, '24 h'], [3 * 86400, '72 h'], [7 * 86400, '7 g']];
+    const axis = new K.Chart(svg, { x: [X0, X1], y: [0, 1], box: [330, 40, 1320, 470], logX: true });
+    ticks.forEach(([v, l]) => {
+      const x = axis.sx(v);
+      K.svg('line', { x1: x, x2: x, y1: 30, y2: 520, stroke: 'rgba(255,255,255,.07)' }, svg);
+      K.svg('text', { x, y: 552, 'text-anchor': 'middle', 'font-size': 20, fill: '#8a96ad', 'font-family': 'JetBrains Mono', text: l }, svg);
+    });
+    K.svg('text', { x: 1650, y: 590, 'text-anchor': 'end', 'font-size': 18, fill: '#a7b2c7', 'font-family': 'Inter', 'font-weight': 600, text: 'tempo dopo lo sforzo (scala logaritmica) →' }, svg);
+    const out = {};
+    lanes.forEach((ln, i) => {
+      const g = K.svg('g', { id: 'lane' + i }, svg);
+      ln.g = g;
+      ln.bg = K.svg('rect', { x: 0, y: ln.top - 14, width: 1680, height: H + 28, rx: 16, fill: 'rgba(255,255,255,.0)' }, g);
+      K.svg('rect', { x: 14, y: ln.top + 20, width: 8, height: H - 40, rx: 4, fill: ln.c }, g);
+      K.svg('text', { x: 38, y: ln.top + 58, 'font-size': 27, fill: '#eef2f8', 'font-family': 'Inter', 'font-weight': 750, text: ln.name }, g);
+      K.svg('text', { x: 38, y: ln.top + 88, 'font-size': 19, fill: '#a7b2c7', 'font-family': 'Inter', text: ln.sub }, g);
+      K.svg('line', { x1: 330, x2: 1650, y1: ln.top + H, y2: ln.top + H, stroke: 'rgba(255,255,255,.18)', 'stroke-width': 2 }, g);
+      ln.ch = new K.Chart(svg, { x: [X0, X1], y: i === 1 ? [0.4, 1.1] : [0, 1], box: [330, ln.top, 1320, H], logX: true });
+    });
+    // lane 1: PCr resynthesis (half time ~30 s)
+    const pcr = x => 1 - 0.72 * Math.exp(-x * Math.LN2 / 30);
+    out.p1 = K.svg('path', { d: lanes[0].ch.fn(pcr, X0, X1, 300), fill: 'none', stroke: '#3ddc97', 'stroke-width': 5, 'stroke-linecap': 'round' }, lanes[0].g);
+    out.a1 = K.svg('g', {}, lanes[0].g);
+    K.svg('circle', { cx: lanes[0].ch.sx(30), cy: lanes[0].ch.sy(pcr(30)), r: 8, fill: '#3ddc97' }, out.a1);
+    K.svg('text', { x: lanes[0].ch.sx(30) + 16, y: lanes[0].ch.sy(pcr(30)) + 36, 'font-size': 20, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 700, text: '50% in ~30 s' }, out.a1);
+    K.svg('rect', { x: lanes[0].ch.sx(180), y: lanes[0].top + 4, width: lanes[0].ch.sx(300) - lanes[0].ch.sx(180), height: H - 8, rx: 8, fill: 'rgba(61,220,151,.16)' }, out.a1);
+    K.svg('text', { x: lanes[0].ch.sx(300) + 14, y: lanes[0].top + 34, 'font-size': 20, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 700, text: 'quasi completa in 3–5 min' }, out.a1);
+    // lane 2: low-frequency force (hours to days)
+    const lff = x => { const h = x / 3600; return 1 - 0.42 * (1 - Math.exp(-x / 40)) * Math.exp(-h / 30); };
+    out.p2 = K.svg('path', { d: lanes[1].ch.fn(lff, X0, X1, 300), fill: 'none', stroke: '#4cc9f0', 'stroke-width': 5, 'stroke-linecap': 'round' }, lanes[1].g);
+    out.a2 = K.svg('g', {}, lanes[1].g);
+    K.svg('rect', { x: lanes[1].ch.sx(3600), y: lanes[1].top + 4, width: lanes[1].ch.sx(3 * 86400) - lanes[1].ch.sx(3600), height: H - 8, rx: 8, fill: 'rgba(76,201,240,.12)' }, out.a2);
+    K.svg('text', { x: lanes[1].ch.sx(3600) + 16, y: lanes[1].top + H - 14, 'font-size': 20, fill: '#4cc9f0', 'font-family': 'Inter', 'font-weight': 700, text: 'ore – giorni, soprattutto dopo lavoro eccentrico' }, out.a2);
+    out.a2b = K.svg('text', { x: lanes[1].ch.sx(11), y: lanes[1].top + H - 14, 'font-size': 19, fill: '#f6b33d', 'font-family': 'Inter', 'font-weight': 700, text: 'forza ai bassi livelli di attivazione ridotta' }, lanes[1].g);
+    // lane 3: DOMS (peak 24-72 h, ~1 week)
+    const doms = x => { const h = x / 3600; if (h < 2) return 0; const l = Math.log(h / 40) / 1.05; return 0.92 * Math.exp(-l * l); };
+    out.p3 = K.svg('path', { d: lanes[2].ch.area(doms, 3600, X1, null, 200), fill: 'rgba(255,122,107,.28)', stroke: '#ff7a6b', 'stroke-width': 4 }, lanes[2].g);
+    out.a3 = K.svg('g', {}, lanes[2].g);
+    K.svg('rect', { x: lanes[2].ch.sx(86400), y: lanes[2].top + 4, width: lanes[2].ch.sx(3 * 86400) - lanes[2].ch.sx(86400), height: H - 8, rx: 8, fill: 'none', stroke: '#ff7a6b', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, out.a3);
+    K.svg('text', { x: lanes[2].ch.sx(86400) - 16, y: lanes[2].top + 32, 'text-anchor': 'end', 'font-size': 20, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 700, text: 'picco 24–72 h' }, out.a3);
+    K.svg('text', { x: lanes[2].ch.sx(7 * 86400), y: lanes[2].top + 30, 'text-anchor': 'middle', 'font-size': 19, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 700, text: '~1 settimana' }, out.a3);
+    out.msg = K.svg('g', {}, svg);
+    K.svg('rect', { x: 330, y: 560 - 0, width: 0, height: 0 }, out.msg);
+    return { lanes, out };
+  },
+  update(t, ctx, s) {
+    const c = K.cue;
+    const o = s.out;
+    K.draw(o.p1, K.p(t, c(2), 2600));
+    o.a1.style.opacity = K.win(t, K.w(2, 'metà'), Infinity, 500);
+    K.draw(o.p2, K.p(t, c(3), 3000));
+    o.a2.style.opacity = K.win(t, K.w(3, 'ore'), Infinity, 500);
+    o.a2b.style.opacity = K.win(t, K.w(3, 'bassi'), Infinity, 500) * (0.75 + 0.25 * K.osc(t, 1200));
+    o.p3.style.opacity = K.win(t, c(4), Infinity, 900);
+    o.a3.style.opacity = K.win(t, K.w(4, 'picco'), Infinity, 500);
+    const hl = [K.win(t, c(2), c(3), 500, 500), K.win(t, c(3), c(4), 500, 500) + K.win(t, c(5), Infinity, 500), K.win(t, c(4), c(5), 500, 500)];
+    s.lanes.forEach((ln, i) => {
+      ln.bg.setAttribute('fill', `rgba(255,255,255,${(0.05 * hl[i]).toFixed(3)})`);
+      ln.g.style.opacity = (K.win(t, c(2 + i) - 200, Infinity, 500) * (0.55 + 0.45 * Math.min(1, hl[i] + (t < c(5) ? 0.4 : 0)))).toFixed(3);
+    });
+  }
+});
+</script>

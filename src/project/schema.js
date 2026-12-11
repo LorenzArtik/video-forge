@@ -35,7 +35,7 @@ const PROJECT_SCHEMA = {
         tts: {
           type: 'object',
           properties: {
-            provider: { type: 'string', enum: ['gemini'] },
+            provider: { type: 'string', enum: ['gemini', 'kokoro'] },
             voice: { type: 'string' },
             language: { type: 'string' }
           }

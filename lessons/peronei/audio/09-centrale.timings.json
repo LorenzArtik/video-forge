@@ -1,0 +1,38 @@
+{
+  "hash": "bfd1d4b35eca731e997cefc87e55aaccbd9a2df4",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 42304,
+  "sentences": [
+    {
+      "text": "La fatica centrale è una riduzione della spinta nervosa verso il muscolo.",
+      "startMs": 0,
+      "endMs": 4229
+    },
+    {
+      "text": "Le terminazioni sensitive dei gruppi tre e quattro, stimolate dai metaboliti, inibiscono i motoneuroni, e il cervello riduce il comando.",
+      "startMs": 4649,
+      "endMs": 12618
+    },
+    {
+      "text": "Per la caviglia, il risultato pratico è misurabile.",
+      "startMs": 13038,
+      "endMs": 16131
+    },
+    {
+      "text": "Dopo un protocollo di affaticamento peggiorano il senso di posizione articolare e il controllo posturale in appoggio monopodalico, e in diversi studi la risposta dei peronei a un'inversione improvvisa diventa più lenta.",
+      "startMs": 16551,
+      "endMs": 29567
+    },
+    {
+      "text": "È uno dei motivi per cui molte distorsioni avvengono nelle fasi finali della partita o dell'allenamento.",
+      "startMs": 29987,
+      "endMs": 36026
+    },
+    {
+      "text": "Conclusione clinica: allenare la resistenza alla fatica dei peronei è prevenzione, non un dettaglio.",
+      "startMs": 36446,
+      "endMs": 42304
+    }
+  ]
+}

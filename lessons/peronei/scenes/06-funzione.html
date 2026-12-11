@@ -1,0 +1,138 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:800px;left:950px;top:160px;background:#1d4ed8;opacity:.28"></div>
+</div>
+<div class="k-panel" style="top:140px;width:740px">
+  <div class="k-eyebrow" data-at="200"><i></i>Anatomia funzionale</div>
+  <div class="k-title" data-at="400">La <em>funzione</em></div>
+  <div class="k-list" style="margin-top:26px;gap:10px">
+    <div class="k-item" style="--c:#4cc9f0;font-size:22px;padding:11px 18px 11px 14px" data-at="c1" data-hl="c1,c2"><span class="n">1</span><span><b>Eversione</b> e flessione plantare</span></div>
+    <div class="k-item" style="--c:#a78bfa;font-size:22px;padding:11px 18px 11px 14px" data-at="c2" data-hl="c2,c3"><span class="n">2</span><span><b>Primo raggio</b> e “staffa” con il tibiale anteriore</span></div>
+    <div class="k-item" style="--c:#3ddc97;font-size:22px;padding:11px 18px 11px 14px" data-at="c3" data-hl="c3,end"><span class="n">3</span><span><b>Stabilizzatori dinamici</b> contro l'inversione</span></div>
+  </div>
+</div>
+<div class="k-card" id="tl-card" style="position:absolute;left:96px;top:548px;width:740px;height:404px;padding:16px 22px" data-at="c4">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Distorsione in inversione · primi 200 ms</div>
+  <svg id="tl" viewBox="0 0 700 340" width="700" height="340" style="display:block;margin-top:6px"></svg>
+</div>
+<script>
+K.scene({
+  setup(ctx) {
+    const T = THREE;
+    const st = new K.Stage({ focusX: 0.7, focusY: 0.52, fov: 30 });
+    const leg = new K.Leg(st);
+    // tibialis anterior: anterior tibia -> medial cuneiform / base of 1st metatarsal
+    const taPts = [leg.pt('L', [-0.1, 22, 2.5]), leg.pt('L', [-0.5, 14, 2.75]), leg.pt('L', [-1.0, 9.2, 2.95]), leg.pt('F', [-1.55, 6.6, 3.7]), leg.pt('F', [-2.15, 5.1, 5.6]), leg.pt('F', [-2.45, 3.7, 6.9])];
+    const taMat = new T.MeshPhysicalMaterial({ color: 0xc9b2ff, emissive: 0x7c4dff, emissiveIntensity: 0.7, roughness: 0.4, clearcoat: 0.5, transparent: true, opacity: 0 });
+    const ta = new T.Mesh(K.sweep(taPts, { segments: 90, radial: 14, radius: K.roundEnds(K.profile([[0, 0.5], [0.3, 0.42], [1, 0.34]]), 0.02, 0.03) }), taMat);
+    leg.root.add(ta);
+    const arrowEv = K.arrow('#4cc9f0', 7, 0.34); st.scene.add(arrowEv);
+    const arrowPf = K.arrow('#4cc9f0', 7, 0.34); st.scene.add(arrowPf);
+    const arrowR1 = K.arrow('#c9b2ff', 5, 0.3); st.scene.add(arrowR1);
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.world('F', [3.2, 2.6, 6.2]), text: 'Eversione', color: '#4cc9f0', at: 'w1:evertori', out: 'c2', dx: 160, dy: -60 });
+    L({ anchor: () => leg.world('F', [-1.85, 1.6, 12.8]), text: 'Primo raggio', sub: 'abbassato dal lungo', color: '#a78bfa', at: 'w2:primo', out: 'c3', dx: -190, dy: 70 });
+    L({ anchor: () => leg.root.localToWorld(taPts[2].clone()), text: 'Tibiale anteriore', color: '#c9b2ff', at: 'w2:tibiale', out: 'c3', dx: -200, dy: -40 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.86), text: 'Staffa', sub: 'sotto l’arco del piede', color: '#f6b33d', at: 'w2:staffa', out: 'c3', dx: 170, dy: 70 });
+    // timeline chart
+    const svg = K.$('#tl');
+    const ch = new K.Chart(svg, { x: [0, 200], y: [0, 1], box: [44, 96, 636, 176] });
+    const zone = K.svg('rect', { x: ch.sx(0), y: 96, width: ch.sx(100) - ch.sx(0), height: 176, fill: 'rgba(255,93,93,.10)' }, svg);
+    K.svg('text', { x: ch.sx(5), y: 118, 'font-size': 18, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 700, text: 'legamenti sotto stress' }, svg);
+    ch.axes({ xt: [[0, '0'], [50, '50'], [100, '100'], [150, '150'], [200, '200 ms']], grid: true, fs: 19 });
+    const inv = x => 0.9 * (1 - Math.exp(-x / 26)) - 0.32 * K.smooth(K.clamp((x - 105) / 80));
+    const emg = x => {
+      if (x < 55) return 0.015 * Math.abs(Math.sin(x * 3.1));
+      const env = 0.42 * K.clamp((x - 55) / 10) * (0.45 + 0.55 * Math.exp(-(x - 55) / 70));
+      return 0.02 + env * (0.35 + 0.65 * Math.abs(Math.sin(x * 2.7) * Math.sin(x * 1.13 + 0.7)));
+    };
+    const force = x => 0.86 * K.smooth(K.clamp((x - 70) / 90));
+    const pInv = K.svg('path', { d: ch.fn(inv, 0, 200), fill: 'none', stroke: '#eef2f8', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg);
+    const pEmg = K.svg('path', { d: ch.fn(emg, 0, 200, 600), fill: 'none', stroke: '#4cc9f0', 'stroke-width': 2 }, svg);
+    const pF = K.svg('path', { d: ch.fn(force, 0, 200), fill: 'none', stroke: '#3ddc97', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg);
+    const m55 = K.svg('g', {}, svg);
+    K.svg('line', { x1: ch.sx(55), x2: ch.sx(55), y1: 34, y2: 272, stroke: '#4cc9f0', 'stroke-width': 2, 'stroke-dasharray': '5 5' }, m55);
+    K.svg('text', { x: ch.sx(55) + 8, y: 46, 'font-size': 19, fill: '#4cc9f0', 'font-family': 'Inter', 'font-weight': 700, text: 'riflesso ≈ 50–60 ms' }, m55);
+    const m100 = K.svg('g', {}, svg);
+    K.svg('line', { x1: ch.sx(105), x2: ch.sx(105), y1: 58, y2: 272, stroke: '#3ddc97', 'stroke-width': 2, 'stroke-dasharray': '5 5' }, m100);
+    K.svg('text', { x: ch.sx(105) + 8, y: 72, 'font-size': 19, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 700, text: 'forza utile > 100 ms' }, m100);
+    const legend = K.svg('g', { transform: 'translate(44,330)' }, svg);
+    [['#eef2f8', 'inversione'], ['#4cc9f0', 'EMG peronei'], ['#3ddc97', 'forza dei peronei']].forEach(([c, l], i) => {
+      K.svg('rect', { x: i * 210, y: -11, width: 24, height: 6, rx: 3, fill: c }, legend);
+      K.svg('text', { x: i * 210 + 32, y: -3, 'font-size': 18, fill: '#a7b2c7', 'font-family': 'Inter', text: l }, legend);
+    });
+    const late = K.svg('text', { x: 44, y: 330, 'font-size': 22, fill: '#ff5d5d', 'font-family': 'Inter', 'font-weight': 800, text: 'La forza dei peronei spesso arriva tardi' }, svg);
+    const pre = K.svg('text', { x: 44, y: 330, 'font-size': 22, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 800, text: 'Pre-attivazione + rigidità = protezione già pronta' }, svg);
+    const head = K.svg('line', { x1: 0, x2: 0, y1: 96, y2: 272, stroke: '#f6b33d', 'stroke-width': 2.5 }, svg);
+    const preF = K.svg('path', { d: ch.fn(x => 0.3 + 0.56 * K.smooth(K.clamp((x - 40) / 90)), 0, 200), fill: 'none', stroke: '#3ddc97', 'stroke-width': 3, 'stroke-dasharray': '7 7' }, svg);
+    const dimList = ['mt2', 'mt3', 'mt4', 'mt5', 'mt5tub', 'cun2', 'cun3', 'cuboid', 'navicular', 'talus', 'talusHead', 'calcaneus', 'tubercle'].concat(Object.keys(leg.parts).filter(k => k.startsWith('ph')));
+    return { dimList, legend, st, leg, taMat, ta, arrowEv, arrowPf, arrowR1, ch, pInv, pEmg, pF, m55, m100, late, pre, head, preF, zone, inv, emg, force };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, leg = s.leg;
+    s.st.shots(t, [
+      [0, [1.2, 8, 2, 64, 58, 12]],
+      [300, [1.3, 7, 2.5, 60, 52, 11], 2400],
+      [c(1) - 200, [1.4, 6, 3, 54, 50, 10]],
+      [c(2) - 200, [-0.6, 4.0, 6.0, 48, -72, -28], 3200],
+      [c(3) - 200, [1.0, 8, -0.5, 64, 168, 8], 3000],
+      [c(4) - 200, [1.0, 8, -0.5, 58, 172, 6]],
+      [D - 3500, [1.0, 8, -0.5, 56, 160, 8], 3400]
+    ]);
+    leg.vis(['skin'], 0.35 * (1 - K.win(t, 600, Infinity, 1200)));
+    // 1) eversion + plantar flexion demo
+    const demo = K.win(t, c(1), c(2) - 300, 600, 600);
+    const ph = K.osc(t - c(1), 2400);
+    let ev = demo * 22 * ph, pf = demo * 20 * ph;
+    let glowPer = demo * ph;
+    // 3) brisk inversion demo (sentence 3), 4) slow motion synced with the chart playhead
+    const tau = K.clamp((t - c(4) - 1200) / 7600) * 200;   // ms of "real" sprain time
+    const slow = K.win(t, c(4) + 300, Infinity, 800);
+    if (t > c(3) && t < c(4) + 300) {
+      const k = ((t - c(3)) % 2600) / 2600;
+      const inv = k < 0.25 ? K.easeOut(k / 0.25) : k < 0.55 ? 1 : 1 - K.easeInOut((k - 0.55) / 0.45);
+      ev = -26 * inv * K.win(t, c(3), c(4), 300, 300); pf = 14 * inv * K.win(t, c(3), c(4), 300, 300);
+      glowPer = 0.6 * inv;
+    }
+    if (t >= c(4) + 300) {
+      const iv = s.inv(tau);
+      ev = -30 * iv * slow; pf = 12 * iv * slow;
+      glowPer = slow * Math.min(1, s.force(tau) * 1.2 + (tau > 55 ? 0.35 : 0));
+      if (t > c(6)) { glowPer = Math.max(glowPer, 0.8 * K.win(t, c(6), Infinity, 600)); }
+    }
+    leg.setPose({ ev, pf, contract: 0.6 * glowPer });
+    leg.glow(['pl_m', 'pb_m'], '#ff5a3c', 0.7 * glowPer);
+    leg.glow(['pl_t'], '#5ec8ff', 0.25 + 0.6 * glowPer);
+    leg.glow(['pb_t'], '#ffb347', 0.25 + 0.6 * glowPer);
+    // arrows for eversion / plantar flexion
+    const aOn = demo;
+    s.arrowEv.point(leg.world('F', [5.2, 2.4, 7.0]).toArray(), [1, 0.25, 0]);
+    s.arrowPf.point(leg.world('F', [0.4, 2.6, 17.5]).toArray(), [0, -1, -0.15]);
+    K.setOpacity(s.arrowEv, aOn * (0.4 + 0.6 * ph));
+    K.setOpacity(s.arrowPf, aOn * (0.4 + 0.6 * ph) * K.win(t, K.w(1, 'flessione'), Infinity, 400));
+    // 2) first ray + stirrup
+    const st2 = K.win(t, c(2), c(3), 700, 700);
+    s.taMat.opacity = st2; s.ta.visible = st2 > 0.01;
+    leg.glow(['mt1', 'cun1'], '#a78bfa', 0.6 * st2 * (0.6 + 0.4 * K.osc(t, 1200)));
+    // dim the lateral forefoot so the stirrup under the arch is readable
+    leg.vis(s.dimList, 1 - 0.75 * st2);
+    s.arrowR1.point(leg.world('F', [-1.9, 7.6, 13.0]).toArray(), [0, -1, 0]);
+    K.setOpacity(s.arrowR1, st2 * K.win(t, K.w(2, 'primo'), K.w(2, 'stabilizza') + 2500, 400, 600) * (0.5 + 0.5 * K.osc(t, 1200)));
+    if (st2 > 0.01) leg.glow(['pl_t'], '#f6b33d', 0.9 * K.win(t, K.w(2, 'staffa'), c(3), 500, 600) + 0.4 * st2);
+    // chart
+    const x = s.ch.sx(tau);
+    s.head.setAttribute('x1', x); s.head.setAttribute('x2', x);
+    s.head.style.opacity = K.win(t, c(4) + 800, c(6), 400, 600);
+    const clip = (el, v) => K.draw(el, v);
+    clip(s.pInv, tau / 200);
+    clip(s.pEmg, tau / 200);
+    clip(s.pF, tau / 200);
+    s.m55.style.opacity = tau > 55 ? 1 : 0;
+    s.m100.style.opacity = tau > 105 ? 1 : 0;
+    s.late.style.opacity = K.win(t, c(5) + 200, c(6), 400, 400);
+    s.pre.style.opacity = K.win(t, c(6) + 500, Infinity, 500);
+    s.legend.style.opacity = 1 - K.win(t, c(5), Infinity, 400);
+    K.draw(s.preF, K.p(t, c(6) + 300, 2200));
+    s.preF.style.opacity = K.win(t, c(6), Infinity, 300);
+  }
+});
+</script>

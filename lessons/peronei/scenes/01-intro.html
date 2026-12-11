@@ -1,0 +1,46 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:900px;left:1050px;top:60px;background:#1d4ed8"></div>
+  <div class="k-glow" style="width:620px;height:620px;left:1320px;top:520px;background:#d9543f;opacity:.16"></div>
+</div>
+<div class="k-panel" style="top:200px;width:820px">
+  <div class="k-eyebrow" data-at="250"><i></i>Video lezione &middot; Fisioterapia</div>
+  <div class="k-title" style="font-size:82px;line-height:1.0" data-at="550" data-dur="900">I peronei:<br>fatica, tendini<br>e <em>riabilitazione</em></div>
+  <div class="k-sub" style="max-width:700px" data-at="1300">Dal sarcomero al ritorno allo sport: tutto quello che serve per capire la lesione e guidare il recupero.</div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;max-width:720px">
+    <span class="k-tag" style="--c:#d9543f" data-at="w1:muscolo">Fatica muscolare</span>
+    <span class="k-tag" style="--c:#f3ead6" data-at="w1:tendine">Fatica tendinea</span>
+    <span class="k-tag" style="--c:#ff5d5d" data-at="w1:lesionano">Lesioni retromalleolari</span>
+    <span class="k-tag" style="--c:#f6b33d" data-at="w1:guarire">Tempi di recupero</span>
+    <span class="k-tag" style="--c:#3ddc97" data-at="w1:esercizi">Esercizi per fasi</span>
+  </div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.71, fov: 30 });
+    const leg = new K.Leg(st);
+    const pulses = [0, 1, 2, 3].map(i => { const s = K.glowSprite(i % 2 ? '#ffb347' : '#5ec8ff', 2.4); st.scene.add(s); return s; });
+    return { st, leg, pulses };
+  },
+  update(t, ctx, s) {
+    const c1 = K.cue(1), c2 = K.cue(2);
+    s.st.track(t, [
+      [0, [1.2, 21, 2, 140, 52, 8]],
+      [c1, [1.4, 19, 2, 128, 70, 6]],
+      [c2 - 400, [1.6, 15, 1, 110, 92, 5]],
+      [c2 + 2600, [2.4, 8.5, 0, 58, 118, 10]],
+      [ctx.durationMs, [2.4, 8, 0, 54, 126, 12]]
+    ]);
+    const g = K.win(t, c2, Infinity, 1400);
+    s.leg.glow(['pl_t'], K.C.pl, 0.9 * g * (0.55 + 0.45 * K.osc(t, 1500)));
+    s.leg.glow(['pb_t'], K.C.pb, 0.9 * g * (0.55 + 0.45 * K.osc(t, 1500, 1.6)));
+    s.leg.glow(['pl_m', 'pb_m'], '#ff5a3c', 0.35 * g);
+    s.leg.vis(['skin'], 1 - 0.35 * g);
+    s.pulses.forEach((p, i) => {
+      const u = ((t / 2800) + i * 0.27) % 1;
+      p.position.copy(s.leg.tendonPoint(i % 2 ? 'pb' : 'pl', 0.05 + u * 0.9));
+      p.material.opacity = Math.sin(Math.PI * u) * (0.35 + 0.65 * g);
+    });
+  }
+});
+</script>

@@ -1,0 +1,43 @@
+{
+  "hash": "9566453cf53b6f7bba1e788e13aad07670209647",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 25277,
+  "sentences": [
+    {
+      "text": "Ecco il percorso.",
+      "startMs": 0,
+      "endMs": 1367
+    },
+    {
+      "text": "Primo, l'anatomia funzionale dei peronei.",
+      "startMs": 1787,
+      "endMs": 4200
+    },
+    {
+      "text": "Secondo, la fatica muscolare: dove si rompe la catena che produce forza.",
+      "startMs": 4620,
+      "endMs": 8995
+    },
+    {
+      "text": "Terzo, la fatica del tendine, che segue regole completamente diverse.",
+      "startMs": 9415,
+      "endMs": 13376
+    },
+    {
+      "text": "Quarto, le lesioni tipiche e come si valutano.",
+      "startMs": 13796,
+      "endMs": 16646
+    },
+    {
+      "text": "Quinto, i tempi biologici di guarigione.",
+      "startMs": 17066,
+      "endMs": 19570
+    },
+    {
+      "text": "E infine il programma di esercizi, dalla protezione iniziale fino al ritorno allo sport.",
+      "startMs": 19990,
+      "endMs": 25277
+    }
+  ]
+}

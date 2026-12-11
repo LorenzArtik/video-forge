@@ -29,6 +29,8 @@ const COMMANDS = {
   preview: { fn: preview, desc: 'Preview project in browser' },
   tts: { fn: tts, desc: 'Generate TTS audio for all scenes' },
   validate: { fn: validateCmd, desc: 'Validate project file' },
+  still: { fn: stillCmd, desc: 'Render PNG stills of a scene (--scene id --time 0,cue:2,end)' },
+  timings: { fn: timingsCmd, desc: 'Show scene durations and sentence cues' },
   help: { fn: showHelp, desc: 'Show this help message' }
 };
 
@@ -48,6 +50,10 @@ function showHelp() {
   console.log('  vforge render --preset draft');
   console.log('  vforge render --format 9:16');
   console.log('  vforge render --resolution 720p');
+  console.log('  vforge render --workers 4              # render scenes in parallel');
+  console.log('  vforge render --scenes intro,anatomy   # render only some scenes');
+  console.log('  vforge still --scene intro --time 0,cue:2,end');
+  console.log('  vforge timings --cues');
   console.log('');
 }
 
@@ -71,6 +77,32 @@ async function validateCmd(args) {
     console.error(`[vforge] ${e.message}`);
     process.exit(1);
   }
+}
+
+async function stillCmd(args, flags) {
+  const { loadProject } = require('../project/loader');
+  const { renderStills } = require('../render/render-pipeline');
+  const project = loadProject(args[0] || process.cwd(), flags.config);
+  if (!flags.scene) throw new Error('Usage: vforge still --scene <id> [--time 0,1500,cue:2,end] [--out dir]');
+  const times = String(flags.time || 'end').split(',');
+  const { results } = await renderStills(project, String(flags.scene), times, {
+    outDir: flags.out ? require('path').resolve(flags.out) : undefined,
+    skipSubtitles: !!flags['no-subtitles']
+  });
+  for (const r of results) console.log(`[vforge] ${Math.round(r.time)}ms -> ${r.file}`);
+}
+
+async function timingsCmd(args, flags) {
+  const { loadProject } = require('../project/loader');
+  const { planProject } = require('../render/render-pipeline');
+  const project = loadProject(args[0] || process.cwd(), flags.config);
+  const tl = planProject(project);
+  const fmt = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+  for (const p of tl.plans) {
+    console.log(`${fmt(p.startMs).padStart(6)}  ${p.scene.id.padEnd(28)} ${(p.durationMs / 1000).toFixed(1).padStart(6)}s  ${p.sentences.length} cues${p.scene._timings ? '' : ' (estimated)'}`);
+    if (flags.cues) p.sentences.forEach((s, i) => console.log(`          cue:${i} ${(s.startMs / 1000).toFixed(2)}s  ${s.text.slice(0, 90)}`));
+  }
+  console.log(`Total ${fmt(tl.totalMs)} (${tl.totalFrames} frames)`);
 }
 
 function parseArgs(argv) {

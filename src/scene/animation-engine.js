@@ -19,6 +19,10 @@ async function executeAnimation(anim, vf) {
       if (anim.until && anim.until.startsWith('narration:')) {
         const fraction = parseFloat(anim.until.split(':')[1]);
         await vf.waitNarr(fraction);
+      } else if (anim.until && anim.until.startsWith('cue:')) {
+        // "cue:3" = start of sentence 3, "cue:3+250" / "cue:3-200" = with an offset in ms
+        const m = anim.until.match(/^cue:(\d+)([+-]\d+)?$/);
+        if (m) await vf.waitCue(parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 0);
       } else {
         await vf.wait(anim.ms || 500);
       }

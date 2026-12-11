@@ -1,0 +1,38 @@
+{
+  "hash": "2cea533e557420a0b773b7df1cda53a0506f32c0",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 35451,
+  "sentences": [
+    {
+      "text": "I peronei occupano la loggia laterale della gamba.",
+      "startMs": 0,
+      "endMs": 2922
+    },
+    {
+      "text": "Il peroneo lungo nasce dalla testa e dai due terzi superiori della faccia laterale del perone.",
+      "startMs": 3342,
+      "endMs": 8970
+    },
+    {
+      "text": "Il peroneo breve, più profondo, nasce dai due terzi inferiori.",
+      "startMs": 9390,
+      "endMs": 12877
+    },
+    {
+      "text": "Entrambi sono innervati dal nervo peroneo superficiale, con fibre che provengono soprattutto dalle radici quinta lombare e prima sacrale.",
+      "startMs": 13297,
+      "endMs": 21494
+    },
+    {
+      "text": "Il terzo peroneo, invece, appartiene alla loggia anteriore ed è innervato dal peroneo profondo: lo citiamo solo per non confonderlo.",
+      "startMs": 21914,
+      "endMs": 29858
+    },
+    {
+      "text": "Già a metà gamba i ventri muscolari lasciano spazio ai tendini, che scendono verso la caviglia.",
+      "startMs": 30278,
+      "endMs": 35451
+    }
+  ]
+}

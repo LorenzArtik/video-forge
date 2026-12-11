@@ -1,0 +1,92 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:820px;height:820px;left:1000px;top:120px;background:#1d4ed8;opacity:.3"></div>
+</div>
+<div class="k-panel" style="top:140px;width:760px">
+  <div class="k-eyebrow" data-at="200"><i></i>Anatomia funzionale</div>
+  <div class="k-title" data-at="400">Il tratto<br><em>retromalleolare</em></div>
+  <div class="k-list" style="margin-top:26px;gap:10px;font-size:22px">
+    <div class="k-item" style="font-size:22px;padding:11px 18px 11px 14px;--c:#4cc9f0" data-at="c1" data-hl="c1,c2"><span class="n">1</span><span><b>Solco retromalleolare</b>: faccia posteriore del perone</span></div>
+    <div class="k-item" style="font-size:22px;padding:11px 18px 11px 14px;--c:#ffb347" data-at="c2" data-hl="c2,c3"><span class="n">2</span><span><b>Guaina comune</b>: breve davanti, contro l'osso; lungo dietro</span></div>
+    <div class="k-item" style="font-size:22px;padding:11px 18px 11px 14px;--c:#f6b33d" data-at="c3" data-hl="c3,c4"><span class="n">3</span><span><b>Retinacolo superiore</b>: dal perone al calcagno</span></div>
+    <div class="k-item" style="font-size:22px;padding:11px 18px 11px 14px;--c:#ff5d5d" data-at="c4" data-hl="c4,end"><span class="n">4</span><span><b>Puleggia</b>: trazione, compressione, attrito</span></div>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:686px;width:560px;height:226px;padding:14px 18px" data-at="c2+600">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Sezione trasversale &middot; dietro al malleolo</div>
+  <svg viewBox="0 0 520 190" width="520" height="180" style="display:block;margin-top:4px">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ff5d5d"/></marker></defs>
+    <text x="8" y="20" font-size="13" fill="#66728a" font-family="JetBrains Mono">ANTERIORE</text>
+    <text x="420" y="20" font-size="13" fill="#66728a" font-family="JetBrains Mono">POSTERIORE</text>
+    <path d="M60,95 C60,40 140,22 190,44 C206,52 214,66 211,80 Q196,95 211,112 C214,126 206,140 190,148 C140,170 60,152 60,95 Z" fill="#d9c6a2" stroke="#efe3cc" stroke-width="1.5"/>
+    <text x="96" y="100" font-size="17" fill="#3b2f1c" font-family="Inter" font-weight="700">Perone</text>
+    <ellipse id="xs-sheath" cx="255" cy="95" rx="62" ry="46" fill="rgba(76,201,240,.08)" stroke="#4cc9f0" stroke-width="2" stroke-dasharray="6 5"/>
+    <ellipse id="xs-pb" cx="228" cy="95" rx="13" ry="34" fill="#ffb347"/>
+    <circle id="xs-pl" cx="270" cy="95" r="23" fill="#5ec8ff"/>
+    <text x="214" y="160" font-size="14" fill="#ffb347" font-family="Inter" font-weight="700">breve</text>
+    <text x="258" y="160" font-size="14" fill="#5ec8ff" font-family="Inter" font-weight="700">lungo</text>
+    <path id="xs-spr" d="M178,40 C250,8 330,30 336,92 C342,150 300,176 240,178" fill="none" stroke="#f6b33d" stroke-width="5" stroke-linecap="round"/>
+    <text x="346" y="70" font-size="14" fill="#f6b33d" font-family="Inter" font-weight="700">retinacolo sup.</text>
+    <g id="xs-arrows">
+      <line x1="322" y1="95" x2="298" y2="95" stroke="#ff5d5d" stroke-width="4" marker-end="url(#ar)"/>
+      <line x1="270" y1="52" x2="252" y2="66" stroke="#ff5d5d" stroke-width="3" marker-end="url(#ar)"/>
+      <line x1="270" y1="138" x2="252" y2="124" stroke="#ff5d5d" stroke-width="3" marker-end="url(#ar)"/>
+      <text x="360" y="125" font-size="14" fill="#ff5d5d" font-family="Inter" font-weight="700">compressione</text>
+    </g>
+  </svg>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.69, focusY: 0.5, fov: 30 });
+    const leg = new K.Leg(st);
+    leg.vis(['calf'], 0);
+    const hot = K.glowSprite('#ff4d3d', 3.2); st.scene.add(hot);
+    const pulses = [0, 1, 2, 3, 4, 5].map(i => { const sp = K.glowSprite(i % 2 ? '#ffb347' : '#5ec8ff', 1.1); st.scene.add(sp); return sp; });
+    const L = (o) => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.world('L', [3.25, 9.6, -1.9]), text: 'Solco retromalleolare', sub: 'faccia posteriore del perone', color: '#4cc9f0', at: 'c1+300', dx: -170, dy: -120 });
+    L({ anchor: () => leg.tendonPoint('pb', 0.3), text: 'Peroneo breve', sub: 'davanti, contro l’osso', color: '#ffb347', at: 'w2:breve', dx: -200, dy: 40 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.42), text: 'Peroneo lungo', sub: 'dietro, comprime il breve', color: '#5ec8ff', at: 'w2:lungo', dx: 160, dy: -60 });
+    L({ anchor: () => leg.world('L', [4.3, 7.0, -3.9]), text: 'Retinacolo superiore', sub: 'perone → calcagno', color: '#f6b33d', at: 'c3+300', dx: 170, dy: 70 });
+    L({ anchor: () => leg.world('L', [2.95, 5.8, -0.6]), text: 'Malleolo laterale', color: '#e9dfc9', at: 'c1+900', out: 'c3', dx: -190, dy: 70 });
+    return { st, leg, hot, pulses };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs;
+    s.st.shots(t, [
+      [0, [2.4, 10, -1, 62, 112, 8]],
+      [300, [2.6, 9.4, -1.2, 52, 118, 8], 3000],
+      [c(1) - 200, [2.8, 8.5, -1.6, 34, 128, 9]],
+      [c(2) - 200, [3.0, 8.0, -2.0, 27, 150, 10]],
+      [c(3) - 200, [3.2, 7.4, -2.2, 30, 120, 6]],
+      [c(4) - 200, [2.8, 7.6, -1.2, 40, 108, 4]],
+      [D - 3500, [2.8, 7.6, -1.2, 38, 118, 6], 3400]
+    ]);
+    const leg = s.leg;
+    // pulley motion: gentle dorsi/plantar flexion during sentence 4
+    const pul = K.win(t, c(4), c(5) + 1500, 900, 900);
+    const pf = pul * 16 * Math.sin((t - c(4)) / 1100);
+    leg.setPose({ pf, ev: pul * 4 * Math.sin((t - c(4)) / 1100) });
+    leg.vis(['sheaths'], 0.85 * K.win(t, c(2), c(3) + 600, 700, 700));
+    leg.vis(['ret'], K.win(t, c(3), Infinity, 800));
+    leg.vis(['skin'], 0.5 * (1 - K.win(t, c(1), Infinity, 1000)));
+    const g2 = K.win(t, c(2), Infinity, 600);
+    leg.glow(['pb_t', 'pb_prox', 'pb_dist'], K.C.pb, g2 * 0.75);
+    leg.glow(['pl_t'], K.C.pl, g2 * 0.75);
+    leg.glow(['fibula'], '#4cc9f0', 0.35 * K.win(t, c(1), c(2), 600, 600) * (0.6 + 0.4 * K.osc(t, 1200)));
+    leg.glow(['spr', 'spr_b', 'ipr'], '#f6b33d', 0.5 * K.win(t, c(3), c(4), 600, 600));
+    // compression hot spot
+    const hot = K.win(t, c(4), Infinity, 800) * (0.55 + 0.45 * K.osc(t, 900)) * (1 + 0.6 * K.win(t, c(5), Infinity, 500));
+    s.hot.position.copy(leg.world('L', [3.3, 7.2, -2.75]));
+    s.hot.material.opacity = hot;
+    s.pulses.forEach((p, i) => {
+      const u = ((t / 2400) + i / 6) % 1;
+      p.position.copy(leg.tendonPoint(i % 2 ? 'pb' : 'pl', 0.15 + u * 0.55));
+      p.material.opacity = Math.sin(Math.PI * u) * 0.8 * pul;
+    });
+    // inset svg states
+    const ar = K.$('#xs-arrows'); if (ar) ar.style.opacity = K.win(t, c(4), Infinity, 600).toFixed(3);
+    const spr = K.$('#xs-spr'); if (spr) K.draw(spr, K.p(t, c(3), 1200));
+    const sh = K.$('#xs-sheath'); if (sh) sh.style.opacity = (0.3 + 0.7 * K.win(t, c(2), c(3) + 800, 500, 500)).toFixed(3);
+  }
+});
+</script>

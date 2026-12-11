@@ -13,64 +13,79 @@ const CURSOR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="2
 </svg>`;
 
 /**
- * Inject the overlay layer into a Puppeteer page.
+ * Inject the overlay layer into a Puppeteer page, plus `window.__vfFrame`, the
+ * single per-frame entry point (DOM animation updates + overlay + scene clock).
+ *
+ * subtitleStyle options: fontSize, position (top|center|bottom), bottom (px),
+ * maxWidth (px or %), background, color, dimColor, fontFamily, fontWeight,
+ * radius, padding, highlight (true = word-by-word highlight).
  */
 async function injectOverlay(page, options = {}) {
   const { subtitleStyle = {} } = options;
-  const fontSize = subtitleStyle.fontSize || 24;
-  const position = subtitleStyle.position || 'bottom';
+  const st = {
+    fontSize: subtitleStyle.fontSize || 24,
+    position: subtitleStyle.position || 'bottom',
+    bottom: subtitleStyle.bottom ?? 40,
+    maxWidth: subtitleStyle.maxWidth || '80%',
+    background: subtitleStyle.background || 'rgba(0,0,0,0.7)',
+    color: subtitleStyle.color || '#fff',
+    dimColor: subtitleStyle.dimColor || 'rgba(255,255,255,0.5)',
+    fontFamily: subtitleStyle.fontFamily || "'Inter',sans-serif",
+    fontWeight: subtitleStyle.fontWeight || 500,
+    radius: subtitleStyle.radius ?? 8,
+    padding: subtitleStyle.padding || '8px 20px',
+    highlight: subtitleStyle.style !== 'sentence'
+  };
+  if (typeof st.maxWidth === 'number') st.maxWidth = st.maxWidth + 'px';
 
-  const positionCSS = position === 'top' ? 'top: 40px;' :
-                      position === 'center' ? 'top: 50%; transform: translateY(-50%);' :
-                      'bottom: 40px;';
+  await page.evaluate((cursorSvg, st) => {
+    const positionCSS = st.position === 'top' ? 'top: 40px;' :
+      st.position === 'center' ? 'top: 50%; transform: translate(-50%,-50%);' :
+      `bottom: ${st.bottom}px;`;
 
-  await page.evaluate((cursorSvg, fontSize, positionCSS) => {
-    // Cursor element
     const cursor = document.createElement('div');
     cursor.id = 'vf-cursor';
     cursor.innerHTML = cursorSvg;
     cursor.style.cssText = 'position:fixed;top:-100px;left:-100px;z-index:99999;pointer-events:none;transition:none;';
     document.body.appendChild(cursor);
 
-    // Click ripple
     const ripple = document.createElement('div');
     ripple.id = 'vf-click-fx';
     ripple.style.cssText = 'position:fixed;width:0;height:0;border-radius:50%;background:rgba(0,120,212,0.3);z-index:99998;pointer-events:none;display:none;';
     document.body.appendChild(ripple);
 
-    // Highlight container
     const hlContainer = document.createElement('div');
     hlContainer.id = 'vf-highlights';
     hlContainer.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:99997;pointer-events:none;';
     document.body.appendChild(hlContainer);
 
-    // Subtitle bar
     const subBar = document.createElement('div');
     subBar.id = 'vf-subtitles';
-    subBar.style.cssText = `position:fixed;${positionCSS}left:50%;transform:translateX(-50%);z-index:99996;
-      padding:8px 20px;border-radius:8px;background:rgba(0,0,0,0.7);color:#fff;
-      font-size:${fontSize}px;font-family:'Inter',sans-serif;text-align:center;
-      max-width:80%;line-height:1.4;display:none;`;
+    subBar.style.cssText = `position:fixed;${positionCSS}left:50%;${st.position === 'center' ? '' : 'transform:translateX(-50%);'}z-index:99996;
+      padding:${st.padding};border-radius:${st.radius}px;background:${st.background};color:${st.color};
+      font-size:${st.fontSize}px;font-family:${st.fontFamily};font-weight:${st.fontWeight};text-align:center;
+      max-width:${st.maxWidth};width:max-content;line-height:1.38;display:none;letter-spacing:-0.005em;`;
     document.body.appendChild(subBar);
 
-    // Inject subtitle word styles
     const style = document.createElement('style');
     style.textContent = `
-      .vf-sub-word { color: rgba(255,255,255,0.5); transition: color 0.1s; }
-      .vf-sub-word.spoken { color: #fff; }
+      .vf-sub-word { color: ${st.highlight ? st.dimColor : st.color}; }
+      .vf-sub-word.spoken { color: ${st.color}; }
     `;
     document.head.appendChild(style);
-  }, CURSOR_SVG, fontSize, positionCSS);
-}
 
-/**
- * Update the overlay elements for a specific frame.
- */
-async function updateOverlay(page, state, subtitleData) {
-  await page.evaluate((s, sub) => {
-    // Cursor
-    const cursor = document.getElementById('vf-cursor');
-    if (cursor) {
+    let lastSubKey = null;
+
+    window.__vfFrame = function (s, sub, t) {
+      // 1. Declarative DOM animation updates
+      for (const update of (s.domUpdates || [])) {
+        const el = document.querySelector(update.selector);
+        if (!el) continue;
+        if (update.styles) for (const [prop, val] of Object.entries(update.styles)) el.style[prop] = val;
+        if (update.innerHTML !== undefined) el.innerHTML = update.innerHTML;
+      }
+
+      // 2. Cursor
       if (s.cursorVisible) {
         cursor.style.left = (s.cursorX - 4) + 'px';
         cursor.style.top = (s.cursorY - 1) + 'px';
@@ -78,25 +93,21 @@ async function updateOverlay(page, state, subtitleData) {
       } else {
         cursor.style.display = 'none';
       }
-    }
 
-    // Click effect
-    const ripple = document.getElementById('vf-click-fx');
-    if (ripple && s.clickFx) {
-      const size = 30 * s.clickFx.progress;
-      ripple.style.display = 'block';
-      ripple.style.left = (s.clickFx.x - size / 2) + 'px';
-      ripple.style.top = (s.clickFx.y - size / 2) + 'px';
-      ripple.style.width = size + 'px';
-      ripple.style.height = size + 'px';
-      ripple.style.opacity = String(1 - s.clickFx.progress);
-    } else if (ripple) {
-      ripple.style.display = 'none';
-    }
+      // 3. Click effect
+      if (s.clickFx) {
+        const size = 30 * s.clickFx.progress;
+        ripple.style.display = 'block';
+        ripple.style.left = (s.clickFx.x - size / 2) + 'px';
+        ripple.style.top = (s.clickFx.y - size / 2) + 'px';
+        ripple.style.width = size + 'px';
+        ripple.style.height = size + 'px';
+        ripple.style.opacity = String(1 - s.clickFx.progress);
+      } else {
+        ripple.style.display = 'none';
+      }
 
-    // Highlights
-    const hlContainer = document.getElementById('vf-highlights');
-    if (hlContainer) {
+      // 4. Highlights
       hlContainer.innerHTML = '';
       for (const hl of (s.highlights || [])) {
         const div = document.createElement('div');
@@ -105,20 +116,36 @@ async function updateOverlay(page, state, subtitleData) {
           box-shadow:0 0 8px rgba(0,120,212,${hl.alpha * 0.5});`;
         hlContainer.appendChild(div);
       }
-    }
 
-    // Subtitles
-    const subBar = document.getElementById('vf-subtitles');
-    if (subBar && sub) {
-      subBar.style.display = 'block';
-      const words = sub.words || [];
-      subBar.innerHTML = words.map((w, i) =>
-        `<span class="vf-sub-word${i <= sub.activeWordIndex ? ' spoken' : ''}">${w.word}</span>`
-      ).join(' ');
-    } else if (subBar) {
-      subBar.style.display = 'none';
-    }
-  }, state, subtitleData);
+      // 5. Subtitles
+      if (sub) {
+        const key = sub.startMs + ':' + sub.words.length;
+        if (key !== lastSubKey) {
+          lastSubKey = key;
+          subBar.innerHTML = sub.words.map(w => `<span class="vf-sub-word">${w.word}</span>`).join(' ');
+        }
+        subBar.style.display = 'block';
+        const spans = subBar.children;
+        for (let i = 0; i < spans.length; i++) spans[i].classList.toggle('spoken', i <= sub.activeWordIndex);
+      } else {
+        subBar.style.display = 'none';
+        lastSubKey = null;
+      }
+
+      // 6. Scene clock: deterministic time for 3D / scripted scenes
+      if (typeof window.vfRender === 'function') {
+        return window.vfRender(t, window.__vfCtx || {});
+      }
+      return null;
+    };
+  }, CURSOR_SVG, st);
+}
+
+/**
+ * Update the overlay elements for a specific frame.
+ */
+async function updateOverlay(page, state, subtitleData, timeMs = 0) {
+  await page.evaluate((s, sub, t) => window.__vfFrame(s, sub, t), state, subtitleData, timeMs);
 }
 
 /**

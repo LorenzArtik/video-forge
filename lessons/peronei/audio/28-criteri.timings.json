@@ -1,0 +1,53 @@
+{
+  "hash": "3266938511dc7adce1cd54d4e5c0fb719700603c",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 41602,
+  "sentences": [
+    {
+      "text": "Quando si torna allo sport?",
+      "startMs": 0,
+      "endMs": 1798
+    },
+    {
+      "text": "Quando i criteri sono soddisfatti.",
+      "startMs": 2218,
+      "endMs": 4383
+    },
+    {
+      "text": "Nessun dolore durante e dopo l'attività specifica, e nessuna reazione il giorno dopo.",
+      "startMs": 4803,
+      "endMs": 9981
+    },
+    {
+      "text": "Forza in eversione almeno al novanta per cento del lato sano.",
+      "startMs": 10401,
+      "endMs": 13940
+    },
+    {
+      "text": "Sollevamenti sul tallone su una gamba, anche loro almeno al novanta per cento.",
+      "startMs": 14360,
+      "endMs": 18830
+    },
+    {
+      "text": "Test di salto, come il side hop e l'otto saltato, almeno al novanta per cento.",
+      "startMs": 19250,
+      "endMs": 23632
+    },
+    {
+      "text": "Equilibrio dinamico simmetrico, con una differenza inferiore a quattro centimetri nel raggiungimento anteriore.",
+      "startMs": 24052,
+      "endMs": 30729
+    },
+    {
+      "text": "E la fiducia: la paura di una nuova distorsione va valutata, anche con questionari dedicati.",
+      "startMs": 31149,
+      "endMs": 36479
+    },
+    {
+      "text": "Dopo il rientro, mantieni una o due sedute a settimana di forza e propriocezione.",
+      "startMs": 36899,
+      "endMs": 41602
+    }
+  ]
+}

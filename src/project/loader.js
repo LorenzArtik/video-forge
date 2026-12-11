@@ -65,6 +65,11 @@ function loadProject(dir, configFile) {
         const dataSize = wavBuf.readUInt32LE(40);
         scene._audioDuration = dataSize / (sampleRate * numChannels * (bitsPerSample / 8));
       }
+      // Exact per-sentence timings (written by the Kokoro TTS provider)
+      const timingsPath = path.join(projectDir, 'audio', `${scene.id}.timings.json`);
+      if (fs.existsSync(timingsPath)) {
+        try { scene._timings = JSON.parse(fs.readFileSync(timingsPath, 'utf-8')); } catch { /* ignore */ }
+      }
     }
 
     if (scene.customAnimation) {
@@ -107,6 +112,7 @@ function saveProject(project, dir) {
       delete scene._audioDuration;
       delete scene._audioPath;
       delete scene._wordTimings;
+      delete scene._timings;
     }
   }
   if (clean.audio?.backgroundMusic) {

@@ -25,7 +25,8 @@ function mixAudio(options) {
     fadeIn = 2000,
     fadeOut = 3000,
     totalDurationMs,
-    outputPath
+    outputPath,
+    loudnorm = false
   } = options;
 
   return new Promise((resolve, reject) => {
@@ -82,11 +83,12 @@ function mixAudio(options) {
     } else {
       // Mix all inputs together
       const mixInputs = inputs.join('');
-      filterParts.push(`${mixInputs}amix=inputs=${inputs.length}:duration=longest:normalize=0,apad=whole_dur=${totalSec}[out]`);
+      const norm = loudnorm ? `,loudnorm=I=${typeof loudnorm === 'number' ? loudnorm : -16}:TP=-1.5:LRA=11` : '';
+      filterParts.push(`${mixInputs}amix=inputs=${inputs.length}:duration=longest:normalize=0${norm},apad=whole_dur=${totalSec},atrim=0:${totalSec}[out]`);
       args.push(
         '-filter_complex', filterParts.join(';'),
         '-map', '[out]',
-        '-ar', '24000', '-ac', '1',
+        '-ar', loudnorm ? '48000' : '24000', '-ac', '1',
         '-y', outputPath
       );
     }

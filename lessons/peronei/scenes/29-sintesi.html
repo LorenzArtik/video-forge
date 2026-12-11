@@ -1,0 +1,92 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:900px;left:1000px;top:100px;background:#1d4ed8;opacity:.22"></div>
+  <div class="k-glow" style="width:600px;height:600px;left:1300px;top:520px;background:#d9543f;opacity:.12"></div>
+</div>
+<div class="k-scrim-left" style="width:1000px" data-at="0" data-out="c7-300"></div>
+<div class="k-panel" style="top:130px;width:780px" data-at="0" data-out="c7-300">
+  <div class="k-eyebrow" data-at="200"><i></i>Riepilogo</div>
+  <div class="k-title" data-at="400">In <em>sintesi</em></div>
+</div>
+<div class="k-list" style="position:absolute;left:96px;top:290px;width:760px;margin-top:0;gap:10px" data-at="0" data-out="c7-300">
+  <div class="k-item" style="--c:#f6b33d;font-size:20px;padding:11px 16px;line-height:1.35" data-at="c1" data-hl="c1,c2"><span class="n" style="width:30px;height:30px;font-size:15px">1</span><span><b>Muscolo</b>: si affatica e recupera in fretta, ma la fatica <b>riduce la protezione</b> della caviglia.</span></div>
+  <div class="k-item" style="--c:#f3ead6;font-size:20px;padding:11px 16px;line-height:1.35" data-at="c2" data-hl="c2,c3"><span class="n" style="width:30px;height:30px;font-size:15px">2</span><span style="flex:1"><b>Tendine</b>: fatica silenziosa, danno <b>ciclo dopo ciclo</b>, si adatta in <b>mesi</b>.</span><span class="k-mono" id="cyc" style="flex:none;font-size:15px;color:#f6b33d;align-self:center;opacity:0">× 0</span></div>
+  <div class="k-item" style="--c:#ff5d5d;font-size:20px;padding:11px 16px;line-height:1.35" data-at="c3" data-hl="c3,c4"><span class="n" style="width:30px;height:30px;font-size:15px">3</span><span><b>Dietro al malleolo</b>: trazione, compressione, attrito → si <b>fende il breve</b>, <b>cede il retinacolo</b>.</span></div>
+  <div class="k-item" style="--c:#4cc9f0;font-size:20px;padding:11px 16px;line-height:1.35" data-at="c4" data-hl="c4,c5"><span class="n" style="width:30px;height:30px;font-size:15px">4</span><span><b>Guarigione</b>: settimane per <b>calmare</b>, mesi per <b>rimodellare</b>.</span></div>
+  <div class="k-item" style="--c:#3ddc97;font-size:20px;padding:11px 16px;line-height:1.35" data-at="c5" data-hl="c5,c6"><span class="n" style="width:30px;height:30px;font-size:15px">5</span><span><b>Riabilitazione</b>: carico progressivo, guidato dai <b>criteri</b> e dalla <b>risposta a 24 h</b>.</span></div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:872px;width:760px;padding:14px 20px;box-sizing:border-box;border-left:4px solid #a7b2c7;display:flex;gap:14px;align-items:center" data-at="c6" data-out="c7-300">
+  <span style="flex:none;width:34px;height:34px;border-radius:50%;border:2px solid #a7b2c7;display:flex;align-items:center;justify-content:center;font:700 18px Inter;color:#a7b2c7">i</span>
+  <span style="font-size:19px;line-height:1.38;color:#c9d2e2">Lezione a <b>scopo formativo</b>: ogni caso va valutato da un <b>professionista sanitario</b>.</span>
+</div>
+<div style="position:absolute;left:0;right:0;top:380px;text-align:center" data-at="c7-100">
+  <div class="k-eyebrow" style="justify-content:center;display:flex"><i></i>Peronei · fatica, tendini, riabilitazione</div>
+  <div class="k-title" style="font-size:96px;margin-top:18px">Buon <em>lavoro</em>.</div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.72, focusY: 0.5, fov: 30 });
+    const leg = new K.Leg(st);
+    const pulses = [0, 1, 2, 3, 4, 5].map(i => { const s = K.glowSprite(i % 2 ? '#ffd28a' : '#f3ead6', 2.2); st.scene.add(s); return s; });
+    const hot = K.glowSprite('#ff3b2f', 3.4); st.scene.add(hot);
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.tendonPoint('pb', 0.42), text: 'Breve fissurato', color: '#ff7a6b', at: 'w3:fende', out: 'c4', dx: -160, dy: 110 });
+    L({ anchor: () => leg.world('L', [4.6, 7.0, -4.1]), text: 'Retinacolo', color: '#f6b33d', at: 'w3:retinacolo', out: 'c4', dx: 160, dy: 70 });
+    return { st, leg, pulses, hot };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, w = K.w, leg = s.leg;
+    s.st.shots(t, [
+      [0, [1.2, 21, 2, 150, 56, 8]],
+      [300, [1.3, 21, 2, 142, 62, 7], 2400],
+      [c(1) - 300, [1.4, 22, 2, 138, 74, 6], 2600],
+      [c(2) - 300, [1.8, 11, 1, 74, 92, 5], 2600],
+      [c(3) - 300, [3.1, 8.2, -2.2, 26, 150, 8], 2600],
+      [c(4) - 300, [2.9, 7.8, -1.6, 34, 118, 6], 2600],
+      [c(5) - 300, [1.2, 10, 2, 76, 60, 10], 2600],
+      [c(6) - 300, [1.2, 21, 2, 140, 48, 8], 3000],
+      [c(7) - 300, [1.2, 21, 2, 165, 30, 8], 2600]
+    ]);
+    leg.vis(['skin'], 0.35 * (1 - K.p(t, 300, 1400)) + 0.3 * K.p(t, c(7) - 300, 900));
+    // 1 — muscle: fast fatigue / fast recovery (bellies pulse amber, contract)
+    const mus = K.win(t, c(1) - 200, c(2) - 100, 500, 600);
+    const beat = K.osc(t, 900);
+    leg.glow(['pl_m', 'pb_m'], '#f6b33d', mus * (0.35 + 0.45 * beat) + 0.35 * K.win(t, c(5), c(7) - 200, 700, 600) * K.osc(t, 2400));
+    // 2 — tendon: cycles accumulate silently
+    const ten = K.win(t, c(2) - 200, c(3) + 200, 500, 500);
+    const acc = K.p(t, c(2) + 300, c(3) - c(2) - 300, K.linear);
+    s.pulses.forEach((p, i) => {
+      const u = ((t / 1400 + i / 3) % 1);
+      p.position.copy(leg.tendonPoint(i % 2 ? 'pb' : 'pl', 0.15 + 0.7 * u));
+      p.material.opacity = ten * Math.sin(Math.PI * u) * 0.85;
+    });
+    const cy = K.$('#cyc');
+    if (cy) { cy.style.opacity = ten.toFixed(3); K.setText(cy, '× ' + Math.round(10000 * acc).toLocaleString('it-IT')); }
+    // 3 — retromalleolar: split, snapped retinaculum, inflamed sheaths
+    const rm = K.win(t, c(3) - 200, c(4) + 600, 600, 900);
+    const split = 0.55 * K.p(t, w(3, 'fende') - 300, 900) * (1 - K.p(t, c(4) + 200, 1600));
+    const tear = K.p(t, w(3, 'retinacolo') - 200, 800) * (1 - K.p(t, c(4) + 200, 1600));
+    const sub = 0.45 * K.p(t, w(3, 'retinacolo'), 500) * (1 - K.p(t, c(4) + 200, 1400));
+    leg.vis(['sheaths'], Math.min(1, 0.1 + 2 * rm));
+    leg.mats.sheath.opacity = 0.03 + 0.32 * rm * (0.8 + 0.2 * K.osc(t, 900));
+    leg.glow(['sh_pl', 'sh_pb'], '#ff3b2f', 0.6 * rm * K.win(t, w(3, 'compressione'), c(4), 400, 700));
+    leg.vis(['ret'], K.win(t, c(3) - 200, c(5), 600, 900));
+    leg.glow(['spr', 'spr_b'], '#ff5d5d', 0.7 * K.win(t, w(3, 'retinacolo'), c(4) + 400, 300, 700));
+    const xr = K.win(t, w(3, 'fende') - 300, c(4) + 200, 800, 900);
+    leg.vis(['fibula', 'malleolusMed', 'tibia'], 1 - 0.6 * xr);
+    s.hot.position.copy(leg.world('L', [3.45, 7.4, -2.8]));
+    s.hot.material.opacity = rm * 0.55 * K.osc(t, 1000);
+    // tendon colour story: amber load (2) → red damage (3) → blue calm (4) → green load (5)
+    const tNames = ['pl_t', 'pb_t', 'pb_prox', 'pb_dist', 'pb_split_a', 'pb_split_b'];
+    const heal = K.win(t, c(4) - 100, c(5), 600, 700);
+    const reh = K.win(t, c(5) - 100, c(7) - 200, 600, 700);
+    if (heal > 0.02) leg.glow(tNames, '#4cc9f0', 0.6 * heal);
+    else if (reh > 0.02) leg.glow(tNames, '#3ddc97', reh * (0.35 + 0.35 * K.osc(t, 2400)));
+    else if (rm > 0.02 && t > w(3, 'fende') - 300) leg.glow(tNames, '#ff7a6b', 0.6 * rm);
+    else leg.glow(tNames, '#ffb347', 0.75 * ten * acc);
+    // 5 — progressive loading: slow eversion / plantar-flexion cycles
+    const mv = reh * K.osc(t - c(5), 2400);
+    leg.setPose({ split, sprTear: tear, sublux: sub, ev: 14 * mv + 6 * mus * beat, pf: 16 * mv, contract: Math.max(mus * beat * 0.6, mv * 0.6) });
+  }
+});
+</script>

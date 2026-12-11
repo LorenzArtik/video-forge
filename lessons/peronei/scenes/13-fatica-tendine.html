@@ -1,0 +1,105 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:800px;left:1000px;top:140px;background:#0e7490;opacity:.25"></div>
+  <div class="k-glow" style="width:600px;height:500px;left:1300px;top:500px;background:#d9543f;opacity:.12"></div>
+</div>
+<div class="k-panel" style="top:140px;width:760px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica tendinea</div>
+  <div class="k-title" data-at="400">La fatica <em>del tendine</em></div>
+  <div class="k-sub" style="font-size:24px;margin-top:14px" data-at="c1">Carichi sotto la rottura, ma ripetuti: il danno si <b style="color:#eef2f8">accumula</b>.</div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:376px;width:760px;height:420px;padding:12px 16px" data-at="c3-200" data-out="c4">
+  <svg id="sn" viewBox="0 0 728 396" width="728" height="396" style="display:block"></svg>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:376px;width:760px;height:420px;padding:16px 20px" data-at="c4">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Quando si sente</div>
+  <svg id="tl" viewBox="0 0 720 360" width="720" height="360" style="display:block"></svg>
+</div>
+<div class="k-card" style="position:absolute;left:1420px;top:150px;width:390px;padding:14px 20px" data-at="c1">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Cicli · carico al 40%</div>
+  <div class="k-kpi" id="cnt" style="font-size:50px;margin-top:2px">0</div>
+  <div style="display:flex;align-items:center;gap:10px;margin-top:6px;font-size:18px;color:#a7b2c7">danno<div style="flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden"><i id="dbar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f6b33d,#ff5d5d)"></i></div></div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:820px;width:760px;padding:14px 22px;border-left:4px solid #3ddc97;font-size:23px" data-at="c6">
+  Nel tendine si valuta sempre la <b style="color:#3ddc97">risposta a 24 ore</b>.
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.75, focusY: 0.56, fov: 30 });
+    const fb = new K.FibrilBundle(st, { n: 30, len: 10, radius: 1.1, amp: 0.16, wl: 1.3, r: 0.065 });
+    const clamps = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BoxGeometry(1.0, 3.2, 3.2), new THREE.MeshPhysicalMaterial({ color: 0x3a4660, roughness: 0.5, clearcoat: 0.4, metalness: 0.3 })); st.scene.add(m); return m; });
+    const sparks = K.particles(st, 40, '#ff6b5b', 0.5);
+    // S-N chart
+    const svg = K.$('#sn');
+    const ch = new K.Chart(svg, { x: [10, 1e6], y: [0, 100], box: [84, 40, 600, 290], logX: true });
+    ch.axes({ xt: [[10, '10'], [100, '10²'], [1e3, '10³'], [1e4, '10⁴'], [1e5, '10⁵'], [1e6, '10⁶']], yt: [[25, '25%'], [50, '50%'], [75, '75%'], [100, '100%']], grid: true, fs: 19, xl: 'numero di cicli fino alla rottura', yl: 'carico (% della rottura)' });
+    const sn = n => 96 - 12.5 * Math.log10(n);
+    const curve = K.svg('path', { d: ch.fn(sn, 10, 1e6, 200), fill: 'none', stroke: '#f6b33d', 'stroke-width': 5, 'stroke-linecap': 'round' }, svg);
+    const ptA = K.svg('g', {}, svg);
+    K.svg('circle', { cx: ch.sx(60), cy: ch.sy(sn(60)), r: 10, fill: '#ff5d5d' }, ptA);
+    K.svg('text', { x: ch.sx(60) + 18, y: ch.sy(sn(60)) - 12, 'font-size': 19, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 700, text: 'carico alto → pochi cicli' }, ptA);
+    const ptB = K.svg('g', {}, svg);
+    K.svg('circle', { cx: ch.sx(2e5), cy: ch.sy(sn(2e5)), r: 10, fill: '#3ddc97' }, ptB);
+    K.svg('text', { x: ch.sx(2e5) - 14, y: ch.sy(sn(2e5)) - 22, 'text-anchor': 'end', 'font-size': 19, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 700, text: 'carico basso → molti cicli' }, ptB);
+    // feeling vs pain timeline
+    const tl = K.$('#tl');
+    const tc = new K.Chart(tl, { x: [0, 30], y: [0, 1], box: [40, 40, 640, 210] });
+    const zones = [[0, 2, 'allenamento', '#4cc9f0'], [6, 10, 'sera', '#a78bfa'], [20, 26, 'mattina dopo', '#f6b33d']];
+    zones.forEach(([a, b, l, col]) => {
+      K.svg('rect', { x: tc.sx(a), y: 40, width: tc.sx(b) - tc.sx(a), height: 210, rx: 10, fill: col, opacity: 0.1 }, tl);
+      K.svg('text', { x: (tc.sx(a) + tc.sx(b)) / 2, y: 282, 'text-anchor': 'middle', 'font-size': 19, fill: col, 'font-family': 'Inter', 'font-weight': 700, text: l }, tl);
+    });
+    K.svg('path', { d: 'M40,250 L680,250', stroke: 'rgba(255,255,255,.3)', 'stroke-width': 2 }, tl);
+    const pain = x => x < 2.5 ? 0.04 : 0.04 + 0.66 * K.smooth(K.clamp((x - 3) / 9)) * (x > 24 ? 1 - 0.15 * K.clamp((x - 24) / 6) : 1);
+    const pPain = K.svg('path', { d: tc.fn(pain, 0, 30, 200), fill: 'none', stroke: '#ff5d5d', 'stroke-width': 5, 'stroke-linecap': 'round' }, tl);
+    const pFeel = K.svg('path', { d: tc.pts([[0, 0.06], [2, 0.06]]), fill: 'none', stroke: '#3ddc97', 'stroke-width': 6, 'stroke-linecap': 'round' }, tl);
+    const feelT = K.svg('text', { x: tc.sx(0.2), y: tc.sy(0.06) - 18, 'font-size': 18, fill: '#3ddc97', 'font-family': 'Inter', 'font-weight': 700, text: 'nessun segnale' }, tl);
+    const painT = K.svg('text', { x: tc.sx(13), y: tc.sy(0.7) - 16, 'font-size': 20, fill: '#ff7a6b', 'font-family': 'Inter', 'font-weight': 800, text: 'il dolore arriva dopo' }, tl);
+    const h24 = K.svg('g', {}, tl);
+    K.svg('line', { x1: tc.sx(24), x2: tc.sx(24), y1: 40, y2: 250, stroke: '#f6b33d', 'stroke-width': 2, 'stroke-dasharray': '6 6' }, h24);
+    K.svg('text', { x: tc.sx(24), y: 330, 'text-anchor': 'middle', 'font-size': 22, fill: '#f6b33d', 'font-family': 'JetBrains Mono', 'font-weight': 700, text: '24 h' }, h24);
+    return { st, fb, clamps, sparks, curve, ptA, ptB, pPain, pFeel, feelT, painT, h24 };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs;
+    s.st.shots(t, [
+      [0, [0, 0, 0, 34, 34, 16]],
+      [300, [0, 0, 0, 29, 26, 14], 3000],
+      [c(2) - 200, [0.5, 0, 0, 22, 20, 10], 3000],
+      [c(3) - 200, [0, 0, 0, 28, 34, 14], 2600],
+      [D - 4000, [0, 0, 0, 28, 24, 14], 3800]
+    ]);
+    // cyclic loading: period accelerates so the counter climbs fast
+    const run = K.win(t, c(1), Infinity, 800);
+    const period = 1300;
+    const ph = K.osc(t - c(1), period);
+    const strain = run * 0.032 * ph;
+    const cyclesShown = t < c(1) ? 0 : Math.floor(Math.pow((t - c(1)) / 1000, 2.6) * 60);
+    const damage = K.clamp((t - c(1) - 4000) / 24000) * 0.42;
+    s.fb.set({ strain, damage, open: 0.4 });
+    const half = 5 * (1 + Math.max(0, strain - 0.02) * 2.2);
+    s.clamps[0].position.set(-half - 0.6, 0, 0); s.clamps[1].position.set(half + 0.6, 0, 0);
+    K.setText(K.$('#cnt'), cyclesShown.toLocaleString('it-IT'));
+    K.$('#dbar').style.width = (damage / 0.42 * 100).toFixed(1) + '%';
+    // micro-damage sparks at fibril failure sites during sentence 2
+    const sp = s.sparks.geometry.attributes.position.array;
+    const spOn = K.win(t, c(2), c(3) + 2000, 500, 800);
+    for (let i = 0; i < 40; i++) {
+      const life = ((t / 700) + K.hash(i)) % 1;
+      if (spOn > 0.01 && ph > 0.6) { sp[i * 3] = (K.hash(i + 7) - 0.5) * 7; sp[i * 3 + 1] = (K.hash(i + 8) - 0.5) * 2.4; sp[i * 3 + 2] = (K.hash(i + 9) - 0.5) * 2.4; }
+      else { sp[i * 3] = sp[i * 3 + 1] = sp[i * 3 + 2] = 9999; }
+    }
+    s.sparks.geometry.attributes.position.needsUpdate = true;
+    s.sparks.material.opacity = spOn * ph;
+    // charts
+    K.draw(s.curve, K.p(t, c(3) - 100, 1800));
+    s.ptA.style.opacity = K.win(t, K.w(3, 'alto') - 200, Infinity, 400);
+    s.ptB.style.opacity = K.win(t, K.w(3, 'meno') , Infinity, 400);
+    s.pFeel.style.opacity = K.win(t, K.w(4, 'senti'), Infinity, 400);
+    s.feelT.style.opacity = K.win(t, K.w(4, 'segnale') - 400, Infinity, 400);
+    K.draw(s.pPain, K.p(t, c(5) - 200, 3000));
+    s.painT.style.opacity = K.win(t, c(5) + 1600, Infinity, 500);
+    s.h24.style.opacity = K.win(t, c(6), Infinity, 500);
+  }
+});
+</script>

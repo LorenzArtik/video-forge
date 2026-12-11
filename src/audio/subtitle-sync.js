@@ -43,6 +43,88 @@ function calculateWordTimings(text, durationMs) {
   return timings;
 }
 
+const SENTENCE_RE = /[^.!?]+[.!?]+[\s]?|[^.!?]+$/g;
+
+/**
+ * Split narration text into sentences. Shared by TTS (per-sentence synthesis)
+ * and subtitles so that sentence indexes ("cues") always match.
+ */
+function splitSentences(text) {
+  if (!text) return [];
+  return (text.match(SENTENCE_RE) || [text]).map(s => s.trim()).filter(Boolean);
+}
+
+function wordWeight(w) {
+  let weight = Math.max(w.length, 2);
+  const lastChar = w[w.length - 1];
+  if (',;:'.includes(lastChar)) weight += 3;
+  return weight;
+}
+
+/**
+ * Build subtitle cues from sentence timings (exact, from per-sentence TTS).
+ * Long sentences are split into readable chunks of at most `maxWords` words,
+ * preferring breaks after punctuation. Word timings inside a sentence are
+ * estimated from word length.
+ *
+ * @param {Array<{text, startMs, endMs}>} sentences - in scene time
+ * @param {object} opts - { maxWords = 14, holdMs = 450 }
+ * @returns {Array<{text, startMs, endMs, words: [{word, startMs, endMs}]}>}
+ */
+function buildSubtitleCues(sentences, opts = {}) {
+  const { maxWords = 14, holdMs = 450 } = opts;
+  const cues = [];
+  for (const s of sentences) {
+    const words = s.text.split(/\s+/).filter(Boolean);
+    if (!words.length) continue;
+    const weights = words.map(wordWeight);
+    const total = weights.reduce((a, b) => a + b, 0);
+    const span = Math.max(1, s.endMs - s.startMs);
+    let t = s.startMs;
+    const timed = words.map((word, i) => {
+      const d = (weights[i] / total) * span;
+      const w = { word, startMs: Math.round(t), endMs: Math.round(t + d) };
+      t += d;
+      return w;
+    });
+
+    // Chunk into display groups
+    const groups = [];
+    let cur = [];
+    const n = timed.length;
+    const target = n <= maxWords ? n : Math.ceil(n / Math.ceil(n / maxWords));
+    for (let i = 0; i < n; i++) {
+      cur.push(timed[i]);
+      const remaining = n - i - 1;
+      const endsPunct = /[,;:]$/.test(timed[i].word);
+      const full = cur.length >= target;
+      const softBreak = endsPunct && cur.length >= Math.max(4, target * 0.6) && remaining >= 3;
+      if ((full || softBreak) && remaining > 0) {
+        if (remaining < 3 && cur.length + remaining <= maxWords + 2) continue; // avoid tiny orphan chunks
+        groups.push(cur);
+        cur = [];
+      }
+    }
+    if (cur.length) groups.push(cur);
+
+    for (const g of groups) {
+      cues.push({
+        text: g.map(w => w.word).join(' '),
+        startMs: g[0].startMs,
+        endMs: g[g.length - 1].endMs,
+        words: g
+      });
+    }
+  }
+  // Hold each cue a little during pauses so subtitles do not flicker
+  for (let i = 0; i < cues.length; i++) {
+    const next = cues[i + 1];
+    const hold = cues[i].endMs + holdMs;
+    cues[i].endMs = next ? Math.min(hold, next.startMs - 1) : hold;
+  }
+  return cues;
+}
+
 /**
  * Split text into sentences for subtitle display.
  * Returns array of { text, words[], startMs, endMs }.
@@ -52,8 +134,7 @@ function calculateSentenceTimings(text, durationMs) {
   if (wordTimings.length === 0) return [];
 
   // Split into sentences
-  const sentences = (text.match(/[^.!?]+[.!?]+[\s]?|[^.!?]+$/g) || [text])
-    .map(s => s.trim()).filter(Boolean);
+  const sentences = splitSentences(text);
 
   const result = [];
   let wordIdx = 0;
@@ -86,10 +167,10 @@ function getSubtitleAt(sentenceTimings, timeMs) {
       for (let i = 0; i < sentence.words.length; i++) {
         if (timeMs >= sentence.words[i].startMs) activeWordIndex = i;
       }
-      return { sentence: sentence.text, activeWordIndex, words: sentence.words };
+      return { sentence: sentence.text, activeWordIndex, words: sentence.words, startMs: sentence.startMs };
     }
   }
   return null;
 }
 
-module.exports = { calculateWordTimings, calculateSentenceTimings, getSubtitleAt };
+module.exports = { calculateWordTimings, calculateSentenceTimings, getSubtitleAt, splitSentences, buildSubtitleCues };

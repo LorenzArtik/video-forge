@@ -1,0 +1,48 @@
+{
+  "hash": "43476abaa3b25665d44d4f5f69fc07c007258a9e",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 39000,
+  "sentences": [
+    {
+      "text": "Riassumiamo.",
+      "startMs": 0,
+      "endMs": 1119
+    },
+    {
+      "text": "Il muscolo si affatica in fretta e recupera in fretta, ma la fatica riduce la protezione della caviglia.",
+      "startMs": 1539,
+      "endMs": 7770
+    },
+    {
+      "text": "Il tendine si affatica in silenzio, accumula danno ciclo dopo ciclo e si adatta in mesi.",
+      "startMs": 8190,
+      "endMs": 13305
+    },
+    {
+      "text": "Dietro al malleolo i peronei subiscono trazione, compressione e attrito: è lì che si fende il breve e che cede il retinacolo.",
+      "startMs": 13725,
+      "endMs": 20971
+    },
+    {
+      "text": "La guarigione segue la biologia: settimane per calmare, mesi per rimodellare.",
+      "startMs": 21391,
+      "endMs": 25980
+    },
+    {
+      "text": "E la riabilitazione è carico progressivo, guidato dai criteri e dalla risposta a ventiquattro ore.",
+      "startMs": 26400,
+      "endMs": 32329
+    },
+    {
+      "text": "Questa lezione ha uno scopo formativo: ogni caso va valutato da un professionista.",
+      "startMs": 32749,
+      "endMs": 37498
+    },
+    {
+      "text": "Buon lavoro.",
+      "startMs": 37918,
+      "endMs": 39000
+    }
+  ]
+}

@@ -23,7 +23,8 @@ function createEncoder(options) {
     fps = 30,
     audioPath,
     outputPath,
-    preset = 'medium'
+    preset = 'medium',
+    frameFormat = 'png'
   } = options;
 
   const presets = {
@@ -36,6 +37,7 @@ function createEncoder(options) {
   const args = [
     // Input: PNG frames from stdin
     '-f', 'image2pipe',
+    '-c:v', frameFormat === 'jpeg' ? 'mjpeg' : 'png',
     '-framerate', String(fps),
     '-i', 'pipe:0'
   ];
@@ -51,8 +53,9 @@ function createEncoder(options) {
     '-preset', enc.preset,
     '-crf', enc.crf,
     '-pix_fmt', 'yuv420p',
-    // Scale to even dimensions (required by x264)
-    '-vf', `scale=trunc(iw/2)*2:trunc(ih/2)*2`
+    '-r', String(fps),
+    // Scale to even dimensions (required by x264), full -> limited range for JPEG input
+    '-vf', `scale=trunc(iw/2)*2:trunc(ih/2)*2${frameFormat === 'jpeg' ? ':in_range=full:out_range=tv' : ''}`
   );
 
   if (audioPath) {

@@ -1,0 +1,38 @@
+{
+  "hash": "d54cc53200b11dfb118043e4b7d4381ffb21d484",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 39274,
+  "sentences": [
+    {
+      "text": "Ora la zona chiave: il tratto retromalleolare.",
+      "startMs": 0,
+      "endMs": 2788
+    },
+    {
+      "text": "Dietro al malleolo laterale c'è un solco osseo, il solco retromalleolare del perone.",
+      "startMs": 3208,
+      "endMs": 8236
+    },
+    {
+      "text": "Qui i due tendini corrono insieme, avvolti in una guaina sinoviale comune: il breve sta davanti, a diretto contatto con l'osso, il lungo sta dietro e lo spinge contro il perone.",
+      "startMs": 8656,
+      "endMs": 18477
+    },
+    {
+      "text": "A tenerli in sede c'è il retinacolo superiore dei peronei, una banda fibrosa che va dal perone al calcagno.",
+      "startMs": 18897,
+      "endMs": 24961
+    },
+    {
+      "text": "Il malleolo funziona come una puleggia: il tendine cambia direzione di quasi novanta gradi, e in questo punto subisce non solo trazione, ma anche compressione e attrito.",
+      "startMs": 25381,
+      "endMs": 35130
+    },
+    {
+      "text": "Ricordalo, perché è proprio qui che nascono quasi tutte le lesioni.",
+      "startMs": 35550,
+      "endMs": 39274
+    }
+  ]
+}

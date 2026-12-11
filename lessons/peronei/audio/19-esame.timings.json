@@ -1,0 +1,43 @@
+{
+  "hash": "3b2c5a6bad3531a9557439660da19b021301fa77",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 48900,
+  "sentences": [
+    {
+      "text": "Passiamo alla valutazione clinica.",
+      "startMs": 0,
+      "endMs": 2237
+    },
+    {
+      "text": "Nell'anamnesi cerca una distorsione recente o ripetuta, una sensazione di scatto o di cedimento, e un dolore posteriore al malleolo laterale che peggiora con l'attività.",
+      "startMs": 2657,
+      "endMs": 12925
+    },
+    {
+      "text": "All'ispezione osserva il retropiede: un varo fa pensare a un piede cavo, da approfondire con il test del blocco di Coleman.",
+      "startMs": 13345,
+      "endMs": 20444
+    },
+    {
+      "text": "Palpa tutto il decorso: dietro al malleolo, sul tubercolo peroneale, al cuboide, alla base del quinto metatarso.",
+      "startMs": 20864,
+      "endMs": 27396
+    },
+    {
+      "text": "Testa l'eversione contro resistenza, in flessione plantare e in flessione dorsale, e la flessione plantare del primo raggio, per il peroneo lungo.",
+      "startMs": 27816,
+      "endMs": 36179
+    },
+    {
+      "text": "Per l'instabilità chiedi un'eversione resistita in flessione dorsale, palpando il malleolo: senti se i tendini scavalcano.",
+      "startMs": 36599,
+      "endMs": 43602
+    },
+    {
+      "text": "E non dimenticare i legamenti laterali, con il cassetto anteriore e il tilt talare.",
+      "startMs": 44022,
+      "endMs": 48900
+    }
+  ]
+}

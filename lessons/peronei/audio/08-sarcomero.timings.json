@@ -1,0 +1,43 @@
+{
+  "hash": "ccd112ba5edff304ec5debdbd6c37158fe788bf4",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 44700,
+  "sentences": [
+    {
+      "text": "Entriamo nel sarcomero, l'unità contrattile.",
+      "startMs": 0,
+      "endMs": 2770
+    },
+    {
+      "text": "La contrazione avviene quando il calcio, liberato dal reticolo sarcoplasmatico, scopre i siti di legame sull'actina: le teste di miosina si agganciano e tirano.",
+      "startMs": 3190,
+      "endMs": 12758
+    },
+    {
+      "text": "Durante uno sforzo intenso la fosfocreatina si consuma e si accumula fosfato inorganico.",
+      "startMs": 13178,
+      "endMs": 18507
+    },
+    {
+      "text": "Il fosfato riduce la forza di ogni singolo ponte e, entrando nel reticolo, precipita con il calcio, così ne viene rilasciato meno.",
+      "startMs": 18927,
+      "endMs": 26655
+    },
+    {
+      "text": "Si aggiungono il potassio che si accumula fuori dalla fibra, rendendo la membrana meno eccitabile, e i radicali liberi, che riducono la sensibilità al calcio.",
+      "startMs": 27075,
+      "endMs": 35893
+    },
+    {
+      "text": "E l'acido lattico?",
+      "startMs": 36313,
+      "endMs": 37804
+    },
+    {
+      "text": "Non è il grande colpevole che si pensava: l'acidosi ha un ruolo minore, e il lattato è perfino un combustibile.",
+      "startMs": 38224,
+      "endMs": 44700
+    }
+  ]
+}

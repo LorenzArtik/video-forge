@@ -1,0 +1,95 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:1000px;height:800px;left:850px;top:140px;background:#0e7490;opacity:.25"></div>
+</div>
+<div class="k-scrim-left"></div>
+<div class="k-panel" style="top:140px;width:640px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica tendinea</div>
+  <div class="k-title" data-at="400">Com'è fatto <em>il tendine</em></div>
+  <div class="k-list" style="margin-top:26px;gap:9px">
+    <div class="k-item" style="--c:#ff8a65;font-size:22px;padding:10px 18px 10px 14px" data-at="w1:tropocollagene" data-hl="w1:tropocollagene,w1:fibrille"><span class="n">1</span><span style="flex:1"><b>Tropocollagene</b></span><span class="k-mono" style="color:#8a96ad;font-size:18px">~1,5 nm</span></div>
+    <div class="k-item" style="--c:#fff6e8;font-size:22px;padding:10px 18px 10px 14px" data-at="w1:fibrille" data-hl="w1:fibrille,w1:fibre"><span class="n">2</span><span style="flex:1"><b>Fibrilla</b></span><span class="k-mono" style="color:#8a96ad;font-size:18px">0,05–0,5 µm</span></div>
+    <div class="k-item" style="--c:#f3ead6;font-size:22px;padding:10px 18px 10px 14px" data-at="w1:fibre" data-hl="w1:fibre,w1:fascicoli"><span class="n">3</span><span style="flex:1"><b>Fibra</b></span><span class="k-mono" style="color:#8a96ad;font-size:18px">~10 µm</span></div>
+    <div class="k-item" style="--c:#e9dfc9;font-size:22px;padding:10px 18px 10px 14px" data-at="w1:fascicoli" data-hl="w1:fascicoli,w1:intero"><span class="n">4</span><span style="flex:1"><b>Fascicolo</b></span><span class="k-mono" style="color:#8a96ad;font-size:18px">0,1–0,4 mm</span></div>
+    <div class="k-item" style="--c:#4cc9f0;font-size:22px;padding:10px 18px 10px 14px" data-at="w1:intero" data-hl="w1:intero,c2+800"><span class="n">5</span><span style="flex:1"><b>Tendine</b></span><span class="k-mono" style="color:#8a96ad;font-size:18px">mm</span></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">
+    <span class="k-tag" style="--c:#a78bfa;white-space:nowrap" data-at="w3:tenociti">Tenociti: sentono il carico</span>
+    <span class="k-tag" style="--c:#5ab8ff;white-space:nowrap" data-at="w3:proteoglicani">Proteoglicani + acqua</span>
+    <span class="k-tag" style="--c:#ff5d5d;white-space:nowrap" data-at="w5:vasi">Pochi vasi, poche cellule</span>
+    <span class="k-tag" style="--c:#f6b33d;white-space:nowrap" data-at="w5:lentamente">Adattamento lento</span>
+  </div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.7, focusY: 0.5, fov: 30, near: 0.0015, far: 300 });
+    const th = new K.TendonHierarchy(st);
+    const water = K.particles(st, 160, '#5ab8ff', 0.035);
+    const V = (x, y, z) => new THREE.Vector3(x, y, z);
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => V(1.75, 0.003, 0), text: 'Tripla elica', sub: 'tropocollagene', color: '#ff8a65', vis: t => K.win(t, K.w(1, 'tropocollagene') + 300, K.w(1, 'fibrille') - 200, 400, 300), dx: 150, dy: -90 });
+    L({ anchor: () => V(0.95, 0.017, 0.0), text: 'Fibrille', sub: 'con il crimp', color: '#fff6e8', vis: t => K.win(t, K.w(1, 'fibrille') + 300, K.w(1, 'fibre') - 100, 400, 300) + K.win(t, c4l(), c5l() - 300, 500, 400), dx: 150, dy: -100 });
+    L({ anchor: () => V(-1.2, 0.042, 0), text: 'Fibra', color: '#f3ead6', vis: t => K.win(t, K.w(1, 'fibre') + 200, K.w(1, 'fascicoli') - 100, 300, 300), dx: 140, dy: -90 });
+    L({ anchor: () => V(-5.4, 0.28, 0.0), text: 'Fascicolo', color: '#e9dfc9', vis: t => K.win(t, K.w(1, 'fascicoli') + 200, K.w(1, 'intero') - 100, 300, 300), dx: 130, dy: -100 });
+    L({ anchor: () => V(-12.5, 1.78, 0.2), text: 'Guaina sinoviale', sub: 'nel tratto retromalleolare', color: '#9fd6ff', at: 'w2:guaina', out: 'c3', dx: 120, dy: -80 });
+    L({ anchor: () => s0.th.cells[2].position.clone(), text: 'Tenociti', color: '#b78cff', at: 'w3:tenociti', out: 'c4', dx: 140, dy: -100 });
+    const s0 = { th };
+    function c4l() { return K.cue(4); }
+    function c5l() { return K.cue(5); }
+    return { st, th, water };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs;
+    const w = n => K.w(1, n);
+    // camera: [tx,ty,tz, log(dist), az, el]; log-space zoom gives a smooth "powers of ten" dive
+    const v = (x, d, az = 32, el = 16) => [x, 0, 0, Math.log(d), az, el];
+    const tw = K.w(1, 'tropocollagene');
+    const dive = (k) => c(1) + 300 + (tw - 700 - c(1) - 300) * k;
+    const list = [
+      [0, v(-10.5, 30, 40, 18)],
+      [300, v(-10.5, 26, 34, 16), 3000],
+      [dive(0), v(-6.2, 9, 46, 16), 1150],
+      [dive(0.25), v(-1.6, 1.5, 40, 16), 1150],
+      [dive(0.5), v(0.7, 0.24, 36, 16), 1150],
+      [dive(0.75), v(1.75, 0.034, 38, 18), 1150],
+      [w('fibrille') - 400, v(0.75, 0.22, 30, 16), 900],
+      [w('fibre') - 300, v(-1.7, 1.25, 32, 16), 800],
+      [w('fascicoli') - 300, v(-6.0, 9, 44, 16), 800],
+      [w('intero') - 300, v(-10, 25, 36, 18), 1100],
+      [c(2) + 600, v(-12.2, 13, 52, 22), 2400],
+      [c(3) - 200, v(-2.7, 1.7, 40, 24), 3000],
+      [c(4) - 200, v(0.65, 0.22, 26, 14), 2600],
+      [c(5) - 200, v(-9, 28, 34, 18), 3400],
+      [D - 3000, v(-9, 27, 26, 16), 2800]
+    ];
+    const keys = [[list[0][0], list[0][1]]];
+    for (let i = 1; i < list.length; i++) {
+      const [tm, vv, dur] = list[i];
+      const next = i + 1 < list.length ? list[i + 1][0] : Infinity;
+      const prev = keys[keys.length - 1];
+      const start = Math.max(tm, prev[0]);
+      keys.push([start, prev[1]]);
+      keys.push([Math.min(start + (dur || 2600), next - 1), vv]);
+    }
+    const k = K.keys(t, keys);
+    s.st.orbit([k[0], k[1], k[2]], Math.exp(k[3]), k[4] + 2 * Math.sin(t / 5200), k[5] + Math.sin(t / 6900 + 1));
+    // sheath glows when mentioned
+    s.th.mats.sheath.opacity = 0.18 + 0.3 * K.win(t, K.w(2, 'guaina'), c(3), 500, 700) * (0.6 + 0.4 * K.osc(t, 1000));
+    // tenocytes glow, water/proteoglycans around fibers
+    s.th.mats.cell.emissiveIntensity = 0.6 + 1.2 * K.win(t, K.w(3, 'tenociti'), c(4), 400, 600) * K.osc(t, 900);
+    const wa = K.win(t, K.w(3, 'proteoglicani') - 600, c(4) + 600, 600, 600);
+    const arr = s.water.geometry.attributes.position.array;
+    for (let i = 0; i < 160; i++) {
+      if (wa > 0.01) {
+        const a = K.hash(i) * 6.28 + t / 3000, r = 0.03 + K.hash(i + 1) * 0.24;
+        arr[i * 3] = -3.4 + K.hash(i + 2) * 2.2; arr[i * 3 + 1] = Math.cos(a) * r; arr[i * 3 + 2] = Math.sin(a) * r;
+      } else { arr[i * 3] = arr[i * 3 + 1] = arr[i * 3 + 2] = 9999; }
+    }
+    s.water.geometry.attributes.position.needsUpdate = true;
+    s.water.material.opacity = wa;
+    // crimp straightens under tension, cyclically, during sentence 4
+    const tens = K.win(t, K.w(4, 'distende') - 300, c(5), 500, 600) * K.osc(t - c(4), 2400);
+    s.th.setCrimp(1 - tens, 0.03 * tens);
+  }
+});
+</script>

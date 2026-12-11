@@ -1,0 +1,43 @@
+{
+  "hash": "51ad9953d0843e370abac415b9c687ce7e59f897",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 45669,
+  "sentences": [
+    {
+      "text": "Sotto la punta del malleolo i tendini si separano.",
+      "startMs": 0,
+      "endMs": 3061
+    },
+    {
+      "text": "Sulla faccia laterale del calcagno c'è il tubercolo peroneale: il breve passa sopra, il lungo passa sotto, ciascuno nella propria guaina, trattenuti dal retinacolo inferiore.",
+      "startMs": 3481,
+      "endMs": 13523
+    },
+    {
+      "text": "Il peroneo breve si inserisce sulla tuberosità alla base del quinto metatarso.",
+      "startMs": 13943,
+      "endMs": 18487
+    },
+    {
+      "text": "Il peroneo lungo invece gira attorno al cuboide, entra nella pianta del piede e la attraversa in diagonale, fino alla base del primo metatarso e al cuneiforme mediale.",
+      "startMs": 18907,
+      "endMs": 28825
+    },
+    {
+      "text": "Vicino al cuboide, nello spessore del tendine, una parte delle persone ha un piccolo osso sesamoide, l'os peroneum.",
+      "startMs": 29245,
+      "endMs": 35616
+    },
+    {
+      "text": "Ci sono anche zone a scarsa vascolarizzazione: per il breve dietro al malleolo, per il lungo attorno al malleolo e al cuboide.",
+      "startMs": 36036,
+      "endMs": 43363
+    },
+    {
+      "text": "Sono i punti più fragili.",
+      "startMs": 43783,
+      "endMs": 45669
+    }
+  ]
+}

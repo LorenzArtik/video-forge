@@ -1,0 +1,116 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:900px;left:1000px;top:80px;background:#1d4ed8;opacity:.28"></div>
+</div>
+<div class="k-panel" style="top:140px;width:740px">
+  <div class="k-eyebrow" data-at="200"><i></i>Anatomia funzionale</div>
+  <div class="k-title" data-at="400">La loggia <em>laterale</em></div>
+  <div class="k-list" style="margin-top:26px;gap:10px">
+    <div class="k-item" style="--c:#5ec8ff;font-size:22px;padding:11px 18px 11px 14px" data-at="c1" data-hl="c1,c2"><span class="n">1</span><span><b>Peroneo lungo</b>: testa e 2/3 superiori del perone</span></div>
+    <div class="k-item" style="--c:#ffb347;font-size:22px;padding:11px 18px 11px 14px" data-at="c2" data-hl="c2,c3"><span class="n">2</span><span><b>Peroneo breve</b>: 2/3 inferiori, più profondo</span></div>
+    <div class="k-item" style="--c:#ffe066;font-size:22px;padding:11px 18px 11px 14px" data-at="c3" data-hl="c3,c4"><span class="n">3</span><span><b>N. peroneo superficiale</b> · radici L5–S1</span></div>
+    <div class="k-item" style="--c:#a78bfa;font-size:22px;padding:11px 18px 11px 14px" data-at="c4" data-hl="c4,c5"><span class="n">4</span><span><b>Terzo peroneo</b>: loggia anteriore, n. peroneo profondo</span></div>
+  </div>
+</div>
+<div class="k-card" style="position:absolute;left:96px;top:640px;width:520px;height:300px;padding:14px 18px" data-at="c0+600">
+  <div class="k-mono" style="font-size:14px;letter-spacing:.14em;color:#8a96ad;text-transform:uppercase">Sezione della gamba · terzo medio</div>
+  <svg viewBox="0 0 480 260" width="480" height="256" style="display:block;margin-top:2px">
+    <g transform="translate(-20,-18) scale(1.0)">
+      <ellipse cx="260" cy="160" rx="200" ry="122" fill="rgba(156,200,255,.05)" stroke="rgba(156,200,255,.5)" stroke-width="2"/>
+      <path id="cs-ant" d="M246,74 L238,128 L334,150 L356,141 L418,84 A200,122 0 0 0 262,38 Z" fill="rgba(167,139,250,.0)" stroke="none"/>
+      <path id="cs-lat" d="M356,141 L418,84 A200,122 0 0 1 440,214 L362,176 Z" fill="rgba(76,201,240,.16)" stroke="#4cc9f0" stroke-width="2"/>
+      <path d="M186,78 L252,66 L238,134 Z" fill="#e3d3b2" stroke="#efe3cc" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="348" cy="160" r="19" fill="#e3d3b2" stroke="#efe3cc" stroke-width="2"/>
+      <path d="M238,128 L334,152" stroke="rgba(255,255,255,.35)" stroke-width="2"/>
+      <path d="M356,141 L418,84 M362,176 L440,214" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
+      <ellipse id="cs-pl" cx="414" cy="150" rx="24" ry="22" fill="#5ec8ff" opacity=".35"/>
+      <ellipse id="cs-pb" cx="382" cy="168" rx="15" ry="13" fill="#ffb347" opacity=".35"/>
+      <circle id="cs-n" cx="396" cy="118" r="7" fill="#ffe066" opacity="0"/>
+      <circle id="cs-t" cx="330" cy="104" r="11" fill="#a78bfa" opacity="0"/>
+      <circle id="cs-dn" cx="300" cy="134" r="5" fill="#ffe066" opacity="0"/>
+      <text x="262" y="30" text-anchor="middle" font-size="13" fill="#8a96ad" font-family="JetBrains Mono">ANTERIORE</text>
+      <text x="476" y="156" text-anchor="start" font-size="13" fill="#8a96ad" font-family="JetBrains Mono" transform="rotate(90 470 160)">LATERALE</text>
+      <text x="196" y="150" text-anchor="middle" font-size="13" fill="#e9dfc9" font-family="Inter" font-weight="600">tibia</text>
+      <text x="348" y="200" text-anchor="middle" font-size="13" fill="#e9dfc9" font-family="Inter" font-weight="600">perone</text>
+      <text x="330" y="66" text-anchor="middle" font-size="13" fill="#a78bfa" font-family="Inter" font-weight="700" id="cs-antl" opacity=".55">loggia anteriore</text>
+      <text x="250" y="232" text-anchor="middle" font-size="13" fill="#8a96ad" font-family="Inter" font-weight="600">logge posteriori</text>
+      <text x="420" y="250" text-anchor="middle" font-size="14" fill="#4cc9f0" font-family="Inter" font-weight="700">loggia laterale</text>
+    </g>
+  </svg>
+</div>
+<script>
+K.scene({
+  setup() {
+    const T = THREE;
+    const st = new K.Stage({ focusX: 0.69, focusY: 0.5, fov: 30 });
+    const leg = new K.Leg(st);
+    // superficial peroneal nerve (leg frame): around the fibular neck, down the lateral compartment
+    const nervePts = [[2.6, 45.5, -3.6], [4.0, 42.2, -2.4], [4.7, 40.0, -0.6], [5.35, 35, -0.2], [5.55, 28, 0.1], [5.3, 21, 0.8], [4.6, 15, 1.9], [3.6, 11, 2.9]];
+    const nerveCurve = new T.CatmullRomCurve3(nervePts.map(p => new T.Vector3(...p)));
+    const nerveMat = new T.MeshPhysicalMaterial({ color: 0xffe066, emissive: 0xffb400, emissiveIntensity: 0.9, roughness: 0.35, clearcoat: 0.6 });
+    const nerve = new T.Mesh(new T.BufferGeometry(), nerveMat);
+    leg.leg.add(nerve);
+    // peroneus tertius (anterior compartment): distal fibula -> dorsum of the 5th metatarsal base
+    const ptPts = [leg.pt('L', [2.2, 20, 1.6]), leg.pt('L', [2.35, 14, 2.3]), leg.pt('L', [2.5, 9.5, 3.1]), leg.pt('F', [2.6, 6.2, 4.0]), leg.pt('F', [2.75, 4.4, 5.8]), leg.pt('F', [2.75, 3.45, 7.0])];
+    const ptMat = new T.MeshPhysicalMaterial({ color: 0xb79cff, emissive: 0x6a3fd0, emissiveIntensity: 0.6, roughness: 0.4, clearcoat: 0.5, transparent: true, opacity: 0 });
+    const tert = new T.Mesh(K.sweep(ptPts, { segments: 80, radial: 14, radius: K.roundEnds(K.profile([[0, 0.55], [0.35, 0.5], [0.45, 0.28], [1, 0.24]]), 0.03, 0.03) }), ptMat);
+    leg.root.add(tert);
+    const pulses = [0, 1, 2].map(() => { const s = K.glowSprite('#fff3a8', 1.6); st.scene.add(s); return s; });
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.world('L', [3.8, 42.4, -1.7]), text: 'Testa del perone', color: '#e9dfc9', at: 'c1+200', out: 'c3', dx: 150, dy: -50 });
+    L({ anchor: () => leg.world('L', [5.6, 31, -1.55]), text: 'Peroneo lungo', sub: 'superficiale', color: '#5ec8ff', at: 'w1:lungo', out: 'c5', dx: 170, dy: 20 });
+    L({ anchor: () => leg.world('L', [4.7, 20, -1.05]), text: 'Peroneo breve', sub: 'più profondo, 2/3 inferiori', color: '#ffb347', at: 'w2:breve', out: 'c5', dx: 170, dy: 40 });
+    L({ anchor: () => leg.leg.localToWorld(nerveCurve.getPointAt(0.55).clone()), text: 'N. peroneo superficiale', sub: 'L5 – S1', color: '#ffe066', at: 'c3+800', out: 'c4+600', dx: 190, dy: -130 });
+    L({ anchor: () => leg.root.localToWorld(ptPts[2].clone()), text: 'Terzo peroneo', sub: 'loggia anteriore · n. peroneo profondo', color: '#b79cff', at: 'w4:terzo', out: 'c5+400', dx: -200, dy: 60 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.18), text: 'Giunzione muscolo-tendinea', color: '#f3ead6', at: 'c5+600', dx: -220, dy: -30 });
+    return { st, leg, nerve, nerveCurve, nerveMat, tert, ptMat, pulses };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, leg = s.leg;
+    s.st.shots(t, [
+      [0, [2.2, 25, 0, 118, 66, 6]],
+      [400, [2.4, 26, 0, 104, 78, 6], 3400],
+      [c(1) - 400, [2.8, 31, -0.5, 80, 88, 4]],
+      [c(2) - 300, [3.0, 23, -0.5, 80, 100, 4]],
+      [c(3) - 200, [3.0, 27, 0, 88, 76, 6]],
+      [c(4) - 200, [2.6, 17, 1.0, 82, 42, 8], 3000],
+      [c(5) - 300, [2.8, 13, -0.8, 66, 100, 6], 3000],
+      [D - 3500, [2.8, 12, -0.8, 60, 110, 6], 3400]
+    ]);
+    leg.vis(['skin'], 0.55 - 0.3 * K.win(t, c(1), Infinity, 1200));
+    const pl = K.win(t, c(1), Infinity, 700), pb = K.win(t, c(2), Infinity, 700);
+    leg.glow(['pl_m'], '#5ec8ff', 0.55 * pl * (1 - 0.5 * K.win(t, c(2), Infinity, 700)) * (0.75 + 0.25 * K.osc(t, 1600)));
+    leg.glow(['pb_m'], '#ffb347', 0.6 * pb * (0.75 + 0.25 * K.osc(t, 1600, 1)));
+    leg.vis(['pl_m'], 1 - 0.55 * K.win(t, c(2), c(3) + 400, 700, 900));
+    leg.glow(['fibula'], '#4cc9f0', 0.4 * K.win(t, c(1), c(3), 600, 600));
+    // nerve grows from the fibular neck downwards
+    const np = K.p(t, c(3), 2600, K.easeInOut);
+    const key = np.toFixed(3);
+    if (s._nk !== key) {
+      s._nk = key;
+      s.nerve.geometry.dispose();
+      s.nerve.geometry = np > 0.005 ? K.sweep(s.nerveCurve, { u0: 0, u1: np, segments: 120, radial: 12, radius: K.roundEnds(() => 0.32, 0.01, 0.02) }) : new THREE.BufferGeometry();
+    }
+    s.nerveMat.emissiveIntensity = 0.7 + 0.5 * K.osc(t, 900) * K.win(t, c(3), c(4) + 800, 400, 800);
+    s.pulses.forEach((p, i) => {
+      const u = ((t / 1500) + i / 3) % 1;
+      p.position.copy(s.leg.leg.localToWorld(s.nerveCurve.getPointAt(Math.min(u, np))));
+      p.material.opacity = 0.9 * Math.sin(Math.PI * u) * K.win(t, c(3) + 2200, c(4) + 400, 600, 600);
+    });
+    const ta = K.win(t, c(4), c(5) + 1200, 800, 900);
+    s.ptMat.opacity = ta; s.tert.visible = ta > 0.01;
+    // tendons light up at the end
+    const tg = K.win(t, c(5), Infinity, 900);
+    leg.glow(['pl_t'], '#5ec8ff', 0.7 * tg);
+    leg.glow(['pb_t'], '#ffb347', 0.7 * tg);
+    // cross-section states
+    const o = (id, v) => { const e = K.$(id); if (e) e.setAttribute('opacity', v.toFixed(3)); };
+    o('#cs-pl', 0.35 + 0.65 * K.win(t, c(1), c(2), 500, 500) + 0.3 * K.win(t, c(2), Infinity));
+    o('#cs-pb', 0.35 + 0.65 * K.win(t, c(2), Infinity, 500));
+    o('#cs-n', K.win(t, c(3), Infinity, 500) * (0.6 + 0.4 * K.osc(t, 900)));
+    o('#cs-t', K.win(t, c(4), Infinity, 500));
+    o('#cs-dn', K.win(t, c(4), Infinity, 500));
+    o('#cs-antl', 0.55 + 0.45 * K.win(t, c(4), c(5), 500, 500));
+    const ant = K.$('#cs-ant'); if (ant) ant.setAttribute('fill', `rgba(167,139,250,${(0.22 * K.win(t, c(4), c(5) + 1000, 500, 600)).toFixed(3)})`);
+  }
+});
+</script>

@@ -1,0 +1,87 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:800px;left:950px;top:160px;background:#1d4ed8;opacity:.28"></div>
+</div>
+<div class="k-panel" style="top:140px;width:720px">
+  <div class="k-eyebrow" data-at="200"><i></i>Anatomia funzionale</div>
+  <div class="k-title" data-at="400">Dove vanno <em>i tendini</em></div>
+  <div class="k-list" style="margin-top:26px;gap:10px">
+    <div class="k-item" style="--c:#f6b33d;font-size:22px;padding:11px 18px 11px 14px" data-at="c1" data-hl="c1,c2"><span class="n">1</span><span><b>Tubercolo peroneale</b>: breve sopra, lungo sotto</span></div>
+    <div class="k-item" style="--c:#ffb347;font-size:22px;padding:11px 18px 11px 14px" data-at="c2" data-hl="c2,c3"><span class="n">2</span><span><b>Breve</b> → base del 5° metatarso</span></div>
+    <div class="k-item" style="--c:#5ec8ff;font-size:22px;padding:11px 18px 11px 14px" data-at="c3" data-hl="c3,c4"><span class="n">3</span><span><b>Lungo</b> → cuboide, pianta, 1° metatarso e cuneiforme mediale</span></div>
+    <div class="k-item" style="--c:#e9dfc9;font-size:22px;padding:11px 18px 11px 14px" data-at="c4" data-hl="c4,c5"><span class="n">4</span><span><b>Os peroneum</b>: sesamoide incostante</span></div>
+    <div class="k-item" style="--c:#ff5d5d;font-size:22px;padding:11px 18px 11px 14px" data-at="c5" data-hl="c5,end"><span class="n">5</span><span><b>Zone ipovascolari</b>: i punti più fragili</span></div>
+  </div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.69, focusY: 0.52, fov: 30 });
+    const leg = new K.Leg(st);
+    leg.vis(['calf'], 0);
+    const spots = [['pb', 0.3], ['pl', 0.42], ['pl', leg.ospU]].map(([n, u]) => { const sp = K.glowSprite('#ff3b2f', 3.4); st.scene.add(sp); return { sp, n, u }; });
+    const pulses = [0, 1, 2, 3].map(i => { const sp = K.glowSprite(i % 2 ? '#ffb347' : '#5ec8ff', 1.3); st.scene.add(sp); return sp; });
+    const L = o => new K.Label(Object.assign({ stage: st }, o));
+    L({ anchor: () => leg.world('L', [3.0, 5.9, -0.9]), text: 'Punta del malleolo', color: '#e9dfc9', at: 'c0+500', out: 'c1+400', dx: -200, dy: -80 });
+    L({ anchor: () => leg.world('F', [2.9, 3.3, 0.6]), text: 'Tubercolo peroneale', color: '#f6b33d', at: 'w1:tubercolo', out: 'c2+300', dx: -220, dy: 90 });
+    L({ anchor: () => leg.tendonPoint('pb', 0.66), text: 'Breve: sopra', color: '#ffb347', at: 'w1:sopra', out: 'c2+300', dx: 150, dy: -90 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.58), text: 'Lungo: sotto', color: '#5ec8ff', at: 'w1:sotto', out: 'c2+300', dx: 160, dy: 80 });
+    L({ anchor: () => leg.world('F', [3.85, 3.6, 0.55]), text: 'Retinacolo inferiore', color: '#f6b33d', at: 'w1:retinacolo', out: 'c2+300', dx: 160, dy: -30 });
+    L({ anchor: () => leg.world('F', [3.25, 2.3, 6.75]), text: 'Base del 5° metatarso', sub: 'inserzione del breve', color: '#ffb347', at: 'w2:tuberosità', out: 'c3+300', dx: 120, dy: -110 });
+    L({ anchor: () => leg.world('F', [2.4, 1.6, 4.6]), text: 'Cuboide', color: '#5ec8ff', at: 'w3:cuboide', out: 'c4', dx: 170, dy: 60 });
+    L({ anchor: () => leg.world('F', [-1.7, 3.3, 7.6]), text: '1° metatarso · cuneiforme mediale', color: '#5ec8ff', at: 'w3:primo', out: 'c4', dx: -180, dy: 60 });
+    L({ anchor: () => leg.tendonPoint('pl', leg.ospU), text: 'Os peroneum', sub: 'sesamoide nel tendine del lungo', color: '#e9dfc9', at: 'w4:sesamoide', out: 'c5', dx: 170, dy: -70 });
+    L({ anchor: () => leg.tendonPoint('pb', 0.3), text: 'Breve: dietro al malleolo', color: '#ff7a6b', at: 'w5:breve', dx: -200, dy: -40 });
+    L({ anchor: () => leg.tendonPoint('pl', 0.42), text: 'Lungo: attorno al malleolo', color: '#ff7a6b', at: 'w5:lungo', dx: 170, dy: -60 });
+    L({ anchor: () => leg.tendonPoint('pl', leg.ospU), text: 'Lungo: al cuboide', color: '#ff7a6b', at: 'w5:cuboide', dx: 170, dy: 60 });
+    return { st, leg, spots, pulses };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, leg = s.leg;
+    s.st.shots(t, [
+      [0, [2.8, 6.5, -1.5, 50, 112, 6, 30, 0]],
+      [300, [2.6, 5.5, -1.0, 44, 104, 5, 30, 0], 3000],
+      [c(1) - 200, [2.6, 4.0, -0.6, 40, 92, 4, 30, 0]],
+      [c(2) - 200, [2.4, 3.4, 3.4, 38, 84, 10, 30, 0]],
+      [c(3) - 200, [0.6, 2.6, 6.0, 60, 90, -86, 30, 1], 3800],
+      [c(4) - 200, [1.6, 2.0, 3.8, 30, 116, -40, 30, 0.2], 3000],
+      [c(5) - 200, [2.4, 6.0, 0.0, 52, 104, 6, 30, 0], 3000],
+      [D - 3000, [2.4, 6.0, 0.0, 50, 112, 8, 30, 0], 3000]
+    ]);
+    leg.vis(['skin'], 0.4 * (1 - K.win(t, 400, Infinity, 1200)));
+    leg.vis(['ipr'], K.win(t, K.w(1, 'retinacolo'), c(3), 700, 700));
+    leg.glow(['tubercle'], '#f6b33d', 0.9 * K.win(t, K.w(1, 'tubercolo'), c(2), 600, 600) * (0.6 + 0.4 * K.osc(t, 1100)));
+    leg.glow(['ipr'], '#f6b33d', 0.5);
+    const pbG = K.win(t, c(1), c(3), 600, 800) + 0.4 * K.win(t, c(5), Infinity);
+    const plG = K.win(t, c(1), c(2), 600, 600) + K.win(t, c(3), c(4) + 3000, 700, 900) + 0.4 * K.win(t, c(5), Infinity);
+    leg.glow(['pb_t'], '#ffb347', 0.8 * Math.min(1, pbG));
+    leg.glow(['pl_t'], '#5ec8ff', 0.8 * Math.min(1, plG));
+    leg.glow(['mt5', 'mt5tub'], '#ffb347', 0.8 * K.win(t, c(2), c(3), 600, 600) * (0.6 + 0.4 * K.osc(t, 1100)));
+    leg.glow(['cuboid'], '#5ec8ff', 0.6 * K.win(t, K.w(3, 'cuboide'), c(4) + 1500, 600, 600));
+    leg.glow(['mt1', 'cun1'], '#5ec8ff', 0.7 * K.win(t, K.w(3, 'primo'), c(4), 600, 600) * (0.6 + 0.4 * K.osc(t, 1100)));
+    // the long tendon is easier to follow from below when the other bones dim a little
+    leg.vis(['cun2', 'cun3', 'mt2', 'mt3', 'mt4', 'navicular'], 1 - 0.45 * K.win(t, c(3), c(4), 800, 800));
+    const osp = K.win(t, K.w(4, 'osso'), Infinity, 700);
+    leg.parts.osp.visible = osp > 0.01;
+    leg.parts.osp.scale.set(1.35 * osp, 1.0 * osp, 1.6 * osp);
+    leg.glow(['osp'], '#fff1c4', 0.7 * K.win(t, c(4), c(5), 500, 600) * (0.6 + 0.4 * K.osc(t, 900)));
+    // watershed zones
+    const ws = K.win(t, c(5), Infinity, 700);
+    const wsBoost = 1 + 0.5 * K.win(t, c(6), Infinity, 400);
+    s.spots.forEach((o, i) => {
+      o.sp.position.copy(leg.tendonPoint(o.n, o.u));
+      const a = K.win(t, K.w(5, ['breve', 'lungo', 'cuboide'][i]), Infinity, 500);
+      o.sp.material.opacity = Math.min(1, ws * a * (0.5 + 0.5 * K.osc(t, 1000, i)) * wsBoost);
+      o.sp.scale.setScalar(3.4 * (0.9 + 0.2 * K.osc(t, 1000, i)));
+    });
+    // flow along the tendons toward their insertions
+    s.pulses.forEach((p, i) => {
+      const pb = i % 2 === 1;
+      const u = (((t / 2600) + i * 0.27) % 1);
+      const uu = pb ? 0.45 + u * 0.55 : 0.5 + u * 0.5;
+      p.position.copy(leg.tendonPoint(pb ? 'pb' : 'pl', uu));
+      const on = pb ? K.win(t, c(2), c(3), 500, 500) : K.win(t, c(3), c(4), 500, 500);
+      p.material.opacity = Math.sin(Math.PI * u) * 0.9 * on;
+    });
+  }
+});
+</script>

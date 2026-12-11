@@ -1,0 +1,38 @@
+{
+  "hash": "5039bf56bd801b52cfd8efda33ea34da4209f14e",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 42292,
+  "sentences": [
+    {
+      "text": "Guardiamo come risponde al carico.",
+      "startMs": 0,
+      "endMs": 2183
+    },
+    {
+      "text": "Nella curva sforzo deformazione, il primo tratto, la regione a piede, corrisponde alla distensione del crimp, fino a circa il due per cento di allungamento.",
+      "startMs": 2603,
+      "endMs": 11762
+    },
+    {
+      "text": "Poi c'è la regione lineare, elastica: fino a circa il quattro per cento il tendine si comporta come una molla e restituisce energia.",
+      "startMs": 12182,
+      "endMs": 20114
+    },
+    {
+      "text": "Oltre, compaiono microrotture delle fibrille, e tra l'otto e il dieci per cento si arriva alla rottura macroscopica.",
+      "startMs": 20534,
+      "endMs": 27387
+    },
+    {
+      "text": "Il tendine è anche viscoelastico.",
+      "startMs": 27807,
+      "endMs": 29977
+    },
+    {
+      "text": "Sotto carico costante si allunga lentamente, ed è lo scorrimento viscoso; ad allungamento costante la tensione cala, ed è il rilassamento; e a ogni ciclo dissipa un po' di energia in calore, ed è l'isteresi.",
+      "startMs": 30397,
+      "endMs": 42292
+    }
+  ]
+}

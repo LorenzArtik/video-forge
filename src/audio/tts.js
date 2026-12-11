@@ -3,6 +3,9 @@
 const { v4: uuidv4 } = require('uuid');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
+const { spawn } = require('child_process');
+const { splitSentences } = require('./subtitle-sync');
 
 const TTS_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
 const CHUNK_MAX_CHARS = 1500;
@@ -41,9 +44,9 @@ function getWavDuration(wavBuffer) {
 }
 
 async function callGeminiTTS(text, speechConfig, apiKey) {
-  const res = await fetch(`${TTS_API_URL}?key=${apiKey}`, {
+  const res = await fetch(TTS_API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig }
@@ -143,9 +146,130 @@ async function generateTTS(text, options = {}) {
 }
 
 /**
+ * Apply pronunciation fixes to the text sent to the TTS engine (subtitles keep
+ * the original spelling). `map` is { "word": "replacement" }, matched as whole
+ * words, case-insensitive, preserving a leading capital.
+ */
+function applyPronunciations(text, map = {}) {
+  let out = text;
+  for (const [from, to] of Object.entries(map)) {
+    const re = new RegExp(`(^|[^\\p{L}])(${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?=$|[^\\p{L}])`, 'giu');
+    out = out.replace(re, (m, pre, word) => {
+      const rep = word[0] === word[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to;
+      return pre + rep;
+    });
+  }
+  return out;
+}
+
+function ttsHash(project, scene, sentences) {
+  const tts = project.audio?.tts || {};
+  return crypto.createHash('sha1').update(JSON.stringify({
+    provider: tts.provider, voice: tts.voice, speed: tts.speed, lang: tts.language,
+    gap: tts.sentenceGapMs, pron: tts.pronunciations, sentences
+  })).digest('hex');
+}
+
+function kokoroModelDir(project) {
+  const tts = project.audio?.tts || {};
+  const candidates = [
+    tts.modelDir && path.resolve(project._dir, tts.modelDir),
+    process.env.KOKORO_MODEL_DIR,
+    path.join(process.env.HOME || '', '.cache', 'kokoro'),
+    path.join(__dirname, '..', '..', 'models', 'kokoro')
+  ].filter(Boolean);
+  for (const dir of candidates) {
+    if (fs.existsSync(path.join(dir, 'kokoro-v1.0.onnx')) && fs.existsSync(path.join(dir, 'voices-v1.0.bin'))) return dir;
+  }
+  throw new Error(
+    'Kokoro model files not found. Download kokoro-v1.0.onnx and voices-v1.0.bin from\n' +
+    '  https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0\n' +
+    'into ~/.cache/kokoro (or set KOKORO_MODEL_DIR / audio.tts.modelDir). Also: pip install kokoro-onnx soundfile'
+  );
+}
+
+/**
+ * Offline TTS with Kokoro: one synthesis per sentence, exact sentence timings
+ * saved next to the audio as <scene>.timings.json.
+ */
+async function generateKokoroTTS(project, scenes, { force = false } = {}) {
+  const tts = project.audio?.tts || {};
+  const outputDir = path.join(project._dir, 'audio');
+  if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
+
+  const jobs = [];
+  for (const scene of scenes) {
+    if (!scene.narration) continue;
+    const sentences = splitSentences(scene.narration);
+    const spoken = sentences.map(s => applyPronunciations(s, tts.pronunciations));
+    const hash = ttsHash(project, scene, spoken);
+    const wav = path.join(outputDir, `${scene.id}.wav`);
+    const timingsPath = path.join(outputDir, `${scene.id}.timings.json`);
+    if (!force && fs.existsSync(wav) && fs.existsSync(timingsPath)) {
+      try {
+        const prev = JSON.parse(fs.readFileSync(timingsPath, 'utf-8'));
+        if (prev.hash === hash) { console.log(`[vforge:tts] Scene "${scene.id}": up to date`); continue; }
+      } catch { /* regenerate */ }
+    }
+    jobs.push({ scene, sentences, spoken, hash, wav, timingsPath });
+  }
+  if (!jobs.length) return project;
+
+  const job = {
+    model_dir: kokoroModelDir(project),
+    voice: tts.voice || 'if_sara',
+    lang: (tts.language || 'it').split('-')[0],
+    speed: tts.speed || 1.0,
+    gap_ms: tts.sentenceGapMs ?? 380,
+    scenes: jobs.map(j => ({ id: j.scene.id, out: j.wav, sentences: j.spoken }))
+  };
+  const python = process.env.VFORGE_PYTHON || 'python3';
+  const script = path.join(__dirname, 'kokoro_tts.py');
+  console.log(`[vforge:tts] Kokoro (${job.voice}, speed ${job.speed}): ${jobs.length} scene(s)...`);
+
+  await new Promise((resolve, reject) => {
+    const proc = spawn(python, [script], { stdio: ['pipe', 'pipe', 'pipe'] });
+    let buf = '';
+    let stderr = '';
+    proc.stdout.on('data', d => {
+      buf += d.toString();
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line) continue;
+        const res = JSON.parse(line);
+        const j = jobs.find(x => x.scene.id === res.id);
+        const timings = {
+          hash: j.hash,
+          provider: 'kokoro',
+          voice: job.voice,
+          durationMs: res.durationMs,
+          sentences: res.sentences.map((t, i) => ({ text: j.sentences[i], startMs: t.startMs, endMs: t.endMs }))
+        };
+        fs.writeFileSync(j.timingsPath, JSON.stringify(timings, null, 2));
+        j.scene._audioPath = j.wav;
+        j.scene._audioDuration = res.durationMs / 1000;
+        j.scene._timings = timings;
+        console.log(`[vforge:tts] Scene "${res.id}": ${(res.durationMs / 1000).toFixed(1)}s, ${res.sentences.length} sentences`);
+      }
+    });
+    proc.stderr.on('data', d => { stderr += d.toString(); });
+    proc.on('close', code => code === 0 ? resolve() : reject(new Error(`Kokoro TTS failed (code ${code}): ${stderr.slice(-800)}`)));
+    proc.on('error', reject);
+    proc.stdin.end(JSON.stringify(job));
+  });
+  return project;
+}
+
+/**
  * Generate TTS for all scenes in a project.
  */
-async function generateProjectTTS(project) {
+async function generateProjectTTS(project, options = {}) {
+  if (project.audio?.tts?.provider === 'kokoro') {
+    return generateKokoroTTS(project, project.scenes, options);
+  }
+
   const outputDir = path.join(project._dir, 'audio');
 
   for (let i = 0; i < project.scenes.length; i++) {
@@ -156,7 +280,7 @@ async function generateProjectTTS(project) {
     }
 
     console.log(`[vforge:tts] Scene "${scene.id}" (${i + 1}/${project.scenes.length})...`);
-    const result = await generateTTS(scene.narration, {
+    const result = await generateTTS(applyPronunciations(scene.narration, project.audio?.tts?.pronunciations), {
       voice: project.audio?.tts?.voice || 'Kore',
       outputDir,
       filename: `${scene.id}.wav`,
@@ -176,4 +300,4 @@ async function generateProjectTTS(project) {
   return project;
 }
 
-module.exports = { generateTTS, generateProjectTTS, pcmToWav, getWavDuration };
+module.exports = { generateTTS, generateProjectTTS, generateKokoroTTS, applyPronunciations, pcmToWav, getWavDuration };

@@ -1,0 +1,84 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:1000px;height:800px;left:800px;top:140px;background:#6d28d9;opacity:.22"></div>
+  <div class="k-glow" style="width:700px;height:600px;left:1200px;top:420px;background:#d9543f;opacity:.16"></div>
+</div>
+<div class="k-panel" style="top:140px;width:660px">
+  <div class="k-eyebrow" data-at="200"><i></i>Fatica muscolare</div>
+  <div class="k-title" data-at="400">Che cos'è la <em>fatica</em>?</div>
+  <div class="k-card" style="margin-top:28px;padding:20px 24px;border-left:4px solid #f6b33d" data-at="c1">
+    <div style="font-size:24px;line-height:1.42;color:#eef2f8">Riduzione, <b style="color:#f6b33d">indotta dall'esercizio</b>, della capacità di produrre <b>forza o potenza</b>, <b style="color:#3ddc97">reversibile</b> con il riposo.</div>
+  </div>
+  <div class="k-card" style="margin-top:18px;padding:14px 18px" data-at="c2">
+    <svg id="cap" viewBox="0 0 600 250" width="600" height="250" style="display:block"></svg>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:18px">
+    <span class="k-tag" style="--c:#a78bfa;font-size:17px;white-space:nowrap" data-at="w5:centrale">Fatica centrale · a monte</span>
+    <span class="k-tag" style="--c:#ff5d5d;font-size:17px;white-space:nowrap" data-at="w5:periferica">Fatica periferica · nel muscolo</span>
+  </div>
+</div>
+<script>
+K.scene({
+  setup() {
+    const st = new K.Stage({ focusX: 0.71, focusY: 0.5, fov: 30 });
+    const mc = new K.MotorChain(st);
+    const names = [['Corteccia motoria', 'corteccia'], ['Midollo spinale', 'midollo'], ['Motoneurone', 'motoneurone'], ['Giunzione neuromuscolare', 'giunzione'],
+      ['Membrana della fibra', 'membrana'], ['Rilascio del calcio', 'calcio'], ['Ponti actina–miosina', 'ponti']];
+    const offs = [[150, -70], [140, -20], [120, 110], [-40, 130], [140, -120], [150, -40], [120, 90]];
+    const halos = names.map(() => { const s = K.glowSprite('#ffffff', 2.2); st.scene.add(s); return s; });
+    names.forEach(([n, w], i) => new K.Label({ stage: st, anchor: () => mc.station(i), text: `<span class="k-mono" style="color:#8a96ad;margin-right:8px">${i + 1}</span>${n}`, color: i < 3 ? '#a78bfa' : '#ff7a6b', at: `w3:${w}`, dx: offs[i][0], dy: offs[i][1] }));
+    // capacity vs task demand chart
+    const svg = K.$('#cap');
+    const ch = new K.Chart(svg, { x: [0, 10], y: [0, 1.05], box: [40, 34, 530, 170] });
+    ch.axes({ xl: 'durata dell’esercizio →', fs2: 17 });
+    K.svg('text', { x: 40, y: 22, 'font-size': 17, fill: '#a7b2c7', 'font-family': 'Inter', 'font-weight': 600, text: 'forza massima disponibile' }, svg);
+    const cap = x => 1 - 0.6 * (1 - Math.exp(-x / 4.2));
+    const demand = 0.48;
+    const xf = -4.2 * Math.log(1 - (1 - demand) / 0.6);
+    const pCap = K.svg('path', { d: ch.fn(cap, 0, 10), fill: 'none', stroke: '#f6b33d', 'stroke-width': 4.5, 'stroke-linecap': 'round' }, svg);
+    const pDem = K.svg('path', { d: ch.pts([[0, demand], [10, demand]]), fill: 'none', stroke: '#4cc9f0', 'stroke-width': 3, 'stroke-dasharray': '8 6' }, svg);
+    K.svg('text', { x: ch.sx(0.3), y: ch.sy(demand) + 24, 'font-size': 16, fill: '#4cc9f0', 'font-family': 'Inter', 'font-weight': 600, text: 'richiesta del compito' }, svg);
+    const early = K.svg('g', {}, svg);
+    K.svg('circle', { cx: ch.sx(0.4), cy: ch.sy(cap(0.4)), r: 7, fill: '#f6b33d' }, early);
+    K.svg('text', { x: ch.sx(0.9), y: ch.sy(cap(0.4)) - 4, 'font-size': 17, fill: '#f6b33d', 'font-family': 'Inter', 'font-weight': 700, text: 'la fatica inizia subito' }, early);
+    const fail = K.svg('g', {}, svg);
+    K.svg('circle', { cx: ch.sx(xf), cy: ch.sy(demand), r: 8, fill: '#ff5d5d' }, fail);
+    K.svg('text', { x: ch.sx(xf), y: ch.sy(demand) - 18, 'text-anchor': 'middle', 'font-size': 17, fill: '#ff5d5d', 'font-family': 'Inter', 'font-weight': 700, text: 'ti fermi qui' }, fail);
+    return { st, mc, halos, pCap, pDem, early, fail };
+  },
+  update(t, ctx, s) {
+    const c = K.cue, D = ctx.durationMs, mc = s.mc;
+    const st = i => mc.station(i).toArray();
+    const view = (i, d, az = 4, el = 6) => { const p = st(i); return [p[0], p[1], p[2], d, az, el]; };
+    s.st.shots(t, [
+      [0, [0.9, 0.4, 0, 44, -8, 8]],
+      [300, [0.9, 0.4, 0, 37, 0, 7], 4000],
+      [K.w(3, 'corteccia') - 600, view(0, 15, -10, 8), 1500],
+      [K.w(3, 'midollo') - 500, view(1, 15, 0, 6), 1300],
+      [K.w(3, 'motoneurone') - 500, view(2, 13, 6, 6), 1300],
+      [K.w(3, 'giunzione') - 500, view(3, 12, 10, 8), 1300],
+      [K.w(3, 'membrana') - 500, view(4, 14, 14, 6), 1300],
+      [K.w(3, 'calcio') - 500, view(5, 13, 18, 4), 1300],
+      [K.w(3, 'ponti') - 500, view(6, 13, 22, 4), 1300],
+      [K.w(3, 'ponti') + 1400, [0.9, 0.4, 0, 36, 4, 7], 2400],
+      [D - 3500, [0.9, 0.4, 0, 35, -6, 8], 3400]
+    ]);
+    // chain activity: drive weakens a little while we talk about fatigue
+    mc.update(t, { drive: 1, periph: 1 });
+    // halos: sequential highlight while naming, red flicker at "ogni anello può cedere", split at c5
+    const words = ['corteccia', 'midollo', 'motoneurone', 'giunzione', 'membrana', 'calcio', 'ponti'];
+    s.halos.forEach((h, i) => {
+      h.position.copy(mc.station(i));
+      const named = K.win(t, K.w(3, words[i]), K.w(3, words[i]) + 1800, 300, 800);
+      const fail = K.win(t, c(4) + i * 180, c(5), 200, 500) * (0.5 + 0.5 * K.osc(t, 380, i));
+      const split = K.win(t, c(5), Infinity, 600);
+      const col = (i < 3 && split > 0.5) ? '#a78bfa' : (fail > 0.05 || split > 0.5) ? '#ff5d5d' : '#ffffff';
+      if (h.__c !== col) { h.material.map = K.glowTexture(col); h.material.needsUpdate = true; h.__c = col; }
+      h.material.opacity = Math.max(named * 0.9, fail * 0.9, split * 0.75);
+    });
+    K.draw(s.pCap, K.p(t, c(2) - 300, 2600));
+    K.draw(s.pDem, K.p(t, c(2) - 300, 1800));
+    s.early.style.opacity = K.win(t, c(2) + 900, Infinity, 400);
+    s.fail.style.opacity = K.win(t, c(2) + 2300, Infinity, 400);
+  }
+});
+</script>

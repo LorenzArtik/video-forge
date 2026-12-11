@@ -76,7 +76,7 @@ async function render(args, flags) {
   }
 
   const preset = flags.draft ? 'draft' : (flags.preset || 'medium');
-  const skipSubtitles = flags.draft || flags['no-subtitles'];
+  const skipSubtitles = !!flags['no-subtitles'];
 
   const outputPath = flags.output
     ? path.resolve(flags.output)
@@ -92,6 +92,10 @@ async function render(args, flags) {
     preset,
     overrideResolution,
     skipSubtitles,
+    workers: flags.workers ? parseInt(flags.workers, 10) : 1,
+    only: flags.scenes ? String(flags.scenes).split(',').map(x => x.trim()).filter(Boolean) : null,
+    noCache: !!flags['no-cache'],
+    frameFormat: flags['frame-format'],
     onProgress: (pct, msg) => {
       process.stdout.write(`\r[vforge] ${pct}% ${msg}${''.padEnd(20)}`);
     }

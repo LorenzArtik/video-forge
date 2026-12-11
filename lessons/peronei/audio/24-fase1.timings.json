@@ -1,0 +1,38 @@
+{
+  "hash": "97c332fc888673a093b6b1a38c3ec5d87bf9075e",
+  "provider": "kokoro",
+  "voice": "if_sara",
+  "durationMs": 41242,
+  "sentences": [
+    {
+      "text": "Fase uno: proteggere e calmare, in genere le prime due settimane, o finché il tendine è molto reattivo.",
+      "startMs": 0,
+      "endMs": 5700
+    },
+    {
+      "text": "L'esercizio chiave è l'eversione isometrica.",
+      "startMs": 6120,
+      "endMs": 9042
+    },
+    {
+      "text": "Da seduto, con il piede in posizione neutra, spingi il bordo esterno del piede contro un muro, senza che il piede si muova.",
+      "startMs": 9462,
+      "endMs": 16302
+    },
+    {
+      "text": "Cinque ripetizioni da trenta, quarantacinque secondi, a un'intensità moderata e tollerata, anche ogni giorno.",
+      "startMs": 16722,
+      "endMs": 23162
+    },
+    {
+      "text": "Aggiungi isometrie in flessione plantare, mobilità attiva nel range non doloroso, esercizi per i muscoli intrinseci del piede e, se serve, la cyclette.",
+      "startMs": 23582,
+      "endMs": 32519
+    },
+    {
+      "text": "Le isometrie mantengono lo stimolo sul tendine senza scorrimento nella guaina; l'effetto antidolorifico, invece, varia da persona a persona.",
+      "startMs": 32939,
+      "endMs": 41242
+    }
+  ]
+}

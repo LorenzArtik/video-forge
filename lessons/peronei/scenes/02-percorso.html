@@ -1,0 +1,60 @@
+<div class="k-root"><div class="k-grid"></div>
+  <div class="k-glow" style="width:900px;height:700px;left:500px;top:200px;background:#1d4ed8;opacity:.22"></div>
+</div>
+<style>
+  .rm-card{position:absolute;width:560px;height:250px;border-radius:22px;padding:26px 30px;box-sizing:border-box;
+    background:linear-gradient(180deg,rgba(255,255,255,calc(.05 + var(--hl,0)*.05)),rgba(255,255,255,.02)),#0b1121;
+    border:1px solid color-mix(in srgb, var(--c) calc(18% + var(--hl,0)*62%), rgba(255,255,255,.08));
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.7), 0 0 calc(var(--hl,0)*60px) -10px var(--c);}
+  .rm-card .num{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--c);}
+  .rm-card h3{margin:10px 0 0;font-size:36px;line-height:1.1;font-weight:760;letter-spacing:-.02em;color:#eef2f8;}
+  .rm-card p{margin:12px 0 0;font-size:21px;line-height:1.4;color:#a7b2c7;max-width:390px;}
+  .rm-card svg{position:absolute;right:26px;top:26px;opacity:calc(.45 + var(--hl,0)*.55);}
+</style>
+<div class="k-panel" style="top:140px;width:1400px">
+  <div class="k-eyebrow" data-at="150"><i></i>Introduzione</div>
+  <div class="k-title" data-at="350">Il percorso <em>della lezione</em></div>
+</div>
+<svg id="rm-path" width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none">
+  <path id="rm-line" d="M376,455 L960,455 L1544,455 C1700,455 1700,729 1544,729 L960,729 L376,729" fill="none" stroke="rgba(246,179,61,.6)" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="rm-card" style="left:96px;top:330px;--c:#4cc9f0" data-at="c1" data-hl="c1,c2" data-anim="zoom">
+  <div class="num">01</div><h3>Anatomia funzionale</h3><p>Loggia laterale, tratto retromalleolare, inserzioni e funzione</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round"><path d="M28 6 L30 44 Q31 56 22 60 L10 62"/><path d="M40 6 L42 40 Q44 52 54 56 L62 58"/><circle cx="36" cy="46" r="5"/></svg>
+</div>
+<div class="rm-card" style="left:680px;top:330px;--c:#ff7a5c" data-at="c2" data-hl="c2,c3" data-anim="zoom">
+  <div class="num">02</div><h3>Fatica muscolare</h3><p>La catena del comando motorio, il sarcomero, il recupero</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#ff7a5c" stroke-width="3" stroke-linecap="round"><path d="M6 50 L18 50 L24 30 L32 58 L40 18 L46 50 L64 50"/></svg>
+</div>
+<div class="rm-card" style="left:1264px;top:330px;--c:#f3ead6" data-at="c3" data-hl="c3,c4" data-anim="zoom">
+  <div class="num">03</div><h3>Fatica tendinea</h3><p>Struttura, curva di carico, danno ciclico, continuum</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#f3ead6" stroke-width="3" stroke-linecap="round"><path d="M6 22 q7 -8 14 0 t14 0 t14 0 t14 0"/><path d="M6 36 q7 -8 14 0 t14 0 t14 0 t14 0"/><path d="M6 50 L64 50"/></svg>
+</div>
+<div class="rm-card" style="left:1264px;top:604px;--c:#ff5d5d" data-at="c4" data-hl="c4,c5" data-anim="zoom">
+  <div class="num">04</div><h3>Lesioni e valutazione</h3><p>Tenosinovite, lesione del breve, instabilità, esame clinico</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#ff5d5d" stroke-width="3" stroke-linecap="round"><path d="M10 35 L28 35 M42 35 L60 35"/><path d="M28 26 L34 35 L28 44 M42 26 L36 35 L42 44"/></svg>
+</div>
+<div class="rm-card" style="left:680px;top:604px;--c:#a78bfa" data-at="c5" data-hl="c5,c6" data-anim="zoom">
+  <div class="num">05</div><h3>Tempi di recupero</h3><p>Le fasi biologiche della guarigione e i tempi indicativi</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"><circle cx="35" cy="37" r="24"/><path d="M35 37 L35 22 M35 37 L46 44"/></svg>
+</div>
+<div class="rm-card" style="left:96px;top:604px;--c:#3ddc97" data-at="c6" data-hl="c6,end" data-anim="zoom">
+  <div class="num">06</div><h3>Riabilitazione</h3><p>Quattro fasi di esercizi e i criteri per il ritorno allo sport</p>
+  <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linecap="round"><path d="M8 60 L22 60 L22 46 L36 46 L36 32 L50 32 L50 18 L64 18"/></svg>
+</div>
+<script>
+K.scene({
+  update(t, ctx) {
+    const line = K.$('#rm-line');
+    // the dotted route grows card by card
+    if (line.__len == null) line.__len = line.getTotalLength();
+    const L = line.__len;
+    // fractions of the route at the centre of each card
+    const f = [0, 1168 / L, 1568 / L, 2152 / L, 1];
+    const prog = K.keys(t, [[K.cue(1) + 300, 0], [K.cue(2), 0], [K.cue(2) + 900, f[1] * 0.5], [K.cue(3), f[1] * 0.5], [K.cue(3) + 900, f[1]],
+      [K.cue(4), f[1]], [K.cue(4) + 900, f[2]], [K.cue(5), f[2]], [K.cue(5) + 900, f[3]], [K.cue(6), f[3]], [K.cue(6) + 900, 1]]);
+    line.style.strokeDasharray = `${(L * prog).toFixed(1)} ${L}`;
+    line.style.opacity = K.win(t, K.cue(1), Infinity, 600).toFixed(3);
+  }
+});
+</script>

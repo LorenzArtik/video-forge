@@ -15,7 +15,7 @@ async function tts(args, flags) {
 
   console.log(`[vforge] Generating TTS for ${scenesWithNarration.length} scene(s)...`);
 
-  await generateProjectTTS(project);
+  await generateProjectTTS(project, { force: !!flags.force });
 
   // Report results
   let totalDuration = 0;
