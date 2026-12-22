@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Il momento giusto",
+    "description": "Short 2: quando passare la palla nel 2 contro 1"
+  },
+  "settings": {
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "audio": {
+    "tts": {
+      "provider": "gemini",
+      "voice": "Puck",
+      "language": "it-IT"
+    },
+    "backgroundMusic": {
+      "src": "../01-testa-su/assets/music.mp3",
+      "volume": 0.12,
+      "fadeIn": 500,
+      "fadeOut": 2000
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "word-highlight",
+    "position": "bottom",
+    "fontSize": 50,
+    "offset": 380
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "html": "scenes/hook.html",
+      "narration": "Passare la palla non basta. Quello che conta è quando la passi!",
+      "duration": "auto",
+      "minDuration": 5000
+    },
+    {
+      "id": "presto",
+      "html": "scenes/presto.html",
+      "narration": "Primo errore: la dai troppo presto. Il difensore è lontano, ha tempo di spostarsi, e chiude il tuo compagno.",
+      "duration": "auto",
+      "minDuration": 8000
+    },
+    {
+      "id": "tardi",
+      "html": "scenes/tardi.html",
+      "narration": "Secondo errore: la dai troppo tardi. Il difensore è già addosso, allunga la gamba e la prende.",
+      "duration": "auto",
+      "minDuration": 7500
+    },
+    {
+      "id": "segreto",
+      "html": "scenes/segreto.html",
+      "narration": "Il segreto è guardare il difensore. È lontano? Aspetta. Viene verso di te? Adesso!",
+      "duration": "auto",
+      "minDuration": 8500
+    },
+    {
+      "id": "giusto",
+      "html": "scenes/giusto.html",
+      "narration": "Guarda. Punti il difensore e lo attiri verso di te. Appena esce, gliela dai. Il compagno è solo!",
+      "duration": "auto",
+      "minDuration": 10000
+    },
+    {
+      "id": "quiz",
+      "html": "scenes/quiz.html",
+      "narration": "Ora tocca a te. Quando la passi? All'uno, al due, o al tre?",
+      "duration": "auto",
+      "minDuration": 9500
+    },
+    {
+      "id": "risposta",
+      "html": "scenes/risposta.html",
+      "narration": "Al due! Il difensore è uscito, e il compagno è libero. In partita: attiralo, poi dalla!",
+      "duration": "auto",
+      "minDuration": 6500
+    }
+  ]
+}

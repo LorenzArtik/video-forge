@@ -374,6 +374,11 @@
         m = new T.Mesh(new T.CircleGeometry(g.radius || 9, 40, Math.PI / 2 - half, half * 2), new T.MeshBasicMaterial({ color: g.color, transparent: true, depthWrite: false, toneMapped: false, side: T.DoubleSide }));
         m.geometry.rotateX(Math.PI / 2); m.position.y = 0.022;
       }
+      else if (g.type === 'lane') { // passing lane from the ball to a player, colour changes over time
+        const geo = new T.PlaneGeometry(1, 1); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, 0.5);
+        m = new T.Mesh(geo, new T.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: false, side: T.DoubleSide }));
+        m.position.y = 0.024;
+      }
       m.renderOrder = 2; scene.add(m); return { g, m };
     });
 
@@ -407,6 +412,13 @@
         const o = clamp((vt - g.in) / 0.3) * clamp(((g.out || D + 1) - vt) / 0.3);
         m.visible = o > 0; m.material.opacity = o * (g.opacity || 0.9);
         if (g.type === 'path') m.geometry.setDrawRange(0, Math.floor(m.userData.count / 3 * smooth((vt - g.in) / (g.draw || 0.8))) * 3);
+        if (g.type === 'lane') {
+          const s = sims[g.to](t), dx = s.x - bp.x, dz = s.z - bp.z;
+          m.position.x = bp.x; m.position.z = bp.z; m.rotation.y = Math.atan2(dx, dz);
+          m.scale.set(g.width || 0.7, 1, Math.hypot(dx, dz));
+          let col = g.colors[0][1]; g.colors.forEach((k) => { if (vt >= k[0]) col = k[1]; });
+          m.material.color.set(col);
+        }
         if (g.follow) {
           const s = sims[g.follow](t); m.position.x = s.x; m.position.z = s.z;
           if (g.type === 'ring') m.scale.setScalar(size + 0.08 * Math.sin(vt * 7));

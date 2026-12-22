@@ -71,9 +71,16 @@
     {
       "id": "quiz",
       "html": "scenes/quiz.html",
-      "narration": "Ora tocca a te. Testa bassa? Aspetti! Testa su? Via! In partita, guarda la testa del compagno.",
+      "narration": "Ora tocca a te. Testa bassa: parti, o aspetti?",
       "duration": "auto",
-      "minDuration": 9000
+      "minDuration": 5500
+    },
+    {
+      "id": "risposta",
+      "html": "scenes/risposta.html",
+      "narration": "Aspetti! E adesso, testa su? Via! In partita, guarda la testa del compagno.",
+      "duration": "auto",
+      "minDuration": 7500
     }
   ]
 }
