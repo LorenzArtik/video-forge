@@ -41,9 +41,9 @@ function getWavDuration(wavBuffer) {
 }
 
 async function callGeminiTTS(text, speechConfig, apiKey) {
-  const res = await fetch(`${TTS_API_URL}?key=${apiKey}`, {
+  const res = await fetch(TTS_API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig }
@@ -86,7 +86,7 @@ function splitIntoChunks(text) {
  *
  * @param {string} text - Text to synthesize
  * @param {object} options
- * @param {string} options.voice - Gemini voice name (default 'Kore')
+ * @param {string} options.voice - Gemini voice name (default 'Puck')
  * @param {string} options.outputDir - Directory to save WAV file
  * @param {string} options.filename - Optional filename (default: uuid.wav)
  * @param {string} options.apiKey - Gemini API key (default: GEMINI_API_KEY env)
@@ -94,7 +94,7 @@ function splitIntoChunks(text) {
  */
 async function generateTTS(text, options = {}) {
   const {
-    voice = 'Kore',
+    voice = 'Puck',
     outputDir = process.cwd(),
     filename,
     apiKey = process.env.GEMINI_API_KEY
@@ -157,7 +157,7 @@ async function generateProjectTTS(project) {
 
     console.log(`[vforge:tts] Scene "${scene.id}" (${i + 1}/${project.scenes.length})...`);
     const result = await generateTTS(scene.narration, {
-      voice: project.audio?.tts?.voice || 'Kore',
+      voice: project.audio?.tts?.voice || 'Puck',
       outputDir,
       filename: `${scene.id}.wav`,
       apiKey: project.audio?.tts?.apiKey

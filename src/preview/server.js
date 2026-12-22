@@ -108,10 +108,10 @@ function buildPlayerHtml(project) {
     duration: s.duration, animations: s.animations || [],
     audioUrl: s._audioPath ? '/audio/' + path.basename(s._audioPath) : null,
     audioDuration: s._audioDuration || 0
-  })));
+  }))).replace(/</g, '\\u003c'); // scenes may contain <script>
   const vertJson = JSON.stringify((project.scenesVertical || []).map(s => ({
     id: s.id, html: s._htmlContent, animations: s.animations || []
-  })));
+  }))).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
 <title>${project.meta?.title || 'Video Forge'}</title>

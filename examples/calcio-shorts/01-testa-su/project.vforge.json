@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Testa su, via!",
+    "description": "Short 1: quando partire per lo scatto in profondità"
+  },
+  "settings": {
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "aspectRatio": "9:16"
+  },
+  "audio": {
+    "tts": {
+      "provider": "gemini",
+      "voice": "Puck",
+      "language": "it-IT"
+    },
+    "backgroundMusic": {
+      "src": "./assets/music.mp3",
+      "volume": 0.12,
+      "fadeIn": 500,
+      "fadeOut": 2000
+    }
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "word-highlight",
+    "position": "bottom",
+    "fontSize": 50,
+    "offset": 380
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "html": "scenes/hook.html",
+      "narration": "Vuoi arrivare primo sulla palla? Non serve correre di più. Devi partire al momento giusto!",
+      "duration": "auto",
+      "minDuration": 5000
+    },
+    {
+      "id": "presto",
+      "html": "scenes/presto.html",
+      "narration": "Primo errore: parti troppo presto. Il compagno ha la testa bassa e non ti vede. Quando passa la palla, sei già in fuorigioco.",
+      "duration": "auto",
+      "minDuration": 8500
+    },
+    {
+      "id": "tardi",
+      "html": "scenes/tardi.html",
+      "narration": "Secondo errore: parti troppo tardi. Se aspetti che la palla parta, il difensore arriva prima di te.",
+      "duration": "auto",
+      "minDuration": 7000
+    },
+    {
+      "id": "segnale",
+      "html": "scenes/segnale.html",
+      "narration": "Il segreto è la sua testa. Testa bassa? Aspetta. Tocco avanti, testa su... via!",
+      "duration": "auto",
+      "minDuration": 8500
+    },
+    {
+      "id": "giusto",
+      "html": "scenes/giusto.html",
+      "narration": "Guarda adesso. Resti in linea, lui alza la testa, e tu scatti alle spalle del difensore. Primo sulla palla!",
+      "duration": "auto",
+      "minDuration": 9000
+    },
+    {
+      "id": "quiz",
+      "html": "scenes/quiz.html",
+      "narration": "Ora tocca a te. Testa bassa? Aspetti! Testa su? Via! In partita, guarda la testa del compagno.",
+      "duration": "auto",
+      "minDuration": 9000
+    }
+  ]
+}

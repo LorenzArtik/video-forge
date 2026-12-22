@@ -70,7 +70,7 @@ async function renderProject(project, options = {}) {
     }
 
     const sceneDuration = scene.duration === 'auto' || !scene.duration
-      ? Math.max(narrationMs, animationMs, 2000) + 500 // +500ms padding
+      ? Math.max(narrationMs, animationMs, scene.minDuration || 2000) + 500 // +500ms padding
       : scene.duration;
 
     const transitionMs = scene.transition?.duration || 0;
@@ -82,7 +82,9 @@ async function renderProject(project, options = {}) {
       transitionMs,
       narrationMs,
       sentenceTimings: scene.narration
-        ? calculateSentenceTimings(scene.narration, narrationMs)
+        // No audio yet: estimate ~2.7 words/s so subtitles can still be reviewed
+        ? calculateSentenceTimings(scene.narration, narrationMs ||
+            Math.min(sceneDuration, scene.narration.split(/\s+/).length / 2.7 * 1000))
         : []
     });
 
@@ -186,6 +188,9 @@ async function renderProject(project, options = {}) {
       if (state.domUpdates.length > 0) {
         await applyDomUpdates(currentPage, state.domUpdates);
       }
+
+      // Scenes that draw themselves (e.g. 3D) expose a seek hook
+      await currentPage.evaluate((ms, dur) => window.__vfSeek && window.__vfSeek(ms, dur), sceneTimeMs, plan.durationMs);
 
       // Subtitle data
       let subtitleData = null;

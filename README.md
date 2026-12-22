@@ -123,6 +123,31 @@ Animations are declared in JSON and synced to narration timing:
 
 Available types: `fadeIn`, `fadeOut`, `slideIn`, `zoomIn`, `scale`, `highlight`, `typewriter`, `counter`, `morph`, `cursor.show`, `cursor.moveTo`, `cursor.click`, `parallel`, `wait`
 
+## 3D Football Scenes
+
+Scenes can load the bundled 3D engine and draw themselves on a `<div id="pitch">`:
+
+```html
+<div id="pitch"></div>
+<script src="@vforge/three.js"></script>
+<script src="@vforge/pitch3d.js"></script>
+<script src="./shots.js"></script>
+<script>Pitch3D.mount(SHOTS.hook);</script>
+```
+
+A shot describes player paths, ball segments, camera keys, graphics and text cues; see
+`examples/calcio-shorts/01-testa-su`. Shots stretch to the scene length, so they follow the narration.
+
+- Local `<script src="./...">` files are inlined when the project loads
+- Any scene can define `window.__vfSeek(ms, durationMs)` to be driven frame by frame
+- `minDuration` (ms) on a scene keeps it on screen when the narration is shorter
+- `subtitles.offset` (px) lifts bottom subtitles above the Shorts/Reels interface
+
+```bash
+cd examples/calcio-shorts/01-testa-su
+vforge tts && vforge render --format 9:16
+```
+
 ## Templates
 
 ```bash
@@ -158,9 +183,9 @@ When using the Claude Code skill, Claude will ask which option you prefer.
 
 | Voice | Gender | Tone |
 |-------|--------|------|
-| Kore (default) | F | Professional, clear |
+| Kore | F | Professional, clear |
 | Aoede | F | Soft, warm |
-| Puck | M | Warm, conversational |
+| Puck (default) | M | Warm, conversational |
 | Charon | M | Deep, authoritative |
 | Fenrir | M | Energetic, dynamic |
 

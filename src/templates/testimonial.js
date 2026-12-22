@@ -11,7 +11,7 @@ module.exports = {
       aspectRatio: '16:9'
     },
     audio: {
-      tts: { provider: 'gemini', voice: 'Kore', language: 'it-IT' },
+      tts: { provider: 'gemini', voice: 'Puck', language: 'it-IT' },
       backgroundMusic: { src: './assets/music.mp3', volume: 0.05, fadeIn: 1500, fadeOut: 2000 }
     },
     subtitles: { enabled: false },

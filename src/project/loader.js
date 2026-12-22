@@ -3,6 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { validate } = require('./schema');
+const { inlineScripts } = require('../scene/inline-scripts');
 
 const PROJECT_FILE = 'project.vforge.json';
 
@@ -50,7 +51,7 @@ function loadProject(dir, configFile) {
     if (!fs.existsSync(scene._htmlPath)) {
       throw new Error(`Scene "${scene.id}": HTML file not found: ${scene.html}`);
     }
-    scene._htmlContent = fs.readFileSync(scene._htmlPath, 'utf-8');
+    scene._htmlContent = inlineScripts(fs.readFileSync(scene._htmlPath, 'utf-8'), projectDir);
 
     // Auto-detect pre-generated TTS audio
     const audioPath = path.join(projectDir, 'audio', `${scene.id}.wav`);

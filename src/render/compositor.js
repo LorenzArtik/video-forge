@@ -22,7 +22,7 @@ async function injectOverlay(page, options = {}) {
 
   const positionCSS = position === 'top' ? 'top: 40px;' :
                       position === 'center' ? 'top: 50%; transform: translateY(-50%);' :
-                      'bottom: 40px;';
+                      `bottom: ${subtitleStyle.offset || 40}px;`;
 
   await page.evaluate((cursorSvg, fontSize, positionCSS) => {
     // Cursor element
@@ -50,7 +50,7 @@ async function injectOverlay(page, options = {}) {
     subBar.style.cssText = `position:fixed;${positionCSS}left:50%;transform:translateX(-50%);z-index:99996;
       padding:8px 20px;border-radius:8px;background:rgba(0,0,0,0.7);color:#fff;
       font-size:${fontSize}px;font-family:'Inter',sans-serif;text-align:center;
-      max-width:80%;line-height:1.4;display:none;`;
+      width:max-content;max-width:80%;line-height:1.4;display:none;`;
     document.body.appendChild(subBar);
 
     // Inject subtitle word styles

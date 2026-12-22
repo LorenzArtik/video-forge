@@ -16,6 +16,7 @@ async function getBrowser() {
         '--disable-setuid-sandbox',
         '--disable-dev-shm-usage',
         '--disable-gpu',
+        '--enable-unsafe-swiftshader', // software WebGL for 3D scenes
         '--font-render-hinting=none'
       ]
     });

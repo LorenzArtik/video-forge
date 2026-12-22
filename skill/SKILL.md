@@ -433,8 +433,8 @@ Esempio per narrazione di 40 parole:
 - NO accenti speciali (scrivi "e" non "e'") — il TTS gestisce la pronuncia
 
 #### Voci TTS disponibili (Gemini)
-- **Kore** (default) — Femminile, chiara, professionale
-- **Puck** — Maschile, caldo
+- **Kore** — Femminile, chiara, professionale
+- **Puck** (default) — Maschile, caldo
 - **Charon** — Maschile, profondo
 - **Fenrir** — Maschile, energico
 - **Aoede** — Femminile, morbida
@@ -500,7 +500,7 @@ my-video/
     "aspectRatio": "16:9"
   },
   "audio": {
-    "tts": { "provider": "gemini", "voice": "Kore", "language": "it-IT" },
+    "tts": { "provider": "gemini", "voice": "Puck", "language": "it-IT" },
     "backgroundMusic": {
       "src": "./assets/music.mp3",
       "volume": 0.08,

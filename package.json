@@ -20,6 +20,7 @@
   },
   "dependencies": {
     "puppeteer": "^23.0.0",
+    "three": "0.160.0",
     "uuid": "^10.0.0"
   },
   "engines": {

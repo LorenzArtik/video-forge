@@ -57,7 +57,8 @@ const PROJECT_SCHEMA = {
         enabled: { type: 'boolean' },
         style: { type: 'string', enum: ['word-highlight', 'sentence', 'none'] },
         position: { type: 'string', enum: ['top', 'center', 'bottom'] },
-        fontSize: { type: 'number', minimum: 8, maximum: 120 }
+        fontSize: { type: 'number', minimum: 8, maximum: 120 },
+        offset: { type: 'number', minimum: 0 }
       }
     },
     scenes: {
@@ -71,6 +72,7 @@ const PROJECT_SCHEMA = {
           html: { type: 'string' },
           narration: { type: 'string' },
           duration: { oneOf: [{ type: 'number', minimum: 0 }, { type: 'string', enum: ['auto'] }] },
+          minDuration: { type: 'number', minimum: 0 },
           transition: {
             type: 'object',
             properties: {
