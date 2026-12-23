@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Levante 300 smontabile</title>
+<meta name="claude:search" content="Orologio subacqueo automatico in 3D, funzionante e smontabile. Si ruota con il dito, si smonta un passo alla volta, si esplode, si taglia in sezione o si stende sul vassoio; ogni pezzo ha una scheda. Il movimento gira davvero: scappamento, bilanciere, treno, rotore, datario e messa all'ora. Diver watch, exploded view, watch movement simulator, sfondo mare e metallo.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#08222e);--ink:light-dark(#06272f,#e6f3f5);--soft:light-dark(#4c676e,#9dbbc2);--line:light-dark(#d5e1e3,#1b3f4c);--sea:light-dark(#0d5b70,#7fd0de);--tint:light-dark(#e6f1f3,#103442);--ruby:light-dark(#c30f40,#ff5c82);--on:light-dark(#fff,#06272f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:#1f86a0;color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;display:grid;grid-template:minmax(0,1fr)/340px minmax(0,1fr);overflow:hidden}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--ruby);outline-offset:2px}
+aside{background:var(--paper);display:flex;flex-direction:column;overflow:hidden;z-index:2}
+header{padding:22px 20px 14px}h1{margin:0;font-size:34px;line-height:1.05;font-weight:650;font-stretch:118%}header p{margin:8px 0 0;color:var(--soft);font-size:15px;line-height:1.4}
+.seg{display:flex;background:var(--tint);border-radius:10px;padding:3px;gap:2px}.seg button{flex:1 1 auto;min-height:40px;padding:0 10px;border-radius:8px;font-weight:550;font-size:15px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--sea);color:var(--on)}
+#tabs{margin:0 20px 4px}.pane{flex:1;display:flex;flex-direction:column;overflow:hidden}.scrolly{flex:1;overflow-y:auto;padding:12px 20px 20px;position:relative;overscroll-behavior:contain}
+#steps{list-style:none;margin:0;padding:0}#steps button{width:100%;text-align:left;padding:9px 12px;border-radius:9px;display:block;line-height:1.35}#steps b{font-weight:600;display:block}#steps span{display:none;font-size:14px;color:var(--soft);margin-top:2px}#steps .done b{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+#steps [aria-current=true]{background:var(--tint)}#steps [aria-current=true] b{color:var(--ink);text-decoration:none}#steps [aria-current=true] span{display:block}
+.foot{display:flex;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}.btn{border-radius:10px;padding:0 14px;font-weight:600;background:var(--tint);font-size:15px}.btn.go{background:var(--ruby);color:light-dark(#fff,#2a0410);flex:1}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:0 0 18px}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.15}.bar{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ruby)}
+h2{font-size:17px;margin:20px 0 8px;font-weight:650}#t-aziona p,#t-pezzi p{font-size:14px;color:var(--soft);margin:8px 0 0}.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.row .btn{flex:1 1 auto}
+#q{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:none;padding:0 12px;font-size:16px}#list h3{font-size:14px;font-weight:600;color:var(--soft);margin:16px 0 2px}#list button{display:block;width:100%;text-align:left;padding:0 12px;border-radius:9px}#list button[aria-current=true]{background:var(--sea);color:var(--on)}#list .off{color:var(--soft);text-decoration:line-through}
+#stage{position:relative;overflow:hidden}#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#gl:focus-visible{outline-offset:-4px}
+.over{position:absolute;z-index:3;left:0;right:0;display:flex;justify-content:center;gap:8px;padding:0 16px;pointer-events:none}.over>*{pointer-events:auto}
+#top{top:16px;justify-content:space-between;align-items:flex-start}#top .seg,#bot .seg,#rng,#card,.pill{background:var(--paper)}#bot{bottom:16px;flex-direction:column;align-items:center}
+#rng{display:flex;align-items:center;gap:12px;border-radius:12px;padding:4px 6px 4px 16px;width:min(560px,100%)}#rng label{font-size:15px;font-weight:550}#rng input{flex:1;accent-color:var(--ruby);height:44px;min-width:80px}#cutA{padding:0;background:none!important}
+.scroll{overflow-x:auto;scrollbar-width:none;max-width:100%;border-radius:10px}.scroll .seg{width:max-content}.tools{display:flex;gap:8px;flex:none}.pill{border-radius:10px;padding:0 14px;font-weight:550;font-size:15px}.pill[aria-pressed=true]{background:var(--ruby);color:light-dark(#fff,#2a0410)}
+#card{position:absolute;z-index:4;right:16px;top:76px;width:min(330px,calc(100% - 32px));border-radius:14px;padding:16px 18px 14px}#card h2{margin:0 36px 6px 0;font-size:21px;line-height:1.15}#card p{margin:0 0 8px;font-size:15px;line-height:1.45}#cK{font-weight:600}#cM{color:var(--soft)}#card .row .btn{padding:0 10px}#card [aria-pressed=true]{background:var(--sea);color:var(--on)}#bX{position:absolute;right:6px;top:6px;width:44px;font-size:24px;line-height:1}
+#tip{position:absolute;left:0;top:0;z-index:5;background:var(--ink);color:var(--paper);font-size:14px;font-weight:550;border-radius:7px;padding:4px 9px;pointer-events:none;white-space:nowrap}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}#lines path{stroke:#fff;stroke-opacity:.62;stroke-width:1;fill:none}#calls{position:absolute;inset:0;pointer-events:none;opacity:0;overflow:hidden}.on{opacity:1!important;transition:opacity .4s .25s}.call{position:absolute;left:0;top:0;min-height:26px;padding:0 6px;color:#fff;font-size:14px;font-weight:550;white-space:nowrap;border-radius:6px}.on .call{pointer-events:auto}.call:hover{background:#ffffff2e}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;font-size:18px;text-align:center;padding:24px}
+@media(max-width:979px){body{--low:36%;grid-template:calc(100% - var(--low)) var(--low)/minmax(0,1fr)}#stage{order:-1}header{padding:10px 16px 8px;display:flex}h1{font-size:23px;white-space:nowrap}header p{display:none}#tabs{margin-inline:16px}.scrolly{padding:8px 16px 16px}.foot{padding:8px 16px 10px}#top{top:10px;padding-inline:10px}#bot{bottom:10px;padding-inline:10px}
+#views button{padding:0 7px}.pill{padding:0 11px}#top{gap:6px}
+#card{position:fixed;inset:auto 0 0;width:100%;height:var(--low);border-radius:0;padding:14px 16px;overflow-y:auto}#card .row{position:sticky;bottom:-14px;background:var(--paper);padding-block:6px;margin:0}}
+@media(max-width:700px){#top{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}#top .scroll{overflow:visible;flex:none}.pill{white-space:nowrap;min-height:46px}.pill,.seg button{font-size:14px}#rng{padding-left:12px;gap:8px}#rng .seg button{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){.on{transition:none}}
+</style>
+</head>
+<body>
+<aside>
+  <header><h1>Levante 300</h1><p>Un diver automatico da aprire: trascina per girarlo, tocca un pezzo per sapere cos’è, doppio tocco per toglierlo.</p></header>
+  <div class="seg" id="tabs"><button data-v="smonta" aria-pressed="true">Smonta</button><button data-v="aziona" aria-pressed="false">Aziona</button><button data-v="pezzi" aria-pressed="false">Pezzi</button></div>
+  <section class="pane" id="t-smonta"><div class="scrolly"><ol id="steps"></ol></div><div class="foot"><button class="btn" id="prev">Rimonta</button><button class="btn go" id="next">Togli</button></div></section>
+  <section class="pane" id="t-aziona" hidden><div class="scrolly">
+    <dl><div><dt>Ora segnata</dt><dd id="rT">10:09:36</dd></div><div><dt>Data</dt><dd id="rD">1</dd></div><div><dt>Riserva di carica</dt><dd id="rR">54,6 h</dd><div class="bar"><i id="rB"></i></div></div><div><dt>Ampiezza bilanciere</dt><dd id="rA">290°</dd></div></dl>
+    <h2>Velocità del tempo</h2><div class="seg" id="speed"><button data-v="0">Stop</button><button data-v="0.05">1/20</button><button data-v="1">1×</button><button data-v="60">60×</button><button data-v="1800">1800×</button></div><p>Oltre 1× lo scappamento resta a velocità naturale; treno, lancette e carica accelerano.</p>
+    <h2>Corona</h2><div class="seg" id="pos"><button data-v="0">Avvitata</button><button data-v="1">Carica</button><button data-v="2">Data</button><button data-v="3">Ora</button></div>
+    <div class="row"><button class="btn" id="cwL">Ruota indietro</button><button class="btn" id="cwR">Ruota avanti</button></div><p id="posT">La corona è chiusa: a tenuta stagna.</p>
+    <h2>Polso e ghiera</h2><div class="row"><button class="btn" id="shake">Scuoti il polso</button><button class="btn" id="bez">Gira la ghiera</button><button class="btn" id="real">Ora reale</button></div><p>Il rotore segue la gravità: gira l’orologio con il dito e lo vedrai cadere verso il basso.</p>
+    <h2>Quanto è reale</h2><p>Orologio di fantasia. Rapporti dei denti, 28.800 alternanze/ora, fasi dello scappamento e consumo della molla sono calcolati e coerenti tra loro; forme e quote sono plausibili, non quelle di un calibro in commercio.</p>
+  </div></section>
+  <section class="pane" id="t-pezzi" hidden><div class="scrolly"><input id="q" type="search" placeholder="Cerca un pezzo" aria-label="Cerca un pezzo" autocomplete="off"><p><span id="tot">0</span> componenti modellati, viti e rubini compresi nel pezzo che li porta.</p><div id="list"></div></div></section>
+</aside>
+<main id="stage">
+  <canvas id="gl" tabindex="0" aria-label="Orologio in 3D. Frecce per ruotare, più e meno per lo zoom."></canvas>
+  <svg id="lines" aria-hidden="true"></svg><div id="calls"></div>
+  <div class="over" id="top"><div class="scroll"><div class="seg" id="views"><button data-v="front">Fronte</button><button data-v="back">Retro</button><button data-v="scapp">Scappamento</button><button data-v="bil">Bilanciere</button><button data-v="molla">Molla</button><button data-v="datario">Datario</button></div></div><div class="tools"><button class="pill" id="ghost" aria-pressed="false">Cassa trasparente</button><button class="pill" id="nightB" aria-pressed="false">Buio</button><button class="pill" id="sound" aria-pressed="false">Suono</button></div></div>
+  <div class="over" id="bot"><div id="rng" hidden><label for="amt" id="amtL">Distanza</label><input type="range" id="amt" min="0" max="100" value="100"><div class="seg" id="cutA" hidden><button data-v="65" aria-pressed="true">Movimento</button><button data-v="0" aria-pressed="false">Corona</button></div></div><div class="seg" id="modes"><button data-v="mont">Montato</button><button data-v="espl">Esploso</button><button data-v="sez">Sezione</button><button data-v="pezzi">Vassoio</button></div></div>
+  <section id="card" hidden aria-live="polite"><h2 id="cN"></h2><button id="bX" aria-label="Chiudi scheda">×</button><p id="cD"></p><p id="cK"></p><p id="cM"></p><div class="row"><button class="btn" id="bFoc">Inquadra</button><button class="btn" id="bIso" aria-pressed="false">Isola</button><button class="btn" id="bOff">Togli</button></div></section>
+  <div id="tip" hidden></div><div id="load">Sto montando il movimento…</div>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
