@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay"></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="f1" class="s " style="top:190px;font-size:96px;font-weight:830;font-stretch:122%;letter-spacing:-.03em;line-height:1">Non segna l’ora<br>meglio</div>
+  <div id="f2" class="s " style="top:190px;font-size:96px;font-weight:830;font-stretch:118%;letter-spacing:-.03em;line-height:1">La segna nel modo<br><span class="cop">più difficile</span></div>
+  <div id="per" class="s " style="top:200px;font-size:92px;font-weight:830;font-stretch:122%;letter-spacing:-.03em">Per te cos’è?</div>
+  <div id="v1" class="pill" style="top:560px">Ingegneria</div>
+  <div id="v2" class="pill" style="top:720px">Arte</div>
+  <div id="v3" class="pill" style="top:880px">Solo status</div>
+  <div id="logo" class="t logo" style="top:1180px;font-size:190px"><span>S</span><span>C</span><span class="i ruby">I</span><span>E</span><span>N</span><span>Z</span><span>A</span></div>
+  <div id="sub" class="s " style="top:1375px;font-size:92px;font-weight:750;font-stretch:120%;letter-spacing:-.02em">senza <span class="ruby">i</span></div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("finale");</script>

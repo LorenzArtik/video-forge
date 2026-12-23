@@ -46,7 +46,7 @@ const STEPS = [
   ['Cricchetto e ruote di carica', 'Senza nottolino la molla non può più tenere la carica.', 'back'],
   ['Ponte del bariletto', 'Libera il perno superiore del bariletto.', 'back'],
   ['Treno del tempo', 'Centro, mediana, secondi e scappamento. Via anche il coperchio: la molla motrice è a vista.', 'back'],
-  ['Bariletto e molla', 'Il serbatoio di energia: circa due metri di nastro d’acciaio.', 'back'],
+  ['Bariletto e molla', 'Il serbatoio di energia: una trentina di centimetri di nastro d’acciaio, avvolti stretti.', 'back'],
   ['Datario', 'Disco dei 31 giorni, ruota delle 24 ore, saltarello.', 'front'],
   ['Minuteria e messa all’ora', 'Resta la platina con i suoi rubini.', 'front'],
 ];

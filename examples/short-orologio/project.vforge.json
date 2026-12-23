@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Perche un orologio di lusso costa tanto",
+    "description": "Short 9:16 per Scienza senza i: come funziona un orologio meccanico e che cosa si paga davvero."
+  },
+  "settings": {
+    "engine": "live",
+    "resolution": { "width": 1080, "height": 1920 },
+    "fps": 30,
+    "aspectRatio": "9:16",
+    "serveRoot": "..",
+    "estimate": { "msPerChar": 56, "stop": 330, "comma": 130 }
+  },
+  "audio": {
+    "tts": {
+      "provider": "gemini",
+      "voice": "Puck",
+      "language": "it-IT",
+      "style": "Leggi in italiano, con tono da divulgatore curioso e brillante: ritmo vivace, frasi nette, una pausa breve ma chiara a ogni punto. Leggi solo il testo che segue."
+    },
+    "backgroundMusic": {
+      "src": "../../assets/music/inspirational.mp3",
+      "volume": 0.16,
+      "volumeWithoutVoice": 0.62,
+      "loopCrossfade": 1367,
+      "fadeIn": 300,
+      "fadeOut": 2600
+    },
+    "effects": "./film/sfx.mjs",
+    "effectsVolume": 0.45,
+    "effectsVolumeWithoutVoice": 0.85
+  },
+  "subtitles": {
+    "enabled": true,
+    "style": "word-highlight",
+    "fontSize": 66,
+    "weight": 760,
+    "fontFamily": "Archivo,Arial,sans-serif",
+    "css": "font-stretch:112%;letter-spacing:-.01em",
+    "color": "#ffffff",
+    "activeColor": "#ffb48a",
+    "y": 1440,
+    "maxWidth": 860,
+    "maxChars": 21,
+    "maxWords": 4
+  },
+  "scenes": [
+    { "id": "gancio", "html": "./scenes/gancio.html", "tailMs": 250,
+      "narration": "Questo orologio batte {otto|8} volte al secondo. Non ha una pila. Non ha un chip. Non ha software. E sbaglia più di un orologio da {dieci euro.|10 €.} Allora perché può costarne {diecimila?|10.000?} O {centomila?|100.000?} Apriamolo." },
+    { "id": "titolo", "html": "./scenes/titolo.html", "tailMs": 500,
+      "narration": "Questa è Scienza senza i. E oggi togliamo anche le viti." },
+    { "id": "molla", "html": "./scenes/molla.html",
+      "narration": "Tutto parte da una molla: un nastro di metallo lungo quasi {quaranta centimetri,|40 centimetri,} spesso poco più di un decimo di millimetro, arrotolato in un tamburo. E a caricarla sei tu: a ogni gesto del polso, questa massa cade verso il basso e la tende. {Settanta ore|70 ore} di energia, senza una presa di corrente." },
+    { "id": "treno", "html": "./scenes/treno.html",
+      "narration": "Se la molla si liberasse di colpo, finirebbe tutto in un attimo. Per questo la forza passa da un treno di ingranaggi, che moltiplica il movimento: da un giro ogni {sette ore,|7 ore,} a un giro al minuto. Eccoli, i secondi." },
+    { "id": "scappamento", "html": "./scenes/scappamento.html",
+      "narration": "Poi il colpo di genio: lo scappamento. Un'ancora con due palette di rubino ferma la ruota, la libera di mezzo dente, e la ferma di nuovo. Ferma. Libera. Ferma. Libera. Questo è il tic tac, visto al rallentatore. E a ogni scatto l'ancora dà una spinta al bilanciere, che così continua a oscillare." },
+    { "id": "spirale", "html": "./scenes/spirale.html",
+      "narration": "Il bilanciere è il cuore. A riportarlo indietro, ogni volta, è la spirale: un nastro più sottile di un capello. Quanto conta? Se sbagli il suo spessore di un solo {millesimo di millimetro,|0,001 millimetri,} l'orologio può sgarrare di mezz'ora al giorno." },
+    { "id": "numeri", "html": "./scenes/numeri.html",
+      "narration": "Fai il conto. {Ventottomilaottocento|28.800} battiti all'ora. Quasi {settecentomila|700.000} al giorno. {Duecentocinquanta milioni|250 milioni} all'anno. Il tuo cuore, nello stesso anno, ne fa meno di {quaranta.|40.}" },
+    { "id": "precisione", "html": "./scenes/precisione.html",
+      "narration": "Eppure un cronometro certificato può sgarrare di {sei secondi|6 secondi} al giorno. Un quarzo economico, di circa mezzo secondo. Il suo cristallo vibra più di {trentaduemila|32.000} volte al secondo. Il bilanciere, {quattro.|4.} Quindi no: non stai pagando la precisione." },
+    { "id": "pezzi", "html": "./scenes/pezzi.html", "tailMs": 250,
+      "narration": "E allora, cosa paghi? Uno: la micromeccanica. Decine di pezzi, alcuni piccoli come un granello di sabbia, che devono combaciare al centesimo di millimetro." },
+    { "id": "mani", "html": "./scenes/mani.html", "tailMs": 250,
+      "narration": "Due: le mani. Smussi, lucidature, decorazioni che spesso non vedrai mai. Nel caso più estremo, {seimila ore|6.000 ore} di lavoro per un solo orologio. Tre anni di vita di una persona." },
+    { "id": "desiderio", "html": "./scenes/desiderio.html",
+      "narration": "Tre: il desiderio. Il marchio, la scarsità, lo status. Qui la fisica si ferma. E il prezzo lo facciamo noi." },
+    { "id": "finale", "html": "./scenes/finale.html", "tailMs": 2600,
+      "narration": "Insomma: un orologio di lusso non segna l'ora meglio. La segna nel modo più difficile. E per te, cos'è? Ingegneria, arte, o solo status? Scrivilo nei commenti." }
+  ]
+}

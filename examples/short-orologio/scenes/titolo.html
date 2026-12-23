@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay"></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="logo" class="t logo" style="top:200px;font-size:214px"><span>S</span><span>C</span><span class="i ruby">I</span><span>E</span><span>N</span><span>Z</span><span>A</span></div>
+  <div id="sub" class="s " style="top:424px;font-size:104px;font-weight:750;font-stretch:120%;letter-spacing:-.02em">senza <span class="ruby">i</span></div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("titolo");</script>

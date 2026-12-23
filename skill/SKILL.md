@@ -649,6 +649,19 @@ vforge render --config project.vertical       # render 9:16
 
 ---
 
+## Motore "live": 3D e motion graphics
+
+Per video con WebGL, grafica disegnata o animazioni agganciate alle singole parole, metti `"engine": "live"` in `settings`. Ogni scena e una pagina che definisce `window.vfSeek(tMs, piano)`: dato il tempo, disegna quel fotogramma (niente timer ne transizioni CSS). Esempio completo: `examples/short-orologio`.
+
+- `settings.serveRoot`: cartella servita via http alle scene (moduli ES, asset, `/node_modules/`)
+- `window.vfReady`: promessa attesa prima del primo fotogramma; `window.__VF`: durata, parole con i tempi, sottotitoli
+- `{otto|8}` nella narrazione: la voce legge "otto", il sottotitolo scrive "8"
+- Senza `audio/<scena>.wav` le durate sono stimate dal testo; con l'audio le parole si allineano alle pause della voce. Le animazioni agganciate alle parole si adattano da sole
+- `audio.tts.style` (istruzioni di lettura), `audio.tts.model`, `audio.effects` (modulo che sintetizza gli effetti sonori), `audio.backgroundMusic.volumeWithoutVoice`
+- `vforge preview` riproduce il montaggio nel browser; `vforge render --from 10 --to 14`, `--stills scena@1.5`, `--workers N`, `--gl-scale 0.75`
+
+---
+
 ## Quality Checklist (prima di renderizzare)
 
 1. Hai visitato e screenshottato il sito di riferimento

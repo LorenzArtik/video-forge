@@ -8,6 +8,12 @@ async function preview(args, flags) {
   const project = loadProject(dir, flags.config);
   const port = flags.port ? parseInt(flags.port) : 3333;
 
+  if (project.settings.engine === 'live') {
+    const { previewLive } = require('../live/preview');
+    await previewLive(project, { port });
+    return;
+  }
+
   await startPreview(project, { port });
 }
 

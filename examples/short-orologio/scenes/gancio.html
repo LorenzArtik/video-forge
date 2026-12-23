@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay">
+  <div id="w1" class="t " style="top:210px;font-size:400px;">PILA</div>
+  <div id="w2" class="t " style="top:210px;font-size:400px;">CHIP</div>
+  <div id="w3" class="t " style="top:250px;font-size:196px;">SOFTWARE</div>
+  <div id="p1" class="t " style="top:230px;font-size:206px;"><span id="pn">10</span> €</div></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="otto" class="t " style="top:170px;font-size:560px;text-shadow:0 10px 60px rgba(0,20,28,.6)">8</div>
+  <div id="ott2" class="s " style="top:690px;font-size:62px;text-shadow:0 2px 24px rgba(0,20,28,.9)">battiti al secondo</div>
+  <div id="c1" class="cut" style="top:400px;"></div>
+  <div id="c2" class="cut" style="top:400px;"></div>
+  <div id="c3" class="cut" style="top:350px;"></div>
+  <div id="dom" class="s " style="top:250px;font-size:86px;font-weight:800;font-stretch:120%;letter-spacing:-.02em">Chi è più preciso?</div>
+  <svg id="quarzo" viewBox="0 0 300 560" style="position:absolute;left:640px;top:600px;width:330px;opacity:0"><path d="M85 0h130l12 130H73zM73 430h154l-12 130H85z" fill="#20282c"/><rect x="28" y="118" width="244" height="324" rx="46" fill="#38444a"/><rect x="48" y="138" width="204" height="284" rx="30" fill="#161d20"/><rect x="66" y="196" width="168" height="112" rx="10" fill="#b9c8a4"/><text id="lcd" x="150" y="272" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="60" fill="#1c2618" style="font-stretch:80%">10:09</text><text x="150" y="176" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="20" fill="#9fb0b6" style="font-stretch:120%">QUARZO</text><circle cx="96" cy="366" r="15" fill="#ff2e57"/><circle cx="204" cy="366" r="15" fill="#5a6a70"/></svg>
+  <div id="t10" class="tag" style="left:680px;top:1190px">10 €</div>
+  <svg id="ok" viewBox="0 0 100 100" style="position:absolute;left:850px;top:560px;width:170px;opacity:0"><circle cx="50" cy="50" r="48" fill="#19c08a"/><path d="M27 52l16 16 31-34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("gancio");</script>

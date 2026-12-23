@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay"></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="cu" class="s " style="top:200px;font-size:120px;font-weight:830;font-stretch:124%;letter-spacing:-.03em">Il cuore</div>
+  <div id="ca" class="s dk" style="top:190px;font-size:92px;font-weight:830;font-stretch:122%;letter-spacing:-.03em;line-height:1">Più sottile<br>di un capello</div>
+  <div id="k1" class="l dk" style="font-size:46px;text-shadow:none">capello<small>~70 micron</small></div>
+  <div id="k2" class="l dk" style="font-size:46px;text-shadow:none">spirale<small>~30 micron</small></div>
+  <div id="mm" class="s " style="top:190px;font-size:150px;font-weight:840;font-stretch:124%;letter-spacing:-.03em;color:#c30f40">+0,001 mm</div>
+  <div id="m30" class="t " style="top:1130px;font-size:170px;color:#c30f40"><span id="mn">0</span> min</div>
+  <div id="mg" class="s dk" style="top:1300px;font-size:50px;">di errore al giorno</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("spirale");</script>

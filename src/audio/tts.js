@@ -3,8 +3,10 @@
 const { v4: uuidv4 } = require('uuid');
 const fs = require('fs');
 const path = require('path');
+const { spokenText } = require('../live/plan');
 
-const TTS_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
+const DEFAULT_MODEL = 'gemini-2.5-flash-preview-tts';
+const ttsUrl = model => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const CHUNK_MAX_CHARS = 1500;
 
 // Wrap raw PCM data in a WAV header
@@ -40,10 +42,10 @@ function getWavDuration(wavBuffer) {
   return dataSize / (sampleRate * numChannels * bytesPerSample);
 }
 
-async function callGeminiTTS(text, speechConfig, apiKey) {
-  const res = await fetch(`${TTS_API_URL}?key=${apiKey}`, {
+async function callGeminiTTS(text, speechConfig, apiKey, model = DEFAULT_MODEL) {
+  const res = await fetch(ttsUrl(model), {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       contents: [{ parts: [{ text }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig }
@@ -92,12 +94,15 @@ function splitIntoChunks(text) {
  * @param {string} options.apiKey - Gemini API key (default: GEMINI_API_KEY env)
  * @returns {Promise<{path: string, duration: number, wordCount: number}>}
  */
-async function generateTTS(text, options = {}) {
+async function generateTTS(rawText, options = {}) {
+  const text = spokenText(rawText || ''); // {parlato|scritto} -> parlato
   const {
     voice = 'Kore',
     outputDir = process.cwd(),
     filename,
-    apiKey = process.env.GEMINI_API_KEY
+    apiKey = process.env.GEMINI_API_KEY,
+    style,
+    model
   } = options;
 
   if (!apiKey) throw new Error('Gemini API key required (set GEMINI_API_KEY or pass options.apiKey)');
@@ -115,7 +120,7 @@ async function generateTTS(text, options = {}) {
   const pcmBuffers = [];
   for (let i = 0; i < chunks.length; i++) {
     console.log(`[vforge:tts] Chunk ${i + 1}/${chunks.length} (${chunks[i].length} chars)...`);
-    const buf = await callGeminiTTS(chunks[i], speechConfig, apiKey);
+    const buf = await callGeminiTTS(style ? `${style}\n\n${chunks[i]}` : chunks[i], speechConfig, apiKey, model);
     pcmBuffers.push(buf);
 
     // Rate limiting pause between chunks
@@ -160,7 +165,9 @@ async function generateProjectTTS(project) {
       voice: project.audio?.tts?.voice || 'Kore',
       outputDir,
       filename: `${scene.id}.wav`,
-      apiKey: project.audio?.tts?.apiKey
+      apiKey: project.audio?.tts?.apiKey,
+      style: project.audio?.tts?.style,
+      model: project.audio?.tts?.model
     });
 
     scene._audioPath = result.path;

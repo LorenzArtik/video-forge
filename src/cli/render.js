@@ -28,6 +28,27 @@ async function render(args, flags) {
   const dir = args[0] || process.cwd();
   const project = loadProject(dir, flags.config);
 
+  // Scene "live" (funzioni del tempo, WebGL): motore dedicato
+  if (project.settings.engine === 'live') {
+    const { renderLive, renderStills } = require('../live/render');
+    const t0 = Date.now(), glScale = flags['gl-scale'] ? parseFloat(flags['gl-scale']) : 1;
+    if (flags.stills) {
+      const files = await renderStills(project, String(flags.stills).split(','), path.resolve(flags.output || path.join(project._dir, 'output', 'stills')), { glScale, scale: flags.scale ? parseFloat(flags.scale) : 1 });
+      console.log(files.join('\n'));
+      return;
+    }
+    if (flags['no-subtitles']) project.subtitles = { ...project.subtitles, enabled: false };
+    const r = await renderLive(project, {
+      preset: flags.draft ? 'draft' : (flags.preset || 'medium'), glScale,
+      workers: flags.workers ? parseInt(flags.workers) : undefined,
+      from: flags.from ? parseFloat(flags.from) : undefined, to: flags.to ? parseFloat(flags.to) : undefined,
+      outputPath: flags.output ? path.resolve(flags.output) : undefined,
+      onProgress: (pct, msg) => process.stdout.write(`\r[vforge] ${pct}% ${msg}${''.padEnd(16)}`)
+    });
+    console.log(`\n[vforge] ${r.outputPath} (${r.sizeMb} MB, ${(r.totalDurationMs / 1000).toFixed(1)}s) in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    return;
+  }
+
   let overrideResolution = null;
 
   // Handle --resolution flag

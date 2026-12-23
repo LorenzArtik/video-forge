@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay"></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="pt" class="s " style="top:190px;font-size:88px;font-weight:830;font-stretch:122%;letter-spacing:-.03em">Errore al giorno</div>
+  <div id="b1" class="l " style="font-size:46px">cronometro certificato<small>da −4 a +6 secondi</small></div>
+  <div id="b2" class="l " style="font-size:46px">quarzo economico<small>circa ±0,5 secondi</small></div>
+  <div id="f1" class="l " style="font-size:42px">bilanciere: 4 oscillazioni al secondo</div>
+  <div id="f2" class="l " style="font-size:42px">cristallo: 32.768 oscillazioni al secondo</div>
+  <div id="pre" class="t " style="top:760px;font-size:146px;">PRECISIONE</div>
+  <div id="cp" class="cut" style="top:818px;left:70px;width:940px;height:20px"></div>
+  <div id="non" class="s " style="top:560px;font-size:104px;font-weight:800;font-stretch:120%">Non paghi la</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("precisione");</script>

@@ -132,6 +132,10 @@ vforge init --template social-reel my-video       # Vertical 9:16 reel
 vforge init --template testimonial my-video       # Quote card
 ```
 
+## Live engine (3D and motion graphics)
+
+Set `"engine": "live"` in `settings` to write scenes as pure functions of time (WebGL, canvas, DOM) with word-level cues, synthesized sound effects, voice ducking and parallel rendering. See [`examples/short-orologio`](examples/short-orologio) for a complete 2:30 vertical short.
+
 ## Background Music
 
 Three royalty-free tracks are included in `assets/music/`:

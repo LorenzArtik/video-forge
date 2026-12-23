@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay">
+  <div id="n1" class="t " style="top:215px;font-size:250px;"><span id="d1">0</span></div>
+  <div id="n2" class="t " style="top:215px;font-size:226px;"><span id="d2">0</span></div>
+  <div id="n3" class="t " style="top:230px;font-size:158px;"><span id="d3">0</span></div></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="u1" class="s " style="top:470px;font-size:64px;">battiti all’ora</div>
+  <div id="u2" class="s " style="top:450px;font-size:64px;">al giorno</div>
+  <div id="u3" class="s " style="top:410px;font-size:64px;">all’anno</div>
+  <div id="q1" class="s " style="top:178px;font-size:74px;font-weight:780;font-stretch:116%">Orologio: 252 milioni</div>
+  <div id="q2" class="s " style="top:1040px;font-size:74px;font-weight:780;font-stretch:116%">Il tuo cuore: 37 milioni</div>
+  <svg id="hrt" viewBox="0 0 100 92" style="position:absolute;left:110px;top:1140px;width:190px;opacity:0;fill:#fff"><path d="M50 88C20 64 4 48 4 28 4 13 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 9 24 24 0 20-16 36-46 60z"/></svg>
+  <div id="qn" class="s " style="top:1330px;font-size:32px;font-weight:500">1 punto = 1 milione di battiti in un anno · cuore a 70 battiti al minuto</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("numeri");</script>

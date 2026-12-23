@@ -1,0 +1,15 @@
+@font-face{font-family:Archivo;src:url(../assets/fonts/Archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%}
+body{font-family:Archivo,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.lay{position:absolute;inset:0;overflow:hidden}canvas.lay{width:1080px;height:1920px}
+.t{position:absolute;left:0;width:1080px;text-align:center;font-weight:850;font-stretch:125%;letter-spacing:-.03em;line-height:.95;white-space:nowrap;opacity:0;transform-origin:50% 50%;will-change:transform}
+.s{position:absolute;left:0;width:1080px;text-align:center;font-weight:600;font-stretch:108%;line-height:1.15;opacity:0}
+.l{position:absolute;left:0;top:0;font-weight:700;font-stretch:110%;font-size:38px;line-height:1.05;white-space:nowrap;opacity:0;text-shadow:0 2px 14px rgba(0,20,28,.75)}
+.l small{display:block;font-size:28px;font-weight:500;opacity:.86;margin-top:6px}
+.ruby{color:#ff3b62}.cop{color:#ffb48a}.dk{color:#06272f}
+.cut{position:absolute;height:26px;background:#ff2e57;transform-origin:0 50%;transform:scaleX(0);left:90px;width:900px}
+.pill{position:absolute;left:90px;width:900px;height:124px;border-radius:62px;background:#fff;color:#06272f;font-weight:800;font-stretch:120%;font-size:58px;display:flex;align-items:center;justify-content:center;opacity:0}
+.tag{position:absolute;background:#ffb48a;color:#2a0f04;font-weight:800;font-stretch:120%;font-size:54px;padding:18px 34px 20px 64px;border-radius:14px;opacity:0;transform-origin:0 50%;white-space:nowrap}
+.tag::before{content:'';position:absolute;left:24px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:#071b22}
+.logo span{display:inline-block}
+.ch{background:rgba(3,22,30,.78);padding:14px 26px 16px;border-radius:16px;font-size:46px;text-shadow:none}.ch small{font-size:32px}
+body[data-cap=dark] #vf-cap{color:#06272f;text-shadow:none}body[data-cap=dark] #vf-cap .on{color:#c30f40}

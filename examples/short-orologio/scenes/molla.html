@@ -1,0 +1,14 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay">
+  <div id="h70" class="t cop" style="top:200px;font-size:420px;">70 h</div></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="ma" class="s " style="top:210px;font-size:104px;font-weight:820;font-stretch:124%;letter-spacing:-.03em">L’energia</div>
+  <div id="l40" class="l cop" style="font-size:120px;font-weight:820;font-stretch:122%"><span id="cm">0</span> cm</div>
+  <div id="l13" class="l " style="font-size:44px">spessa 0,13 mm</div>
+  <div id="grav" class="l " style="font-size:44px">gravità</div>
+  <div id="rot" class="s " style="top:210px;font-size:104px;font-weight:820;font-stretch:124%;letter-spacing:-.03em">La carichi tu</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("molla");</script>

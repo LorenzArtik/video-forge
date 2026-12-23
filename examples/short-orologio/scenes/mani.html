@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay"></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="n" class="t cop" style="top:120px;font-size:260px;">2</div>
+  <div id="mi" class="s " style="top:370px;font-size:110px;font-weight:830;font-stretch:122%;letter-spacing:-.03em">Le mani</div>
+  <div id="m1" class="l ch " style="">smussi lucidati</div>
+  <div id="m2" class="l ch " style="">perlage</div>
+  <div id="m3" class="l ch " style="">Côtes de Genève</div>
+  <div id="hh" class="t " style="top:180px;font-size:230px;text-shadow:0 6px 40px rgba(0,20,28,.8)"><span id="hn">0</span> ore</div>
+  <div id="hs" class="s " style="top:410px;font-size:52px;">1 quadratino = una giornata da 8 ore</div>
+  <div id="an" class="t cop" style="top:1160px;font-size:150px;">3 anni</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("mani");</script>

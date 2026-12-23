@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay">
+  <div id="x420" class="t cop" style="top:210px;font-size:330px;">×420</div></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="tc" class="s " style="top:200px;font-size:96px;font-weight:820;font-stretch:124%;letter-spacing:-.03em">Senza freni…</div>
+  <div id="tt" class="s " style="top:200px;font-size:96px;font-weight:820;font-stretch:122%;letter-spacing:-.03em">Il treno del tempo</div>
+  <div id="g1" class="l ch " style="">1 giro / 7 ore<small>bariletto</small></div>
+  <div id="g2" class="l ch " style="">1 giro / ora<small>centro</small></div>
+  <div id="g3" class="l ch " style="">8 giri / ora<small>mediana</small></div>
+  <div id="g4" class="l ch cop" style="">1 giro / minuto<small>secondi</small></div>
+  <div id="v60" class="s " style="top:1360px;font-size:34px;opacity:0;font-weight:500">movimento accelerato 60 volte</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("treno");</script>

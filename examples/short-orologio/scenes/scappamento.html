@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="film/film.css">
+<canvas id="bg" class="lay"></canvas>
+<div id="back" class="lay">
+  <div id="fer" class="t ruby" style="top:190px;font-size:230px;">FERMA</div>
+  <div id="lib" class="t " style="top:190px;font-size:230px;color:#8ff0d0">LIBERA</div></div>
+<canvas id="gl" class="lay"></canvas>
+<canvas id="fx" class="lay" width="1080" height="1920"></canvas>
+<div id="front" class="lay">
+  <div id="sc" class="s " style="top:200px;font-size:104px;font-weight:830;font-stretch:122%;letter-spacing:-.03em">Lo scappamento</div>
+  <div id="r1" class="l ch " style="">paletta<small>rubino sintetico</small></div>
+  <div id="r2" class="l ch " style="">paletta<small>rubino sintetico</small></div>
+  <div id="tic" class="t " style="top:200px;font-size:300px;">TIC</div>
+  <div id="tac" class="t " style="top:200px;font-size:300px;">TAC</div>
+  <div id="sp" class="s " style="top:200px;font-size:104px;font-weight:820;font-stretch:122%;letter-spacing:-.03em;line-height:1">Una spinta<br>a ogni scatto</div></div>
+<div id="flash" class="lay" style="background:#fff;opacity:0"></div>
+<script type="module">import { play } from "./film/scenes.mjs"; window.vfReady = play("scappamento");</script>
